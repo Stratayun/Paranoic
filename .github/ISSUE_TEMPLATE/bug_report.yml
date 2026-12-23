@@ -1,0 +1,43 @@
+name: Bug Report / Сообщить об ошибке
+description: Report a reproducible bug in Paranoic File Manager
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Privacy notice:** Never paste passwords, recovery keys, personal filenames, or private files.
+        > For security vulnerabilities, use **Private Vulnerability Reporting** instead.
+
+  - type: input
+    id: environment
+    attributes:
+      label: Device & Build / Устройство и сборка
+      description: Phone model, Android version, and app version from Settings → Diagnostics.
+      placeholder: "e.g. Pixel 8 · Android 15 · Paranoic 1.0.1"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Шаги воспроизведения
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected vs Actual behavior / Ожидалось и произошло
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics report (optional) / Отчёт Диагностики (по желанию)
+      description: Paste from Settings → System → Diagnostics (contains no passwords, keys, or filenames).
+      render: text

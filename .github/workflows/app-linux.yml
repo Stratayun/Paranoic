@@ -1,0 +1,41 @@
+# Manual only. Builds the app for Linux with the Rust core.
+name: App · Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app-linux-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Linux build tools
+        run: sudo apt-get update -q && sudo apt-get install -y -q clang cmake ninja-build pkg-config libgtk-3-dev libmpv-dev
+      - name: Flutter
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -sSfL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" | tar xJ
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Document worker and PDFium (isolated decoders, pinned PDFium checked by SHA-256)
+        run: python3 tool/document_worker.py linux
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos
+      - run: flutter build linux --release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Paranoic-linux-${{ github.sha }}
+          path: app/build/linux/x64/release/bundle
+          if-no-files-found: error
+          retention-days: 14

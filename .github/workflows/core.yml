@@ -1,0 +1,31 @@
+# Manual only. Checks that the Rust core builds and passes clippy on Linux and Windows.
+name: Core
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: core
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Rust 1.89
+        run: rustup toolchain install 1.89.0 --profile minimal --component clippy
+      - name: Build
+        run: cargo +1.89.0 build --locked --workspace
+      - name: Clippy
+        run: cargo +1.89.0 clippy --locked --workspace

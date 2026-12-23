@@ -1,0 +1,129 @@
+//! Android shared storage (`/storage/emulated/N`, SD cards) reached with the
+//! "All files access" permission is a FUSE mount served by MediaProvider.
+//!
+//! * Whether `renameat2(RENAME_NOREPLACE)` works there depends on the device
+//!   and Android version (owner's phone, Android 17: it does). It is measured
+//!   once per volume with [`probe_noreplace`]; where it is not honoured the
+//!   storage refuses publication before any change. There is no
+//!   check-then-rename fallback: it could replace a concurrent writer's file
+//!   and left an empty reservation behind after a crash.
+//! * Owner and mode bits are synthesised by the daemon (no private `0700`).
+//!
+//! Grants opened with [`crate::LocalStorage::open_shared`] use the helpers
+//! below. Every other grant keeps the strict kernel primitives unchanged.
+//!
+//! Privacy of staging folders is not a guarantee shared storage can give:
+//! every app holding the same permission reads the published result anyway.
+//! Staging there only provides atomic publication, never confidentiality.
+
+#[cfg(any(target_os = "linux", target_os = "android"))]
+use rustix::{fd::AsFd, fs::{AtFlags, Mode, OFlags, RenameFlags}, io::Errno};
+
+/// Create-if-absent rename. Only the kernel primitive: shared volumes reach
+/// this after [`probe_noreplace`] confirmed it (see module docs).
+#[cfg(any(target_os = "linux", target_os = "android"))]
+pub(crate) fn rename_noreplace<A: AsFd, B: AsFd>(from: A, from_name: &str, to: B, to_name: &str,
+    _shared: bool) -> rustix::io::Result<()> {
+    rustix::fs::renameat_with(&from, from_name, &to, to_name, RenameFlags::NOREPLACE)
+}
+
+/// Result of [`probe_noreplace`].
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NoReplaceProbe {
+    /// The kernel/FUSE honours RENAME_NOREPLACE: atomic create-if-absent works.
+    Supported,
+    /// The flag is rejected (EINVAL/ENOSYS): the reservation fallback is used.
+    Unsupported,
+    /// The flag was IGNORED and an existing file was replaced. Dangerous.
+    Ignored,
+    /// The probe itself could not run (no write access, I/O error).
+    Failed,
+}
+
+/// Owner's diagnostics: checks, inside `root`, whether
+/// `renameat2(RENAME_NOREPLACE)` really refuses to replace.
+///
+/// Safe on a shared, concurrently written volume: every
+/// step is relative to held directory descriptors, objects are created
+/// exclusively, at most two bytes are read, and cleanup removes only the
+/// entries this call created (matched by inode). Anything unexpected ends
+/// the probe as [`NoReplaceProbe::Failed`] and leaves foreign entries alone.
+#[cfg(any(target_os = "linux", target_os = "android"))]
+pub fn probe_noreplace(root: &std::path::Path) -> NoReplaceProbe {
+    use rustix::fs::{fstat, mkdirat, openat, statat, unlinkat};
+    let dir_flags = OFlags::RDONLY | OFlags::DIRECTORY | OFlags::NOFOLLOW | OFlags::CLOEXEC;
+    // The granted root itself may be reached through a link (e.g. /sdcard); everything below it may not.
+    let Ok(parent) = openat(rustix::fs::CWD, root, OFlags::RDONLY | OFlags::DIRECTORY | OFlags::CLOEXEC, Mode::empty()) else { return NoReplaceProbe::Failed };
+    let mut id = [0u8; 8];
+    if getrandom_fill(&mut id).is_err() { return NoReplaceProbe::Failed; }
+    let name = format!(".paranoic-probe-{}", id.iter().map(|b| format!("{b:02x}")).collect::<String>());
+    if mkdirat(&parent, name.as_str(), Mode::RWXU).is_err() { return NoReplaceProbe::Failed; }
+    let Ok(made) = statat(&parent, name.as_str(), AtFlags::SYMLINK_NOFOLLOW) else { return NoReplaceProbe::Failed };
+    let dir = match openat(&parent, name.as_str(), dir_flags, Mode::empty()) {
+        Ok(fd) => fd,
+        Err(_) => return NoReplaceProbe::Failed,
+    };
+    // The opened directory must be the one this call created.
+    match fstat(&dir) {
+        Ok(st) if st.st_dev == made.st_dev && st.st_ino == made.st_ino => {}
+        _ => return NoReplaceProbe::Failed,
+    }
+    let create = |name: &str, byte: u8| -> rustix::io::Result<rustix::fs::Stat> {
+        let fd = openat(&dir, name, OFlags::CREATE | OFlags::EXCL | OFlags::WRONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC,
+            Mode::RUSR | Mode::WUSR)?;
+        if rustix::io::write(&fd, &[byte])? != 1 { return Err(Errno::IO); }
+        fstat(&fd)
+    };
+    let (a, b) = match (create("a", b'A'), create("b", b'B')) {
+        (Ok(a), Ok(b)) => (a, b),
+        (a, b) => {
+            for (n, st) in [("a", a), ("b", b)] { if let Ok(st) = st { remove_own(&dir, n, &st); } }
+            let _ = unlinkat(&parent, name.as_str(), AtFlags::REMOVEDIR);
+            return NoReplaceProbe::Failed;
+        }
+    };
+    let outcome = rustix::fs::renameat_with(&dir, "a", &dir, "b", RenameFlags::NOREPLACE);
+    // Read at most two bytes of "b" without following links.
+    let content = openat(&dir, "b", OFlags::RDONLY | OFlags::NOFOLLOW | OFlags::CLOEXEC, Mode::empty()).ok().and_then(|fd| {
+        let mut buf = [0u8; 2];
+        rustix::io::read(&fd, &mut buf).ok().map(|n| buf[..n].to_vec())
+    });
+    let verdict = match (outcome, content.as_deref()) {
+        (Err(e), Some(b"B")) if e == Errno::EXIST => NoReplaceProbe::Supported,
+        (Err(e), Some(b"B")) if e == Errno::INVAL || e == Errno::NOSYS => NoReplaceProbe::Unsupported,
+        (Ok(()), Some(b"A")) => NoReplaceProbe::Ignored,
+        _ => NoReplaceProbe::Failed,
+    };
+    // After an ignored flag "b" holds a's inode; remove whichever of ours remains.
+    remove_own(&dir, "a", &a);
+    remove_own(&dir, "b", &b);
+    remove_own(&dir, "b", &a);
+    // Fails (and leaves it) if anything foreign appeared inside.
+    let _ = unlinkat(&parent, name.as_str(), AtFlags::REMOVEDIR);
+    verdict
+}
+
+/// Unlinks `name` only if it is still the object identified by `st`.
+#[cfg(any(target_os = "linux", target_os = "android"))]
+fn remove_own<D: AsFd>(dir: D, name: &str, st: &rustix::fs::Stat) {
+    if let Ok(now) = rustix::fs::statat(&dir, name, AtFlags::SYMLINK_NOFOLLOW) {
+        if now.st_dev == st.st_dev && now.st_ino == st.st_ino {
+            let _ = rustix::fs::unlinkat(&dir, name, AtFlags::empty());
+        }
+    }
+}
+
+#[cfg(any(target_os = "linux", target_os = "android"))]
+pub(crate) fn getrandom_fill(out: &mut [u8]) -> std::io::Result<()> {
+    use std::io::Read;
+    std::fs::File::open("/dev/urandom")?.read_exact(out)
+}
+
+/// Staging folders must be private to this user, except on shared storage
+/// whose ownership and mode bits are synthesised (see module docs).
+#[cfg(unix)]
+pub(crate) fn staging_private(metadata: &cap_std::fs::Metadata, shared: bool) -> bool {
+    use cap_std::fs::{MetadataExt, PermissionsExt};
+    shared || (metadata.uid() == rustix::process::geteuid().as_raw() && metadata.permissions().mode() & 0o077 == 0)
+}
+

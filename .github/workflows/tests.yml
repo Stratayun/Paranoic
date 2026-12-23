@@ -1,0 +1,55 @@
+# Manual only. Runs the test suites in tests/: the Rust core suite (with fuzzing) and the Flutter interface tests.
+name: Tests
+on:
+  workflow_dispatch:
+    inputs:
+      fuzz_iterations:
+        description: Mutations per fuzz target
+        default: "2000"
+permissions:
+  contents: read
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: "0"
+      DBUS_SESSION_BUS_ADDRESS: "disabled:"
+      PARANOIC_FUZZ_ITERS: ${{ inputs.fuzz_iterations }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Binaries the tests start (WebDAV server, confined document worker)
+        working-directory: core
+        run: |
+          cargo build --locked -p paranoic-server
+          cargo build --locked -p paranoic-documents --features pdf --bin paranoic-pdf-worker
+      - name: Core tests
+        working-directory: tests/core
+        run: cargo test --locked --no-fail-fast
+
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: tests/app
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Flutter
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -sSfL "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" | tar xJ
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - name: Interface tests
+        run: flutter test

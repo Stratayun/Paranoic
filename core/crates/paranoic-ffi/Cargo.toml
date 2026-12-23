@@ -1,0 +1,25 @@
+[package]
+name = "paranoic-ffi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+paranoic-app = { path = "../paranoic-app" }
+flutter_rust_bridge = "=2.13.0"
+paranoic-host-android = { path = "../paranoic-host-android" }
+paranoic-host-desktop = { path = "../paranoic-host-desktop" }
+
+# The one crate where generated binding code may use `unsafe`.
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

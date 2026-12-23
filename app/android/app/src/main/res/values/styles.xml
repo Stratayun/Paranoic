@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paranoic always uses a dark glass palette, so LaunchTheme and NormalTheme stay dark even when OS Dark Mode is off. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">#161413</item>
+        <item name="android:windowSplashScreenBackground">#161413</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">#161413</item>
+    </style>
+</resources>

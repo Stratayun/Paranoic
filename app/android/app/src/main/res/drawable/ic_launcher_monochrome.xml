@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark in one colour for Android themed icons, inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:pathData="M51.39,24.72 Q54.00,23.21 56.61,24.72 L78.05,37.09 Q80.67,38.60 80.67,41.62 L80.67,66.38 Q80.67,69.40 78.05,70.91 L56.61,83.28 Q54.00,84.79 51.39,83.28 L29.95,70.91 Q27.33,69.40 27.33,66.38 L27.33,41.62 Q27.33,38.60 29.95,37.09 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2" />
+    <path
+        android:pathData="M37.27,71.66 Q36.74,71.36 36.74,70.75 L36.74,44.64 Q36.74,44.04 37.27,43.74 L53.48,34.38 Q54.00,34.08 54.52,34.38 L70.73,43.74 Q71.26,44.04 71.26,44.64 L71.26,63.36 Q71.26,63.96 70.73,64.26 L54.52,73.62 Q54.00,73.92 53.48,73.62 L49.00,71.03 Q48.47,70.73 48.47,70.13 L48.47,61.98 Q48.47,61.37 49.00,61.68 L53.48,64.26 Q54.00,64.57 54.52,64.26 L62.63,59.58 Q63.15,59.28 63.15,58.68 L63.15,49.32 Q63.15,48.72 62.63,48.42 L54.52,43.74 Q54.00,43.43 53.48,43.74 L45.37,48.42 Q44.85,48.72 44.85,49.32 L44.85,75.43 Q44.85,76.04 44.33,75.74 Z"
+        android:fillColor="#FFFFFF" />
+</vector>

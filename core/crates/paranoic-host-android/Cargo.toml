@@ -1,0 +1,22 @@
+[package]
+name = "paranoic-host-android"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+paranoic-app = { path = "../paranoic-app" }
+paranoic-bridge = { path = "../paranoic-bridge" }
+paranoic-core = { path = "../paranoic-core" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
+zeroize = "1.8"
+
+# JNI entry points need `unsafe` attributes; every block says why.
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

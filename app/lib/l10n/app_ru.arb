@@ -1,0 +1,3677 @@
+{
+  "@@locale": "ru",
+  "settingsTitle": "Настройки",
+  "settingsShellSubtitle": "Система и оформление",
+  "licensesTitle": "Сторонние компоненты",
+  "licensesSearch": "Найти библиотеку ({count})",
+  "@licensesSearch": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "licensesCount": "Лицензий: {count}",
+  "@licensesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "languageSystem": "Как в системе",
+  "tabHome": "Главная",
+  "tabHomeSubtitle": "Защита активна · локально",
+  "tabFiles": "Файлы",
+  "tabFilesSubtitle": "Управление файлами",
+  "tabMedia": "Медиа",
+  "tabMediaSubtitle": "Фото · видео · аудио",
+  "tabSecurity": "Защита",
+  "tabSecuritySubtitle": "Папки, ключи и вход",
+  "deleteFailure": "Не удалось удалить {failed} из {total}: {cause}",
+  "@deleteFailure": {
+    "placeholders": {
+      "failed": {},
+      "total": {},
+      "cause": {}
+    }
+  },
+  "deleteOneQuestion": "Удалить «{name}»?",
+  "@deleteOneQuestion": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "deleteManyQuestion": "Удалить объектов: {count}?",
+  "@deleteManyQuestion": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "commonCancel": "Отмена",
+  "commonDelete": "Удалить",
+  "deleteLogged": "Удаление: {way}, {result}",
+  "@deleteLogged": {
+    "placeholders": {
+      "way": {},
+      "result": {}
+    }
+  },
+  "lockWrongPassword": "Неверный пароль",
+  "lockTooManyAttempts": "Слишком много попыток. Подождите",
+  "lockPasswordTooShort": "Слишком короткий пароль",
+  "lockRecordDamaged": "Запись блокировки повреждена",
+  "lockCheckFailed": "Не удалось проверить пароль",
+  "lockWaitSeconds": "{reason} · ждать {seconds} с",
+  "@lockWaitSeconds": {
+    "placeholders": {
+      "reason": {},
+      "seconds": {}
+    }
+  },
+  "lockFingerprintNotConfirmedUsePassword": "Отпечаток не подтверждён. Введите пароль",
+  "lockEnterPassword": "Введите пароль входа",
+  "commonPassword": "Пароль",
+  "lockChecking": "Проверка…",
+  "lockSignIn": "Войти",
+  "lockByFingerprint": "По отпечатку",
+  "lockHonestNote": "Блокировка закрывает вход в приложение. Файлы шифруют только зашифрованные папки.",
+  "lockPasswordRemoved": "Пароль входа убран",
+  "lockPasswordSet": "Пароль входа задан",
+  "lockSetPasswordFirst": "Сначала задайте пароль входа",
+  "lockNoFingerprintEnrolled": "На телефоне не настроен отпечаток",
+  "lockFingerprintUnavailable": "Отпечаток на этом телефоне недоступен",
+  "lockFingerprintOn": "Вход по отпечатку включён",
+  "lockFingerprintNotConfirmed": "Отпечаток не подтверждён",
+  "lockAppPassword": "Пароль входа",
+  "lockPasswordIsSet": "Задан · приложение открывается только с ним",
+  "lockPasswordNotSet": "Не задан · приложение открывается без пароля",
+  "commonChange": "Сменить",
+  "commonSet": "Задать",
+  "commonRemove": "Убрать",
+  "lockFingerprintSignIn": "Вход по отпечатку",
+  "lockFingerprintCaption": "Быстрый вход вместо пароля",
+  "lockSettingsNote": "Блокировка закрывает вход в приложение, но не шифрует файлы. Для шифрования — зашифрованные папки.",
+  "lockConfirmPassword": "Подтвердите пароль",
+  "lockEnterCurrent": "Введите текущий пароль",
+  "lockMinLength": "Не короче {count} знаков",
+  "@lockMinLength": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "lockPasswordsDiffer": "Пароли не совпадают",
+  "lockCurrentPassword": "Текущий пароль",
+  "lockNewPassword": "Новый пароль",
+  "lockRepeatNewPassword": "Повторите новый пароль",
+  "lockForgottenNote": "Не короче {count} знаков. Забытый пароль входа можно сбросить только очисткой данных приложения.",
+  "@lockForgottenNote": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "commonDone": "Готово",
+  "cloudTitle": "Свой сервер",
+  "cloudNoConnections": "Нет подключений",
+  "cloudConnectedCount": "Подключено: {count}",
+  "@cloudConnectedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cloudEmptyRemark": "Ваши файлы — там, где вы решите. Без нас посередине.",
+  "cloudServers": "Серверы",
+  "cloudConnectedInFiles": "Подключено · есть в Файлах",
+  "commonConnect": "Подключить",
+  "cloudWebdavSubtitle": "Свой сервер, NAS",
+  "cloudNextcloudSubtitle": "Через WebDAV, пароль приложения",
+  "cloudPasswordNote": "Пароль сервера хранится только запечатанным ключом устройства. Приложение не ходит в сеть без вашей команды.",
+  "cloudNextcloudSheetSubtitle": "Адрес сервера и пароль приложения",
+  "cloudWebdavSheetSubtitle": "Адрес папки WebDAV",
+  "cloudServerAddress": "Адрес сервера",
+  "cloudAddressHttps": "Адрес (https://…)",
+  "cloudLogin": "Логин",
+  "cloudAppPassword": "Пароль приложения",
+  "cloudConnecting": "Подключаем…",
+  "cloudConnectedNotice": "«{name}» подключён и есть в Файлах",
+  "@cloudConnectedNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "cloudLoginRefused": "Сервер не принял логин или пароль.",
+  "cloudConnectFailed": "Не удалось подключиться. Проверьте адрес (нужен https) и сеть.",
+  "cloudWebdavServer": "Сервер WebDAV",
+  "cloudForgetServer": "Забыть сервер",
+  "cloudForgetSubtitle": "Файлы на сервере не трогаются",
+  "cloudForgotten": "«{name}» забыт, пароль удалён",
+  "@cloudForgotten": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "cloudForgetBusy": "Не удалось забыть «{name}»: идёт работа с ним",
+  "@cloudForgetBusy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "cloudTrustNote": "Подключайте только серверы, которым доверяете. Владелец сервера видит всё, что лежит там без шифрования: для личного создайте на сервере зашифрованную папку.",
+  "labelFavorites": "Избранное",
+  "categoryPhoto": "Фото",
+  "categoryVideo": "Видео",
+  "categoryAudio": "Аудио",
+  "categoryDocuments": "Документы",
+  "categoryArchives": "Архивы",
+  "categoryDownloads": "Загрузки",
+  "mediaAll": "Все",
+  "mediaAlbums": "Альбомы",
+  "securityKeyNotCreated": "Ключ приложения ещё не создан",
+  "vaultSaveCopy": "Сохранить копию",
+  "commonClose": "Закрыть",
+  "viewerZoom": "Масштаб",
+  "spaceDevice": "На устройстве",
+  "spaceApp": "В приложении",
+  "openAsTextFailed": "Не удалось открыть «{name}» как текст",
+  "@openAsTextFailed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "openingElsewhere": "Открывается в другом приложении",
+  "noAppForExtension": "Нет приложения для .{ext}",
+  "@noAppForExtension": {
+    "placeholders": {
+      "ext": {}
+    }
+  },
+  "errorCause": "Техническая причина",
+  "errorStack": "Стек (без личных путей)",
+  "errorCopy": "Скопировать ошибку",
+  "errorCopied": "Детали ошибки скопированы",
+  "commonDetails": "Подробнее",
+  "recentTitle": "Недавние файлы",
+  "recentOff": "История выключена",
+  "recentOffRemark": "Запоминание включается в настройках Главной.",
+  "recentUnavailable": "История недоступна",
+  "recentReopen": "Откройте список снова.",
+  "recentEmpty": "История пуста",
+  "recentEmptyRemark": "Здесь появятся открытые файлы.",
+  "zipReadFailed": "Не удалось прочитать ZIP-архив.",
+  "sizeBytes": "{n} Б",
+  "@sizeBytes": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "sizeKb": "{n} КБ",
+  "@sizeKb": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "sizeMb": "{n} МБ",
+  "@sizeMb": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "zipInMemory": "Архив в памяти",
+  "zipSummary": "ZIP · {count} файлов · только просмотр",
+  "@zipSummary": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "commonFolder": "Папка",
+  "zipMemoryNote": "Содержимое архива читается в памяти без записи на диск.",
+  "startJournalDamaged": "Журнал операций не прошёл проверку целостности: в нём есть записи без защиты, хотя ключ устройства уже существует. Так выглядит подмена, поэтому журнал не открыт. Данные не изменены.",
+  "startKeyUnavailable": "Журнал операций защищён ключом устройства, а ключ сейчас недоступен (связка ключей закрыта или ключ удалён). Данные не изменены.",
+  "startCoreMissing": "В этой сборке не найдено ядро Paranoic. Переустановите приложение из доверенного источника.",
+  "startCoreFailed": "Ядро не смогло открыть данные приложения. Данные не изменены.",
+  "startTitle": "Paranoic не открыл свои данные",
+  "startCode": "Код: {code}",
+  "@startCode": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "jobNewFolder": "Новая папка",
+  "jobNewFile": "Новый файл",
+  "jobCopy": "Копирование",
+  "jobMove": "Перемещение",
+  "jobDelete": "Удаление",
+  "jobRename": "Переименование",
+  "jobRecovery": "Восстановление",
+  "jobSave": "Сохранение",
+  "jobFailed": "Не выполнено",
+  "jobCancelled": "Отменено",
+  "jobAttention": "Требует внимания",
+  "appFolderUnavailable": "Папка приложения недоступна",
+  "documentsSubtitle": "PDF, Office, книги и текст",
+  "notesNew": "Новая заметка",
+  "textNew": "Новый текст",
+  "documentsUnavailable": "Документы недоступны",
+  "commonRefreshList": "Обновите список.",
+  "documentsPartial": "Показана часть документов.",
+  "documentsNotFound": "Документы не найдены",
+  "documentsNoteRemark": "Создайте заметку — она останется внутри приложения.",
+  "documentsFromPlaces": "Файлы из подключённых мест появятся здесь.",
+  "placeAppFolder": "Папка приложения",
+  "placeInternal": "Внутренняя память",
+  "placeInternalShort": "Память",
+  "placeRemovable": "Съёмный носитель",
+  "placeDrive": "Накопитель",
+  "placeReadOnly": "только чтение",
+  "fileOpenPreview": "Открыть / предпросмотр",
+  "fileOpen": "Открыть",
+  "fileOpenWith": "Открыть с помощью",
+  "fileProperties": "Свойства",
+  "fileSelect": "Выбрать",
+  "fileCopy": "Копировать",
+  "fileMove": "Переместить",
+  "fileRename": "Переименовать",
+  "fileToArchive": "В архив",
+  "fileShare": "Поделиться",
+  "fileTransfer": "Передача",
+  "fileLabels": "Метки файла",
+  "fileMore": "Ещё",
+  "filesItemsCount": "{count} объектов",
+  "@filesItemsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "filesCopyItem": "Копировать {what}",
+  "@filesCopyItem": {
+    "placeholders": {
+      "what": {}
+    }
+  },
+  "filesMoveItem": "Переместить {what}",
+  "@filesMoveItem": {
+    "placeholders": {
+      "what": {}
+    }
+  },
+  "filesDestination": "Куда",
+  "filesReadOnlyPlace": "В это место записывать нельзя",
+  "filesCopyHere": "Копировать сюда",
+  "filesMoveHere": "Переместить сюда",
+  "commonOperationFailed": "Не удалось выполнить операцию",
+  "filesInvalidOrExistingName": "Такое имя уже есть или оно недопустимо",
+  "filesNoAppForFile": "Нет приложения для этого файла",
+  "filesDeletedItem": "Удалено: {what}",
+  "@filesDeletedItem": {
+    "placeholders": {
+      "what": {}
+    }
+  },
+  "filesDeleteIncomplete": "Удаление не завершено",
+  "labelArchive": "Архив",
+  "commonCreate": "Создать",
+  "filesCreateFolder": "Папку",
+  "filesScanDocument": "Скан документа",
+  "filesEncryptedVault": "Зашифрованная папка",
+  "filesCreateFolderFailed": "Не удалось создать папку",
+  "filesSortTitle": "Сортировка",
+  "filesSortSubtitle": "Сохраняется в Настройки → Файлы",
+  "filesSortByName": "По имени",
+  "filesSortByDate": "По дате",
+  "filesSortBySize": "По размеру",
+  "filesSortByType": "По типу",
+  "filesCopyQuoted": "Копировать «{name}»",
+  "@filesCopyQuoted": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "filesMoveQuoted": "Переместить «{name}»",
+  "@filesMoveQuoted": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "filesCopyFailed": "Не удалось скопировать файл",
+  "filesMoveFailed": "Не удалось переместить файл",
+  "filesRenamed": "Переименовано: {name}",
+  "@filesRenamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "filesAddedToFavorites": "Добавлено в Избранное",
+  "filesRemovedFromFavorites": "Убрано из Избранного",
+  "filesFavoritesUpdateFailed": "Не удалось обновить Избранное",
+  "filesDeletedQuoted": "Удалено: «{name}»",
+  "@filesDeletedQuoted": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "filesShowLocation": "Показать расположение",
+  "filesRemoveFromFavorites": "Убрать из Избранного",
+  "filesAddToFavorites": "В Избранное",
+  "filesKindImage": "Изображение",
+  "filesContentTypeUnknown": "Не определён по содержимому",
+  "commonReadFailed": "Не удалось прочитать",
+  "filesPropWhere": "Где",
+  "filesPropSize": "Размер",
+  "filesPropModified": "Изменён",
+  "filesPropContentType": "Тип по содержимому",
+  "commonChecking": "Проверяется…",
+  "filesComputeHash": "Посчитать",
+  "filesComputing": "Считается…",
+  "commonBack": "Назад",
+  "filesPlaceRoot": "Корень места",
+  "filesHere": "Сюда",
+  "pickerChooseFolder": "Выберите папку",
+  "pickerSelectThisFolder": "Выбрать эту папку",
+  "pickerChooseFiles": "Выберите файлы",
+  "commonAdd": "Добавить",
+  "pickerFileTooLarge": "Больше {limit}: такой файл сюда не поместится",
+  "@pickerFileTooLarge": {
+    "placeholders": {
+      "limit": {}
+    }
+  },
+  "pickerReadFolderFailed": "Папку не удалось прочитать",
+  "commonNothingFound": "Ничего не найдено",
+  "commonFolderEmpty": "Папка пуста",
+  "pickerNoSubfolders": "Вложенных папок нет",
+  "pickerUp": "Выше",
+  "pickerSearchFileIn": "Найти файл в «{title}»",
+  "@pickerSearchFileIn": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "pickerSearchFolderIn": "Найти папку в «{title}»",
+  "@pickerSearchFolderIn": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "filesUnpinTabFirst": "Сначала открепите вкладку",
+  "filesTabPinned": "Вкладка закреплена",
+  "filesTabUnpinned": "Вкладка откреплена",
+  "filesAllDocuments": "Все документы",
+  "filesDownloadsSubtitle": "Полученные файлы",
+  "commonObjectsCount": "Объектов: {count}",
+  "@commonObjectsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "toolScannerTitle": "Сканер",
+  "toolScannerSubtitle": "Фото и сканы в PDF",
+  "toolTransferTitle": "Передача по QR",
+  "toolTransferSubtitle": "Локально без облака",
+  "filesSearchHint": "Искать файлы и папки",
+  "filesPlacesSection": "МЕСТА ХРАНЕНИЯ",
+  "filesUsedSpace": "Занято {value}",
+  "@filesUsedSpace": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "filesDeviceFolders": "Папки устройства",
+  "filesConnectFolder": "Подключить папку",
+  "filesConnectFolderSubtitle": "Папка на устройстве или SD",
+  "filesCloudSubtitle": "WebDAV · Nextcloud · только доверенные",
+  "filesToolsSection": "РАБОТА С ФАЙЛАМИ",
+  "vaultFolderTitle": "Зашифрованная папка",
+  "filesPlacesTitle": "Места",
+  "filesFilterInFolder": "Фильтр в папке…",
+  "filesSearchEverywhere": "Везде",
+  "filesPlaceTitle": "Место",
+  "filesFolderOnDevice": "Папка на устройстве",
+  "filesNotConnected": "Не подключены",
+  "filesTrashTitle": "Корзина",
+  "filesCannotConnectFolder": "Эту папку подключить нельзя",
+  "filesConnectedPlace": "Подключено: {title}",
+  "@filesConnectedPlace": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "filesSelectedCount": "Выбрано {count}",
+  "@filesSelectedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "commonEmpty": "Пусто",
+  "filesDualPane": "Две панели",
+  "commonSelectedColon": "Выбрано: {count}",
+  "@commonSelectedColon": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "filesSecondPane": "Вторая панель",
+  "filesSecondPaneSwitch": "Вторая панель · сменить место",
+  "filesMoveShort": "Перенести",
+  "filesSelectInLeftPane": "Выберите файлы в левой панели",
+  "filesSelectedLeft": "Выбрано слева: {count}",
+  "@filesSelectedLeft": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "filesStoragesHeader": "Места",
+  "filesQuickAccessHeader": "Быстрый доступ",
+  "filesBookmarks": "Закладки",
+  "filesRecentShort": "Недавние",
+  "monthJan": "янв.",
+  "monthFeb": "февр.",
+  "monthMar": "марта",
+  "monthApr": "апр.",
+  "monthMay": "мая",
+  "monthJun": "июня",
+  "monthJul": "июля",
+  "monthAug": "авг.",
+  "monthSep": "сент.",
+  "monthOct": "окт.",
+  "monthNov": "нояб.",
+  "monthDec": "дек.",
+  "filesPropType": "Тип",
+  "filesPropLocation": "Расположение",
+  "usageApps": "Приложения",
+  "usageSystem": "Система",
+  "usageOtherFiles": "Другие файлы",
+  "fileCopyNameWithExt": "{stem} (копия){ext}",
+  "@fileCopyNameWithExt": {
+    "placeholders": {
+      "stem": {},
+      "ext": {}
+    }
+  },
+  "fileCopyName": "{name} (копия)",
+  "@fileCopyName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "folderWithDate": "Папка{date}",
+  "@folderWithDate": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "unitB": "Б",
+  "unitKb": "КБ",
+  "unitMb": "МБ",
+  "unitGb": "ГБ",
+  "unitTb": "ТБ",
+  "homeRecentCleared": "История недавних очищена",
+  "homeRecentClearFailed": "Не удалось очистить историю",
+  "storageStatusCritical": "Критично",
+  "storageStatusLow": "Мало места",
+  "storageStatusOk": "В норме",
+  "homeDeviceStorage": "Память устройства",
+  "homeCalculating": "Считаем…",
+  "homeStorageUsedOfTotal": "{used} из {total} ГБ",
+  "@homeStorageUsedOfTotal": {
+    "placeholders": {
+      "used": {},
+      "total": {}
+    }
+  },
+  "homeSliceGb": "{title} {gb} ГБ",
+  "@homeSliceGb": {
+    "placeholders": {
+      "title": {},
+      "gb": {}
+    }
+  },
+  "homeTasksTitle": "Задачи",
+  "homeTasksIdle": "Нет активных задач",
+  "homeTimeRecently": "Недавно",
+  "homeTimeToday": "Сегодня · {hh}:{mm}",
+  "@homeTimeToday": {
+    "placeholders": {
+      "hh": {},
+      "mm": {}
+    }
+  },
+  "homeTimeYesterday": "Вчера · {hh}:{mm}",
+  "@homeTimeYesterday": {
+    "placeholders": {
+      "hh": {},
+      "mm": {}
+    }
+  },
+  "homeRecentTitle": "Недавнее",
+  "homeRecentDisabled": "История недавних выключена в настройках.",
+  "homeRecentEmptyNote": "Открытые файлы появятся здесь. Содержимое зашифрованных папок не запоминается.",
+  "homeRecentHiddenNote": "Отключи скрытие имён для просмотра",
+  "homeAllHistory": "Вся история →",
+  "workspaceDocsSub": "PDF, Office, текст",
+  "toolCleanupTitle": "Очистка",
+  "workspaceCleanupSub": "Дубликаты и размеры",
+  "workspaceTrashSub": "Удалённые файлы",
+  "commonSearch": "Поиск",
+  "workspaceSearchSub": "По всем местам",
+  "workspaceRecentSub": "Вся история",
+  "sizeGb": "{n} ГБ",
+  "@sizeGb": {
+    "placeholders": {
+      "n": {}
+    }
+  },
+  "workspaceAlreadyPinned": "«{title}» уже в избранном",
+  "@workspaceAlreadyPinned": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "workspacePinnedValue": "Закреплено: {value}",
+  "@workspacePinnedValue": {
+    "placeholders": {
+      "value": {}
+    }
+  },
+  "workspacePinTitle": "Добавить в избранное",
+  "workspacePinSubtitle": "Папка, место или инструмент",
+  "workspacePinDeviceFolder": "Папка",
+  "workspacePinDeviceFolderSub": "Выбрать на телефоне или накопителе",
+  "workspacePlacesSection": "МЕСТА",
+  "commonFolders": "Папки",
+  "workspaceToolsSection": "ИНСТРУМЕНТЫ",
+  "workspacePinFolderTitle": "Добавить папку",
+  "workspacePinAction": "Добавить",
+  "commonRoot": "Корень",
+  "workspaceReorder": "Порядок",
+  "workspaceEmptyTitle": "Здесь пока пусто",
+  "workspaceEmptyBody": "Отметьте файл или папку звёздочкой в меню «⋮» или добавьте место и инструмент отсюда.",
+  "workspaceAddPin": "Добавить",
+  "workspaceFavoriteFilesSection": "ПАПКИ И ФАЙЛЫ",
+  "workspaceSubtitle": "Места, инструменты, папки и файлы",
+  "galleryNoDate": "Без даты",
+  "commonToday": "Сегодня",
+  "commonYesterday": "Вчера",
+  "monthJanFull": "января",
+  "monthFebFull": "февраля",
+  "monthMarFull": "марта",
+  "monthAprFull": "апреля",
+  "monthMayFull": "мая",
+  "monthJunFull": "июня",
+  "monthJulFull": "июля",
+  "monthAugFull": "августа",
+  "monthSepFull": "сентября",
+  "monthOctFull": "октября",
+  "monthNovFull": "ноября",
+  "monthDecFull": "декабря",
+  "gallerySortLargest": "Сначала крупные",
+  "galleryAllShots": "Все снимки",
+  "galleryPreviewUnavailable": "Встроенный просмотр {ext} пока недоступен.",
+  "@galleryPreviewUnavailable": {
+    "placeholders": {
+      "ext": {}
+    }
+  },
+  "commonOpenInOtherApp": "Открыть в другом приложении",
+  "galleryOpenOtherFailed": "Не удалось передать файл другому приложению",
+  "galleryImportTitle": "Импорт в Медиа",
+  "galleryImportDest": "Куда скопировать",
+  "galleryImportHere": "Импортировать сюда",
+  "galleryImportFailed": "Не удалось импортировать файлы",
+  "galleryImportedPartial": "Импортировано {ok} из {total}",
+  "@galleryImportedPartial": {
+    "placeholders": {
+      "ok": {},
+      "total": {}
+    }
+  },
+  "galleryImportedCount": "Импортировано: {count}",
+  "@galleryImportedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "galleryMoveCount": "Переместить ({count})",
+  "@galleryMoveCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "galleryCopyCount": "Копировать ({count})",
+  "@galleryCopyCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "galleryMoveStart": "Перемещение: 0 из {total}…",
+  "@galleryMoveStart": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "galleryCopyStart": "Копирование: 0 из {total}…",
+  "@galleryCopyStart": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "galleryMoveProgress": "Перемещение: {done} из {total}…",
+  "@galleryMoveProgress": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "galleryCopyProgress": "Копирование: {done} из {total}…",
+  "@galleryCopyProgress": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "galleryMovedPartial": "Перемещено {ok} из {total}",
+  "@galleryMovedPartial": {
+    "placeholders": {
+      "ok": {},
+      "total": {}
+    }
+  },
+  "galleryCopiedPartial": "Скопировано {ok} из {total}",
+  "@galleryCopiedPartial": {
+    "placeholders": {
+      "ok": {},
+      "total": {}
+    }
+  },
+  "galleryMovedCount": "Перемещено: {count}",
+  "@galleryMovedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "galleryCopiedCount": "Скопировано: {count}",
+  "@galleryCopiedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "gallerySelectMediaForClean": "Выберите фото или видео для очистки метаданных",
+  "galleryCleanAndroidOnly": "Очистка метаданных пока доступна на Android",
+  "galleryCleanStart": "Чистые копии: 0 из {total}…",
+  "@galleryCleanStart": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "galleryCleanCreating": "Создаём чистые копии ({count})…",
+  "@galleryCleanCreating": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "galleryCleanProgress": "Чистые копии: {done} из {total}…",
+  "@galleryCleanProgress": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "galleryCleanPartial": "Чистые копии: {ok} из {total}",
+  "@galleryCleanPartial": {
+    "placeholders": {
+      "ok": {},
+      "total": {}
+    }
+  },
+  "galleryCleanDone": "Чистые копии готовы: {count} · оригиналы не изменены",
+  "@galleryCleanDone": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "gallerySortAndSettings": "Сортировка и настройки",
+  "galleryMediaSection": "Раздел «Медиа»",
+  "gallerySortNewest": "Новые",
+  "gallerySortOldest": "Старые",
+  "commonName": "Имя",
+  "galleryGridView": "Вид сетки",
+  "galleryGrid3": "3 в ряд",
+  "galleryGrid4": "4 в ряд",
+  "galleryGrid5": "5 в ряд",
+  "galleryGroupByDay": "Группировать по дням",
+  "galleryMuteVideos": "Видео без звука",
+  "galleryShowPhotoInfo": "Сведения о снимке под фото",
+  "gallerySourceFolders": "Папки-источники",
+  "galleryShowAllHidden": "Показать все ({count} скрыто)",
+  "@galleryShowAllHidden": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "gallerySourceFoldersHint": "Отключите лишние папки (например голосовые WhatsApp), чтобы они не засоряли галерею и «Аудио».",
+  "galleryFoldersAfterScan": "Папки появятся после сканирования медиа",
+  "commonKindFilesCount": "{kind} · {count} файлов",
+  "@commonKindFilesCount": {
+    "placeholders": {
+      "kind": {},
+      "count": {}
+    }
+  },
+  "commonWorking": "Выполняем…",
+  "galleryMultiSelectHint": "Долгое нажатие или тап добавляют файлы",
+  "galleryRecentMedia": "Недавние медиа",
+  "galleryHiddenFoldersCount": "Скрыто папок: {count}",
+  "@galleryHiddenFoldersCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "gallerySearchHint": "Поиск по фото, видео и аудио",
+  "galleryNoAudio": "Аудио не найдено",
+  "galleryNoStarred": "Отмеченные звёздочкой",
+  "galleryNoPhotoVideo": "Здесь пока нет фото и видео",
+  "galleryTryAnotherQuery": "Попробуйте другое слово или очистите фильтр",
+  "galleryStarTip": "Отметьте файл: «Ещё» → «Метки файла» → «Избранное»",
+  "gallerySearchingPlaces": "Ищем во всех подключённых местах",
+  "galleryActionCopy": "Копия",
+  "galleryActionMove": "Перенос",
+  "galleryActionStripExif": "Без EXIF",
+  "galleryNoAlbums": "Альбомов пока нет",
+  "photoEditorAndroidOnly": "Сохранение правок фото пока доступно на Android",
+  "photoEditorSavedCopy": "Сохранена копия: {name}",
+  "@photoEditorSavedCopy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "commonSaveCopyFailed": "Не удалось сохранить копию",
+  "commonEdit": "Правка",
+  "photoEditorSubtitle": "{name} · оригинал не меняется",
+  "@photoEditorSubtitle": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "commonReset": "Сбросить",
+  "photoEditorRotate": "Повернуть",
+  "photoEditorFlip": "Отразить",
+  "commonSaving": "Сохраняем…",
+  "photoEditorCrop": "Кадрирование",
+  "photoEditorOriginal": "Оригинал",
+  "photoEditorBrightness": "Яркость",
+  "viewerOpenDocFailed": "Не удалось открыть. Возможно, файл повреждён или воркер документов недоступен в этой сборке.",
+  "commonOfTotal": "{current} из {total}",
+  "@commonOfTotal": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "viewerNoFileAccess": "Нет доступа к файлу.",
+  "viewerPhotoTooLarge": "Фото превышает лимит размера или разрешения для просмотра.",
+  "viewerPhotoCorrupt": "Не удалось прочитать изображение. Возможно, файл повреждён.",
+  "viewerPhotoUnavailable": "Просмотр фото временно недоступен.",
+  "viewerPhotoOpenFailed": "Не удалось открыть фото. Проверьте формат и доступность файла.",
+  "commonRetry": "Повторить",
+  "viewerCustomMetaTitle": "Свои метаданные",
+  "viewerCustomMetaSub": "Создаёт чистую копию без GPS и модели камеры",
+  "viewerMetaAuthor": "Автор",
+  "viewerMetaAuthorHint": "Имя или подпись",
+  "viewerMetaDescription": "Описание",
+  "viewerMetaDescriptionHint": "Заметка или комментарий",
+  "viewerMetaDate": "Дата",
+  "viewerMetaDateHint": "ГГГГ:ММ:ДД ЧЧ:ММ:СС",
+  "viewerSaveCopyWithTags": "Сохранить копию с тегами",
+  "viewerSavingWithMeta": "Сохраняем копию с метаданными…",
+  "commonSavedItem": "Сохранено: {name}",
+  "@commonSavedItem": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "viewerWriteMetaFailed": "Не удалось записать метаданные",
+  "viewerInfoAndMeta": "Сведения и метаданные",
+  "commonFile": "Файл",
+  "viewerInPlaceRoot": "В корне места",
+  "viewerInVault": "В зашифрованной папке",
+  "viewerMetaCamera": "Камера",
+  "viewerMetaTaken": "Дата съёмки",
+  "viewerMetaGps": "Геометка GPS",
+  "viewerMetaPresent": "Присутствует в файле",
+  "viewerIsolation": "Изоляция",
+  "viewerPhotoIsolated": "Снимок разбирается в изолированном процессе",
+  "viewerStripMeta": "Без метаданных",
+  "viewerCreatingCleanCopy": "Создаём чистую копию…",
+  "viewerCleanCopySaved": "Чистая копия: {name}",
+  "@viewerCleanCopySaved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "viewerStripMetaFailed": "Не удалось очистить метаданные",
+  "viewerCustomTags": "Свои теги",
+  "viewerRotate": "Поворот",
+  "viewerFilmstrip": "Лента",
+  "viewerExportToEdit": "Для правки сначала сохраните копию из зашифрованной папки",
+  "commonNext": "Далее",
+  "viewerFitScreen": "Экран",
+  "viewerOtherAppSub": "Другое приложение на этом устройстве",
+  "viewerAddToFavorites": "В избранное",
+  "viewerCleanCopyTitle": "Копия без метаданных",
+  "viewerCleanCopySub": "Убирает EXIF, GPS и теги · оригинал не меняется",
+  "viewerDocSearchTitle": "Поиск в документе",
+  "viewerPdfPageRemoved": "Эта страница была убрана из копии",
+  "viewerPdfPageNote": "Заметка на странице",
+  "viewerPdfNoteHint": "Текст заметки",
+  "viewerExportToSaveCopy": "Чтобы сохранить копию, сначала извлеките файл из зашифрованной папки",
+  "viewerPdfExportAndroidOnly": "Сохранение копии PDF с пометками пока доступно на Android",
+  "viewerPdfSavingCopy": "Сохраняем копию PDF ({count} стр.)…",
+  "@viewerPdfSavingCopy": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "viewerSavedCopyUntouched": "Сохранено: {name} · оригинал не изменён",
+  "@viewerSavedCopyUntouched": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "viewerPdfSaveCopyFailed": "Не удалось сохранить копию PDF",
+  "viewerPdfPages": "Страницы",
+  "viewerPdfPagesSub": "Порядок и удаление сохраняются в копии",
+  "viewerPageNumber": "Страница {num}",
+  "@viewerPageNumber": {
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "viewerToolScroll": "Листать",
+  "viewerToolPen": "Ручка",
+  "viewerToolHighlighter": "Маркер",
+  "viewerToolText": "Текст",
+  "viewerToolSignature": "Подпись",
+  "viewerDocumentTitle": "Документ",
+  "viewerDocumentPages": "Документ · {count} стр.",
+  "@viewerDocumentPages": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "viewerReadingTheme": "Тема чтения",
+  "viewerThemeLight": "Светлая",
+  "viewerThemeSepia": "Сепия",
+  "viewerThemeDark": "Тёмная",
+  "viewerNoBookmarksHint": "Нет закладок. Значок закладки сверху отмечает текущую страницу.",
+  "viewerReadingMode": "Режим чтения",
+  "viewerReadingModeSub": "Без панелей · двойное касание возвращает",
+  "viewerPagesOrderSub": "Порядок и удаление",
+  "viewerNoAppShort": "Нет приложения",
+  "viewerPdfEditPageStatus": "Правка · страница {current} из {total}",
+  "@viewerPdfEditPageStatus": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "viewerPdfPageZoomStatus": "Страница {current} из {total} · {zoom}%",
+  "@viewerPdfPageZoomStatus": {
+    "placeholders": {
+      "current": {},
+      "total": {},
+      "zoom": {}
+    }
+  },
+  "viewerSearchHint": "Слово или фраза",
+  "commonFind": "Найти",
+  "archivePasswordTitle": "Пароль архива",
+  "archiveExtractAllFolder": "{name} (файлы)",
+  "@archiveExtractAllFolder": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "archiveExtractSelectedFolder": "{name} (выбранные)",
+  "@archiveExtractSelectedFolder": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "archiveExtractedTo": "Извлечено в папку «{folder}»",
+  "@archiveExtractedTo": {
+    "placeholders": {
+      "folder": {}
+    }
+  },
+  "archiveExtractFailed": "Не удалось извлечь. Возможно, папка «{folder}» уже есть.",
+  "@archiveExtractFailed": {
+    "placeholders": {
+      "folder": {}
+    }
+  },
+  "archiveKind7z": "Архив 7z",
+  "archiveKindZip": "Архив ZIP",
+  "archiveWithPassword": "С паролем",
+  "archiveWithoutPassword": "Без пароля",
+  "archiveSafetyCheck": "Проверка содержимого",
+  "archiveSafetySub": "Пути без выхода за пределы папки, разбор в изолированном процессе",
+  "archiveTotalSize": "Объём",
+  "archiveSizeInFiles": "{size} в {count} файлах",
+  "@archiveSizeInFiles": {
+    "placeholders": {
+      "size": {},
+      "count": {}
+    }
+  },
+  "archiveWeakCryptoTitle": "Слабое шифрование",
+  "archiveWeakCryptoSub": "ZipCrypto устарел",
+  "commonNothingSelected": "Ничего не выбрано",
+  "archiveExtracting": "Извлекаем…",
+  "commonAll": "Всё",
+  "archiveExtract": "Извлечь",
+  "viewerOpenWithShort": "Открыть с…",
+  "archiveZipCryptoWarning": "Часть файлов зашифрована устаревшим ZipCrypto — это слабая защита.",
+  "archiveReadNote": "Архив читается без распаковки. «Извлечь всё» создаст папку рядом с архивом.",
+  "bookTocTitle": "Оглавление",
+  "bookNoHeadings": "Заголовков не найдено",
+  "bookSectionsCount": "Разделов: {count}",
+  "@bookSectionsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "bookSliderTip": "Используйте ползунок внизу, чтобы быстро перейти к нужному месту книги.",
+  "bookReadingSettings": "Настройки чтения",
+  "bookChapterJump": "Переход по главам",
+  "viewerSpreadsheetZoom": "Таблица · {zoom}%",
+  "@viewerSpreadsheetZoom": {
+    "placeholders": {
+      "zoom": {}
+    }
+  },
+  "viewerDocumentProgressZoom": "Документ · {progress}% · {zoom}%",
+  "@viewerDocumentProgressZoom": {
+    "placeholders": {
+      "progress": {},
+      "zoom": {}
+    }
+  },
+  "viewerDocumentTruncated": "Показана только часть: документ больше предела просмотра.",
+  "mediaPlaybackUnsupported": "Этот формат не воспроизводится.",
+  "mediaMutedBadge": "без звука",
+  "videoTrimExportFirst": "Для обрезки сначала сохраните видео из зашифрованной папки",
+  "videoTrimAndroidOnly": "Обрезка видео пока доступна на Android",
+  "videoTrimWaitDuration": "Подождите загрузки длительности видео",
+  "videoTrimTooShort": "Выберите фрагмент длиннее 0,5 с",
+  "videoTrimSaving": "Сохраняем фрагмент…",
+  "videoTrimSuffix": "фрагмент",
+  "videoTrimSaved": "Фрагмент сохранён: {name}",
+  "@videoTrimSaved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "videoTrimSaveFailed": "Не удалось сохранить фрагмент",
+  "videoCleanCreating": "Создаём чистую копию видео…",
+  "commonInfo": "Сведения",
+  "videoPropFrame": "Кадр",
+  "mediaPropDuration": "Длительность",
+  "mediaPropReading": "Чтение",
+  "mediaReadDirect": "Напрямую из папки устройства",
+  "mediaReadThroughCore": "Через ядро, без копии на диске",
+  "videoCleanSub": "Убирает GPS и служебные теги · без перекодирования",
+  "videoTrimRange": "Фрагмент {start}–{end} · {length}",
+  "@videoTrimRange": {
+    "placeholders": {
+      "start": {},
+      "end": {},
+      "length": {}
+    }
+  },
+  "commonExport": "Экспорт",
+  "audioPlayerBadge": "АУДИО",
+  "editorSavedName": "Сохранено · {name}",
+  "@editorSavedName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "editorSaveFailedName": "Не удалось сохранить · {name}",
+  "@editorSaveFailedName": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "editorFileChangedTitle": "Файл изменился",
+  "editorFileChangedSub": "После открытия его изменили в другом месте. Он не перезаписан.",
+  "editorSaveAsCopy": "Сохранить правку копией",
+  "editorSavedAs": "Сохранено как «{name}»",
+  "@editorSavedAs": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "editorInsertBlockTitle": "Вставить блок",
+  "editorMarkdownSub": "Форматирование Markdown",
+  "editorHeadingsSection": "ЗАГОЛОВКИ И ТЕКСТ",
+  "editorMdH1": "H1 Заголовок",
+  "editorMdH2": "H2 Раздел",
+  "editorMdH3": "H3 Подраздел",
+  "editorMdBold": "Жирный",
+  "editorMdItalic": "Курсив",
+  "editorMdStrike": "Зачёркнутый",
+  "editorListsSection": "СПИСКИ И БЛОКИ",
+  "editorMdChecklist": "Чек-лист (задача)",
+  "editorMdChecklistSub": "- [ ] Пункт",
+  "editorMdBulletList": "Маркированный список",
+  "editorMdBulletSub": "- Элемент",
+  "editorMdNumberedList": "Нумерованный список",
+  "editorMdNumberedSub": "1. Первый шаг",
+  "editorMdQuote": "Цитата",
+  "editorMdQuoteSub": "> Текст цитаты",
+  "editorMdCodeBlock": "Блок кода",
+  "editorMdCodeSub": "```код```",
+  "editorMdTable": "Таблица",
+  "editorMdTableSub": "2 колонки × 2 строки",
+  "editorMdTableTemplate": "| Колонка 1 | Колонка 2 |\n| --- | --- |\n| Значение | Значение |\n",
+  "editorMdLink": "Ссылка",
+  "editorMdLinkSub": "[название](https://)",
+  "editorMdDivider": "Разделитель",
+  "editorViewTitle": "Вид документа",
+  "viewerThemeGlass": "Стекло",
+  "editorSaveChanges": "Сохранить изменения",
+  "editorInsertBlockHint": "Вставить блок (H1, список, задача, таблица)…",
+  "editorUnsavedChanges": "Есть несохранённые правки",
+  "commonSave": "Сохранить",
+  "editorStatusWordsZoom": "{mode} · {words} слов · {zoom}%",
+  "@editorStatusWordsZoom": {
+    "placeholders": {
+      "mode": {},
+      "words": {},
+      "zoom": {}
+    }
+  },
+  "editorReplaceHint": "Заменить на",
+  "editorReplacedCount": "Заменено: {count}",
+  "@editorReplacedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "editorExitReadingMode": "Выйти из режима чтения",
+  "editorMarkdownPlaceholder": "Пишите текст или введите / для вставки блока…",
+  "editorPlainPlaceholder": "Введите текст…",
+  "protectionVaultsTitle": "Зашифрованные папки",
+  "protectionEnvAlert": "Требует проверки среды",
+  "protectionEnvWarn": "Защита активна · есть предупреждения",
+  "protectionActive": "Защита активна",
+  "protectionLocalOnly": "Всё на устройстве",
+  "protectionCenterTitle": "Центр защиты",
+  "protectionLockedNotice": "Зашифрованные папки и просмотр закрыты",
+  "protectionNoSessions": "Нет активных сессий",
+  "protectionLockShort": "Блок",
+  "protectionPrivacySection": "ПРИВАТНОСТЬ И КОНТРОЛЬ",
+  "protectionBoundariesTitle": "Состояние защиты",
+  "protectionBoundariesSubHw": "{level} · проверка среды",
+  "@protectionBoundariesSubHw": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "protectionBoundariesSub": "Ключи телефона и проверка среды",
+  "protectionBiometricsTitle": "Вход и автоблокировка",
+  "protectionBiometricsSub": "Пароль, отпечаток, экран",
+  "protectionAddSheetTitle": "Добавить и зашифровать",
+  "protectionAddSheetSub": "Зашифрованные папки и отдельные файлы",
+  "vaultCreateTitle": "Создать зашифрованную папку",
+  "vaultCreateSub": "Paranoic или Cryptomator · внутри или в папке",
+  "vaultPinExistingTitle": "Добавить существующее",
+  "vaultPinExistingSub": "Выбрать зашифрованную папку и закрепить в списке",
+  "vaultPinPickerTitle": "Добавить зашифрованную папку",
+  "vaultPinPickerAction": "Закрепить папку",
+  "vaultNotFoundInFolder": "Здесь нет зашифрованной папки Paranoic или Cryptomator",
+  "vaultFallbackName": "Зашифрованная папка",
+  "vaultAlreadyAutoListed": "Папка «{name}» уже отображается автоматически",
+  "@vaultAlreadyAutoListed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultPinnedFormat": "Закреплено: {name} ({format})",
+  "@vaultPinnedFormat": {
+    "placeholders": {
+      "name": {},
+      "format": {}
+    }
+  },
+  "vaultAlreadyPinned": "Уже закреплено: {name}",
+  "@vaultAlreadyPinned": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultFormatInsideApp": "{format} · Внутри приложения",
+  "@vaultFormatInsideApp": {
+    "placeholders": {
+      "format": {}
+    }
+  },
+  "vaultParanoicInsideApp": "Paranoic · Внутри приложения",
+  "vaultMediaDisconnected": "носитель отключён",
+  "vaultUnavailableAt": "{format} · недоступно ({where})",
+  "@vaultUnavailableAt": {
+    "placeholders": {
+      "format": {},
+      "where": {}
+    }
+  },
+  "vaultCurrentlyUnavailable": "Зашифрованная папка сейчас недоступна — подключите носитель или открепите",
+  "vaultPathResolveFailed": "Не удалось определить путь к зашифрованной папке",
+  "vaultDeletePermanentWarning": "Зашифрованная папка и все файлы внутри будут удалены с устройства навсегда. Это нельзя отменить.",
+  "vaultDeletedNotice": "Удалена зашифрованная папка: {name}",
+  "@vaultDeletedNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultDeleteFailedNotice": "Не удалось удалить зашифрованную папку «{name}»",
+  "@vaultDeleteFailedNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultOpenAction": "Открыть папку",
+  "vaultShowInFiles": "Показать в файлах",
+  "vaultUnpinTitle": "Открепить из списка",
+  "vaultUnpinSub": "Сама папка и файлы на устройстве не удаляются",
+  "vaultUnpinnedNotice": "Откреплено: {name}",
+  "@vaultUnpinnedNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultPinTitle": "Закрепить в списке",
+  "vaultPinSub": "Быстрый доступ в разделе «Защита»",
+  "vaultDeleteTitle": "Удалить зашифрованную папку",
+  "vaultDeleteSub": "Удалить зашифрованную папку и всё её содержимое",
+  "vaultEmptyListTitle": "Нет зашифрованных папок",
+  "vaultEmptyListSub": "Нажмите «+», чтобы создать зашифрованную папку или закрепить существующую.",
+  "vaultNewCryptomatorTitle": "Новая папка Cryptomator",
+  "vaultNewParanoicTitle": "Новая зашифрованная папка",
+  "vaultOpenNamed": "Открыть · {name}",
+  "@vaultOpenNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultAddNamed": "Добавить «{name}»",
+  "@vaultAddNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultExportNamed": "Сохранить незашифрованную копию «{name}»",
+  "@vaultExportNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultFileAdded": "Файл зашифрован и добавлен.",
+  "vaultCopySaved": "Копия сохранена.",
+  "vaultDeleteFolderWarning": "Внутри зашифрованной папки корзины нет: папка и всё в ней будут удалены навсегда.",
+  "vaultDeleteFileWarning": "Внутри зашифрованной папки корзины нет: файл будет удалён навсегда.",
+  "vaultAddToNamed": "Добавить в «{name}»",
+  "@vaultAddToNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultEncryptToFolder": "Зашифровать в папку",
+  "vaultAddedFilesCount": "Добавлено файлов: {count}",
+  "@vaultAddedFilesCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "vaultKeysNamed": "Ключи · {name}",
+  "@vaultKeysNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "vaultKeysSub": "Пароль и ключ восстановления",
+  "vaultChangePassword": "Сменить пароль",
+  "vaultCurrentPasswordNeeded": "Нужен текущий пароль",
+  "vaultNewRecoveryKey": "Новый ключ восстановления",
+  "vaultOldRecoveryKeyInvalidated": "Старый перестанет работать после проверки",
+  "vaultPasswordsDiffer": "Пароли не совпадают.",
+  "vaultPasswordChanged": "Пароль изменён.",
+  "vaultPasswordLabel": "Пароль папки",
+  "vaultGenerateKey": "Создать ключ",
+  "vaultWriteDownKeyTitle": "Запишите ключ",
+  "vaultWriteDownKeySub": "Он открывает папку без пароля",
+  "vaultWriteDownKeyBody": "Храните на бумаге, отдельно от устройства. Чтобы убедиться, что ключ записан, введите группы:",
+  "vaultKeyGroup": "Группа {num}",
+  "@vaultKeyGroup": {
+    "placeholders": {
+      "num": {}
+    }
+  },
+  "vaultSaveKey": "Сохранить ключ",
+  "vaultKeyGroupsMismatch": "Группы не совпадают. Сверьтесь с записью.",
+  "vaultRecoveryKeySaved": "Новый ключ восстановления сохранён.",
+  "vaultClosedNotice": "Закрыта",
+  "vaultBackToFolder": "К папке",
+  "vaultPreviewLimitNote": "Предпросмотр доступен для текстовых файлов до 2 МиБ.",
+  "vaultSaveUnencryptedCopy": "Сохранить незашифрованную копию",
+  "vaultUpLevel": "На уровень выше",
+  "vaultDamagedEntries": "Повреждённые записи · {count}",
+  "@vaultDamagedEntries": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "vaultFolderName": "Название папки",
+  "vaultCreateSubfolder": "Создать подпапку",
+  "vaultAddFile": "Добавить файл",
+  "vaultSubfolder": "Подпапка",
+  "commonPleaseWait": "Подождите…",
+  "secErrUnavailable": "В этой сборке недоступен модуль шифрования.",
+  "secErrWrongPassword": "Неверный пароль.",
+  "secErrWeakPassword": "Придумайте более длинный и сложный пароль.",
+  "secErrRateLimited": "Слишком много попыток. Повторите через {seconds} с.",
+  "@secErrRateLimited": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "secErrLocked": "Зашифрованная папка закрыта. Откройте её снова.",
+  "secErrChanged": "Состояние изменилось. Откройте снова.",
+  "secErrPasswordTooLong": "Пароль слишком длинный.",
+  "secErrQuickUnlockReset": "Быстрый вход нужно настроить заново. Войдите по паролю.",
+  "secErrBiometricsUnavailable": "Биометрия сейчас недоступна.",
+  "secErrFileUnavailable": "Выбранный файл недоступен. Выберите его снова.",
+  "secErrFileTooLarge": "Можно добавить файл размером до 15 МиБ.",
+  "secErrReadForExport": "Не удалось прочитать файл для сохранения копии.",
+  "secErrExportFailed": "Не удалось сохранить копию. Проверьте файл в выбранной папке.",
+  "secErrPreviewLimit": "Не удалось открыть предпросмотр. Лимит предпросмотра — 2 МиБ.",
+  "secErrBadRecoveryKey": "Ключ восстановления не подходит.",
+  "secErrInvalidName": "Проверьте название папки или файла.",
+  "secErrNameExists": "Такое имя уже используется.",
+  "secErrEntryGone": "Папка или файл больше не доступны.",
+  "secErrNoWriteAccess": "Нет прав на запись в выбранную папку. Проверьте «Доступ ко всем файлам».",
+  "secErrUnsupportedFs": "Здесь нельзя создать зашифрованную папку: место или файловая система не поддерживает это.",
+  "secErrNeedsAttention": "Операция требует проверки — откройте раздел «Задачи».",
+  "secErrParamsOutOfRange": "Параметры папки выходят за допустимые пределы Android.",
+  "secErrLimitReached": "Достигнут лимит размера или памяти.",
+  "secErrGenericCode": "Не удалось прочитать или сохранить данные ({code}).",
+  "@secErrGenericCode": {
+    "placeholders": {
+      "code": {}
+    }
+  },
+  "secEnterFolderName": "Введите название папки.",
+  "vaultRecoveryKeyLabel": "Ключ восстановления",
+  "secPasswordShownLead": "Не переживай, я никому не расскажу.",
+  "secPasswordShownTail": " · Пароль виден на экране.",
+  "secRepeatPassword": "Повторите пароль",
+  "secPasswordMinHint": "Минимум 12 знаков (буквы и цифры).",
+  "secChecking": "Проверяем…",
+  "secUnlockAndChange": "Открыть и сменить пароль",
+  "secQuickUnlock": "Быстрый вход",
+  "secUsePassword": "Войти паролем",
+  "secForgotPasswordKey": "Забыли пароль? Ключ восстановления",
+  "commonHide": "Скрыть",
+  "commonShow": "Показать",
+  "secBoundsTitle": "Границы защиты (L1 · L2)",
+  "secBoundsSub": "Аппаратный ключ, сигналы угроз и быстрая блокировка",
+  "secBoundsAndroidOnly": "Аппаратная проверка Keystore и ThreatProbe активна на Android.",
+  "secBoundsAlert": "Обнаружены критичные сигналы среды",
+  "secBoundsWarn": "Есть предупреждения среды",
+  "secBoundsClean": "Среда чистая · защита активна",
+  "secBoundsHwKey": "Аппаратный ключ (L1 KeyInfo)",
+  "secBoundsApkSig": "Подпись APK (SHA-256)",
+  "secBoundsSigOfficial": "Совпадает с официальным ключом релиза",
+  "secBoundsSigLocal": "Локальная / тестовая подпись сборки",
+  "secBoundsDebugger": "Отладчик и инъекции (TracerPid)",
+  "secBoundsDebuggerHit": "Обнаружено вмешательство в процесс",
+  "secBoundsDebuggerClean": "Отладчик и runtime-хуки не обнаружены",
+  "secBoundsRoot": "Целостность ОС (root-эвристики)",
+  "secBoundsRootHit": "Обнаружены признаки root-доступа",
+  "secBoundsRootClean": "Признаки root не обнаружены",
+  "secBoundsQuickLockSection": "Моментальная блокировка (L2 · Molly-принцип)",
+  "secBoundsLockNow": "Заблокировать прямо сейчас",
+  "secBoundsLockNowSub": "Закрыть зашифрованные папки, просмотрщики и плееры",
+  "secBoundsAllLocked": "Все секреты заблокированы и выгружены из RAM",
+  "secBoundsTileTitle": "Уведомление в шторке Android",
+  "secBoundsTileSub": "Нажатие на уведомление «Зашифрованная папка открыта» мгновенно закрывает папки",
+  "secBoundsProtectsTitle": "От чего Paranoic защищает",
+  "secBoundsProtectsVaults": "Закрытые зашифрованные папки",
+  "secBoundsProtectsVaultsBody": "Имена и содержимое шифруются (Argon2id + XChaCha20-Poly1305). Стойкость зависит от длины пароля.",
+  "secBoundsProtectsLost": "Потеря или изъятие телефона",
+  "secBoundsProtectsLostBody": "Закрытую папку без пароля не открыть, в том числе её копию на другом устройстве.",
+  "secBoundsProtectsLeaks": "Утечки в галерею и буферы",
+  "secBoundsProtectsLeaksBody": "Блокировка стирает расшифрованные картинки из памяти и обрывает воспроизведение.",
+  "secBoundsLimitsTitle": "Честные границы системы",
+  "secBoundsLimitsRoot": "Активный root во время открытого просмотра",
+  "secBoundsLimitsRootBody": "Если на телефоне есть чужой root в момент, когда папка открыта, он может прочитать экран или память.",
+  "secBoundsLimitsExported": "Ранее экспортированные копии",
+  "secBoundsLimitsExportedBody": "Файлы, которые вы сами экспортировали наружу или отправили в другие приложения, живут вне контроля Paranoic.",
+  "newVaultTitle": "Новая зашифрованная папка",
+  "newVaultSub": "Формат и место",
+  "newVaultNoFolder": "Нет доступной папки",
+  "newVaultFormat": "Формат",
+  "newVaultParanoicNote": "Ключ восстановления и проверка целостности.",
+  "newVaultCryptomatorNote": "Открывается и в приложениях Cryptomator.",
+  "newVaultWhere": "Где хранить",
+  "newVaultInsideApp": "Внутри приложения",
+  "newVaultInFolder": "В папке",
+  "newVaultInsideAppNote": "Скрыто от обычных файловых менеджеров; удаляется вместе с приложением.",
+  "newVaultChangeFolder": "Изменить папку",
+  "newVaultPickFolderTitle": "Где создать зашифрованную папку",
+  "newVaultCreateHere": "Создать здесь",
+  "newVaultNextNamePass": "Далее: имя и пароль",
+  "welcomeStepLanguage": "Язык",
+  "welcomeStepFiles": "Доступ к файлам",
+  "welcomeStepLock": "Блокировка",
+  "welcomeStepVault": "Первая зашифрованная папка",
+  "welcomeTitle": "Добро пожаловать в Paranoic",
+  "welcomeTagline": "Ваши файлы. Ваши ключи. Ваши решения.",
+  "welcomeBadgeLocal": "Шифруется локально",
+  "welcomeBadgeNoTelemetry": "Без телеметрии",
+  "welcomeBadgeOffline": "Без серверов",
+  "welcomeStepProgress": "Шаг {current} из {total} · {title}",
+  "@welcomeStepProgress": {
+    "placeholders": {
+      "current": {},
+      "total": {},
+      "title": {}
+    }
+  },
+  "commonFinish": "Начать работу",
+  "commonSkip": "Пропустить",
+  "welcomeLater": "Пропустить настройку",
+  "welcomeFilesNote": "Для работы со всей памятью телефона и USB Android просит «Доступ ко всем файлам». Можно пропустить и позже подключить только отдельные папки в приватном режиме SAF — файлы никуда не уходят.",
+  "welcomeOpenAndroidSettings": "Открыть доступ ко всем файлам",
+  "welcomeAccessGranted": "Доступ ко всем файлам разрешён",
+  "welcomeLockNote": "Вход в приложение и зашифрованные папки закрываются сами: после бездействия и, по желанию, сразу при сворачивании. У каждой зашифрованной папки свой пароль.",
+  "securityAutolock": "Автоблокировка",
+  "duration1Min": "1 мин",
+  "duration5Min": "5 мин",
+  "duration15Min": "15 мин",
+  "commonNever": "Никогда",
+  "securityLockOnHide": "Блокировать при сворачивании",
+  "welcomeVaultNote1": "Создайте зашифрованную папку Paranoic или подключите Cryptomator — в приложении, на телефоне или флешке. Для каждой папки можно включить вход по отпечатку.",
+  "welcomeVaultNote2": "Внутри открытой папки кнопка ключа создаёт ключ восстановления. Храните его отдельно от телефона: без него забытый пароль не вернуть.",
+  "tourTitleHomeGauge": "Куча файлов — это ваша память",
+  "tourTitleFilesTab": "Файлы и Корзина",
+  "tourTitleMediaTab": "Медиа без лишних следов",
+  "tourTitleProtectTab": "Защита и шифрование",
+  "tourTitleToolsHeader": "Закрепы, Задачи и Диагностика",
+  "tourSpeechHomeGauge": "Чем больше файлов в куче, тем больше занято. Нажмите на любой, и его категория построится в ряд. Кнопка очистки рядом с процентами открывает поиск дублей, а глазик ниже скрывает имена недавних файлов от посторонних.",
+  "tourSpeechFilesTab": "Память телефона, режим выбранных папок (SAF), USB-накопители, архивы и ваш сервер WebDAV. Кнопка «+» создаёт папки, заметки и шифрует отдельные файлы.",
+  "tourSpeechMediaTab": "Все фото, видео и аудио в одном месте. Долгое нажатие включает массовый выбор, а «Без EXIF» сохраняет чистую копию без GPS и данных камеры.",
+  "tourSpeechProtectTab": "Зашифрованные папки Paranoic и Cryptomator, биометрия на отдельную папку, ключ восстановления, локальный бэкап и QR-передача по локальной сети.",
+  "tourSpeechToolsHeader": "Сверху — закреплённые папки, очередь операций и Настройки. В Настройки → Система в один тап собирается безопасная Диагностика без путей и паролей, и оттуда всегда можно повторить этот гид.",
+  "tasksActiveSub": "Активные фоновые операции прямо сейчас",
+  "tasksJournalTitle": "Журнал операций",
+  "tasksStatusRunning": "Выполняется",
+  "tasksStatusQueued": "В очереди",
+  "tasksStatusPaused": "Пауза · {detail}",
+  "@tasksStatusPaused": {
+    "placeholders": {
+      "detail": {}
+    }
+  },
+  "tasksEmptyNote": "Копирование, шифрование и архивация появятся здесь во время работы.",
+  "attnInterruptedWrite": "Прервано сбоем во время записи",
+  "attnOldVersionBackup": "Старая версия файла осталась в скрытой копии",
+  "attnTransferMidway": "Операция с папкой или перенос остановились на полпути",
+  "attnStagedIncomplete": "Подготовленный результат (распаковка, зашифрованная папка) не завершён",
+  "attnCryptomatorInterrupted": "Переименование в папке Cryptomator прервано. Содержимое цело",
+  "attnCryptomatorReopen": "Переименование прервано. Откройте эту папку Cryptomator — оно закончится само",
+  "attnFinishRename": "Закончить переименование",
+  "attnRenameFinished": "Переименование закончено",
+  "attnRestoreName": "Вернуть прежнее имя",
+  "attnNameRestored": "Прежнее имя возвращено",
+  "attnNeedsDecision": "Операция требует решения",
+  "attnActionFailed": "Не удалось выполнить действие. Попробуйте «Я проверил, закрыть»",
+  "attnOperationTitle": "Операция",
+  "attnRestoreOld": "Вернуть старую версию",
+  "attnRestoringOld": "Старая версия возвращена",
+  "attnDeleteHiddenCopy": "Удалить скрытую копию",
+  "attnDeletingHiddenCopy": "Скрытая копия удалена",
+  "attnVerifyAccept": "Проверить и принять",
+  "attnAccepted": "Принято",
+  "attnCheckedClose": "Я проверил, закрыть",
+  "attnClosedUnchanged": "Закрыто, файлы не менялись",
+  "settingsLookTitle": "Оформление",
+  "settingsLookSub": "Тема, поверхности, текст и анимации",
+  "settingsLookSection": "Вид",
+  "settingsSurfacesTitle": "Поверхности",
+  "settingsSurfacesSolid": "Обычные",
+  "settingsSurfacesSub": "Полупрозрачное стекло или плотные панели",
+  "settingsAnimationsTitle": "Анимации",
+  "settingsAnimationsSub": "Переходы, полёт фото, живой фон",
+  "settingsAnimationsOff": "Интерфейс без движения",
+  "settingsFormatIconsTitle": "Иконки форматов",
+  "settingsFormatIconsColor": "Цветные",
+  "settingsFormatIconsMono": "Монохромные",
+  "settingsResetLookTitle": "Сбросить оформление",
+  "settingsResetLookSub": "Тема, текст, стекло и анимации по умолчанию",
+  "settingsHomeSub": "Память, приватность и история",
+  "settingsStorageMotionTitle": "Анимация файлов на шкале",
+  "settingsStorageMotionSub": "Насыпаются при каждом заходе на Главную",
+  "settingsStorageMotionOff": "Статично: файлы лежат ровными рядами",
+  "settingsHistoryPrivacySection": "История и приватность",
+  "settingsHideRecentTitle": "Скрывать названия недавних",
+  "settingsHideRecentSub": "Имена скрыты под •••••••• (синхронно с глазиком на главной)",
+  "settingsHideRecentOff": "Названия недавних файлов видны",
+  "settingsKeepRecentTitle": "Запоминать недавние файлы",
+  "settingsKeepRecentSub": "Содержимое зашифрованных папок не запоминается",
+  "settingsKeepRecentOff": "Недавние файлы не сохраняются",
+  "settingsClearHistoryTitle": "Очистить историю",
+  "settingsClearHistorySub": "Сами файлы не меняются",
+  "settingsResetHomeTitle": "Сбросить главную",
+  "settingsResetHomeSub": "Настройки главной по умолчанию",
+  "settingsFilesSub": "Вид списка, порядок и удаление",
+  "settingsDefaultViewTitle": "Вид по умолчанию",
+  "settingsViewList": "Список",
+  "settingsViewGrid": "Сетка",
+  "settingsDensityTitle": "Плотность",
+  "settingsDensityCompact": "Компактно",
+  "settingsDensityComfortable": "Комфортно",
+  "settingsThumbnailsTitle": "Миниатюры",
+  "settingsThumbnailsSub": "Превью фото и кадры видео",
+  "settingsThumbnailsOff": "Только значки форматов",
+  "settingsHiddenFilesTitle": "Скрытые файлы",
+  "settingsHiddenFilesSub": "Показываются файлы с точкой в начале имени",
+  "settingsHiddenFilesOff": "Файлы с точкой не видны",
+  "settingsFoldersFirstTitle": "Папки сверху",
+  "settingsMediaSub": "Галерея и просмотр",
+  "settingsGallerySection": "Галерея",
+  "settingsPhotosPerRowTitle": "Фото в ряд",
+  "settingsPhotosPerRowSub": "На телефоне",
+  "settingsViewingSection": "Просмотр",
+  "settingsMuteVideosSub": "Звук включается вручную",
+  "settingsMuteVideosOff": "Видео открывается со звуком",
+  "settingsPhotoInfoTitle": "Сведения о снимке",
+  "settingsPhotoInfoSub": "Размер, разрешение и папка под фото",
+  "settingsPhotoInfoOff": "Только фото",
+  "settingsSecurityTitle": "Безопасность",
+  "settingsSecuritySub": "Блокировка, вход и экран",
+  "settingsAutolockSub": "Без действий в приложении",
+  "settingsLockOnHideSub": "Вход и зашифрованные папки закрываются сразу",
+  "settingsLockOnHideOff": "Закрываются по автоблокировке",
+  "settingsScreenshotsTitle": "Скриншоты и запись экрана",
+  "settingsScreenshotsSub": "Разрешены на обычных экранах",
+  "settingsScreenshotsOff": "Запрещены во всём приложении",
+  "settingsHideRecentsTitle": "Скрывать в недавних приложениях",
+  "settingsHideRecentsSub": "Вместо содержимого — пустой экран",
+  "settingsPlacesTitle": "Места и подключения",
+  "settingsPlacesSub": "Накопители и свой сервер",
+  "settingsDrivesSection": "Накопители",
+  "settingsNetworkSection": "Сеть",
+  "settingsAccessSection": "Доступ",
+  "settingsSystemSub": "Язык и отклик",
+  "settingsHapticsSection": "Отклик",
+  "settingsHapticsTitle": "Тактильный отклик",
+  "settingsHapticsSub": "Если поддерживается устройством",
+  "settingsTestHapticsTitle": "Проверить отклик",
+  "settingsTestHapticsSub": "Нажатие, успех и ошибка",
+  "toolDiagnosticsTitle": "Диагностика",
+  "settingsDiagnosticsSub": "Состояние ядра, ключей и отчёт",
+  "toolFormatsTitle": "Форматы файлов",
+  "settingsFormatsSub": "Встроенные просмотрщики",
+  "settingsOtherSection": "Прочее",
+  "settingsTourTitle": "Знакомство с разделами",
+  "settingsTourSub": "Короткий тур по приложению",
+  "settingsSetupWizardTitle": "Первоначальная настройка",
+  "settingsSetupWizardSub": "Пройти заново",
+  "settingsAboutTitle": "О приложении",
+  "settingsAboutSub": "Версия, диагностика, лицензии",
+  "settingsVersionTitle": "Версия",
+  "settingsSigningKeyTitle": "Ключ подписи",
+  "settingsLicensesSection": "Лицензии",
+  "settingsAppLicenseTitle": "Лицензия приложения",
+  "settingsAppLicenseSub": "GNU AGPL 3.0 или новее",
+  "settingsThirdPartySub": "Библиотеки интерфейса, ядра Rust, PDFium и OCR",
+  "settingsPrivacyTitle": "Обработка данных",
+  "settingsPrivacySub": "Без аналитики и рекламы",
+  "settingsSupportSection": "Поддержка",
+  "settingsSourceCodeTitle": "Исходный код",
+  "settingsSourceCodeSub": "Репозиторий на GitHub",
+  "settingsReportBugTitle": "Сообщить об ошибке",
+  "settingsReportBugSub": "Отчёт диагностики, без личных данных",
+  "settingsLookResetNotice": "Оформление сброшено",
+  "settingsRecentForgottenNotice": "Недавние файлы забыты",
+  "settingsHomeResetNotice": "Главная как по умолчанию",
+  "settingsHapticsTestNotice": "Нажатие, успех, ошибка",
+  "settingsHapticsOffNotice": "Отклик выключен выше",
+  "settingsCoreLabel": "Ядро",
+  "settingsCoreValue": "Rust, работает на этом устройстве",
+  "settingsPlatformLabel": "Платформа",
+  "settingsSigningKeyNote": "Сверьте с отпечатком в настройках Android → Приложения → Paranoic, чтобы убедиться, что сборка подлинная.",
+  "settingsLicenseUnavailable": "Текст лицензии недоступен",
+  "settingsPrivacyLocalTitle": "Файлы, пароли и ключи не покидают устройство",
+  "settingsPrivacyNetworkBody": "Только то, что вы подключили сами: серверы, передача по локальной сети",
+  "settingsAnalyticsLabel": "Аналитика",
+  "settingsAnalyticsBody": "Нет: ни счётчиков, ни рекламы, ни отчётов без спроса",
+  "settingsSourceCopied": "Ссылка на исходный код скопирована",
+  "settingsBugLinkCopied": "Ссылка на страницу ошибок скопирована. Приложите отчёт из Диагностики",
+  "commonCopyAction": "Скопировать",
+  "commonCopied": "Скопировано",
+  "settingsRevokePermsTitle": "Отозвать все разрешения",
+  "settingsRevokePermsSub": "Приложение продолжит работать с «Папкой приложения»",
+  "settingsRevokeStepCamera": "1. Камера",
+  "settingsRevokeStepCameraSub": "Снимается сразу после закрытия приложения",
+  "settingsCameraNotGranted": "Камера не была разрешена",
+  "settingsCameraWillRevoke": "Камера будет отозвана, когда приложение закроется",
+  "settingsRevokeStepAllFiles": "2. Доступ ко всем файлам",
+  "settingsAllFilesAlreadyOff": "Уже не разрешён",
+  "settingsAllFilesToggleNote": "Выключите переключатель на странице Android",
+  "settingsRevokeStepOther": "3. Всё остальное",
+  "settingsAndroidAppPageSub": "Страница приложения в настройках Android",
+  "settingsRevokeAndroidNote": "Android не даёт приложению самому снять «Доступ ко всем файлам»: это делается только в системных настройках.",
+  "settingsDesktopAccessNote": "На компьютере приложение видит свою папку и папки, которые вы подключили в Файлах.",
+  "settingsAllFilesTitle": "Доступ ко всем файлам",
+  "settingsAllFilesOffSub": "Не разрешён: видна только «Папка приложения»",
+  "settingsAllFilesOnSub": "Разрешён: память, SD-карта и USB, включая фото и видео",
+  "settingsCameraAskedOnScan": "Спрашивается при первом сканировании кода передачи",
+  "settingsGrantInAndroid": "Разрешить в настройках Android",
+  "settingsChangeInAndroid": "Изменить в настройках Android",
+  "settingsAndroidSinglePermNote": "Android выдаёт файловому менеджеру одно разрешение на всё: отдельного запроса на фото нет. Файлы не покидают устройство.",
+  "settingsExcludedFoldersTitle": "Исключённые папки",
+  "settingsExcludedFoldersNone": "Показываются все папки с медиа",
+  "settingsExcludedRestored": "Все папки снова видны в Медиа",
+  "settingsExcludedConfigureHint": "Настраивается кнопкой сортировки в разделе «Медиа».",
+  "settingsAppSignInTitle": "Вход в приложение",
+  "settingsCloudSub": "WebDAV, Nextcloud, домашний NAS",
+  "commonNoneLower": "нет",
+  "settingsThemeTitle": "Тема",
+  "settingsTextSizeTitle": "Размер текста",
+  "settingsBlurTitle": "Размытие стекла",
+  "settingsBlurClear": "прозрачно",
+  "settingsSearchHint": "Найти настройку",
+  "settingsNoMatches": "Совпадений нет",
+  "settingsTryAnotherWord": "Попробуй другое слово",
+  "toolsCreateInOpenFolder": "В папке, открытой в Файлах: {folder}",
+  "@toolsCreateInOpenFolder": {
+    "placeholders": {
+      "folder": {}
+    }
+  },
+  "trashDeletedForever": "Удалён навсегда",
+  "toolsFormatsSub": "Встроенное открытие файлов",
+  "toolsFormatsImages": "Изображения",
+  "toolsFormatsImagesSub": "Просмотр и листание по папке",
+  "toolsFormatsPlayback": "Воспроизведение",
+  "toolsFormatsPdfSub": "Страницы и поиск по тексту",
+  "toolsFormatsOfficeBooks": "Office и книги",
+  "toolsFormatsTextMd": "Текст и Markdown",
+  "toolsFormatsTextMdSub": "Правка и поиск; предпросмотр Markdown",
+  "toolsFormatsArchivesSub": "Просмотр содержимого и извлечение в новую папку",
+  "toolsStorageAnalysisTitle": "Очистка",
+  "toolsStorageUsedTotal": "{used} из {total} ГБ занято",
+  "@toolsStorageUsedTotal": {
+    "placeholders": {
+      "used": {},
+      "total": {}
+    }
+  },
+  "toolsFindDuplicatesAction": "Найти дубликаты и крупные файлы",
+  "toolsLargeFoldersTitle": "Крупные папки",
+  "toolsNoFolderDataTitle": "Нет данных о папках",
+  "toolsNoFolderDataSub": "Сводка учитывает доступные места.",
+  "toolsPartialFolderSummary": "Часть папок не вошла в сводку.",
+  "toolsSearchSub": "Во всех местах, кроме зашифрованных папок",
+  "toolsSearchInputHint": "Имя или расширение",
+  "toolsSearchEmptyTitle": "Поиск по именам",
+  "toolsSearchEmptySub": "Во всех подключённых местах. История запросов не хранится.",
+  "toolsSearchNoHitsSub": "Даже здесь. Попробуйте другое слово.",
+  "toolsSearchFoundCount": "Найдено: {count}",
+  "@toolsSearchFoundCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupAnalysisFailed": "Не удалось проанализировать память",
+  "cleanupWhereTitle": "Где анализировать",
+  "cleanupGpsStart": "Создаём чистые копии без GPS: 0 из {total}…",
+  "@cleanupGpsStart": {
+    "placeholders": {
+      "total": {}
+    }
+  },
+  "cleanupGpsPartial": "Очищено копий: {ok} из {total}",
+  "@cleanupGpsPartial": {
+    "placeholders": {
+      "ok": {},
+      "total": {}
+    }
+  },
+  "cleanupGpsDone": "Готовы чистые копии без GPS: {count} · оригиналы не изменены",
+  "@cleanupGpsDone": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupInRoot": "в корне",
+  "cleanupTitle": "Дубли и крупные файлы",
+  "cleanupClearSelection": "Снять ({count})",
+  "@cleanupClearSelection": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupCleaning": "Очистка…",
+  "cleanupGpsCopiesAction": "Копии без GPS",
+  "cleanupDeleting": "Удаление…",
+  "cleanupDeleteSize": "Удалить · {size}",
+  "@cleanupDeleteSize": {
+    "placeholders": {
+      "size": {}
+    }
+  },
+  "cleanupScanning": "Анализируем память, дубликаты и метаданные GPS…",
+  "cleanupUnavailableTitle": "Анализ недоступен",
+  "cleanupUnavailableSub": "Выберите место на устройстве кнопкой сверху.",
+  "cleanupTabOverview": "Обзор",
+  "cleanupTabDuplicates": "Дубли ({count})",
+  "@cleanupTabDuplicates": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupTabLarge": "Крупные ({count})",
+  "@cleanupTabLarge": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupTabScreenshots": "Скриншоты ({count})",
+  "@cleanupTabScreenshots": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupTabDownloads": "Загрузки ({count})",
+  "@cleanupTabDownloads": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupScanStats": "Проверено {count} файлов за {ms} мс · зашифрованные папки не тронуты",
+  "@cleanupScanStats": {
+    "placeholders": {
+      "count": {},
+      "ms": {}
+    }
+  },
+  "cleanupPrivacySection": "Приватная гигиена",
+  "cleanupGpsPhotosTitle": "Фото с координатами GPS",
+  "cleanupGpsNoneSub": "В последних снимках GPS-метки не найдены",
+  "cleanupGpsFoundSub": "Найдено снимков: {count} · можно сделать чистые копии",
+  "@cleanupGpsFoundSub": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupScreenshotsTitle": "Скриншоты",
+  "cleanupScreenshotsNone": "Скриншотов нет",
+  "cleanupScreenshotsSub": "{count} снимков · {size} (переписки, чеки, коды)",
+  "@cleanupScreenshotsSub": {
+    "placeholders": {
+      "count": {},
+      "size": {}
+    }
+  },
+  "cleanupMemorySection": "Очистка памяти",
+  "cleanupDupsTitle": "Точные дубликаты (SHA-256)",
+  "cleanupDupsNone": "Копии не найдены",
+  "cleanupDupsFoundSub": "Групп: {count} · лишнее {size}",
+  "@cleanupDupsFoundSub": {
+    "placeholders": {
+      "count": {},
+      "size": {}
+    }
+  },
+  "cleanupLargeTitle": "Крупные файлы (от 30 МБ)",
+  "cleanupLargeNone": "Крупных файлов нет",
+  "cleanupItemsAndSize": "{count} объектов · {size}",
+  "@cleanupItemsAndSize": {
+    "placeholders": {
+      "count": {},
+      "size": {}
+    }
+  },
+  "cleanupApksTitle": "Установочные APK",
+  "cleanupApksNone": "Забытых установщиков нет",
+  "cleanupFilesAndSize": "{count} файлов · {size}",
+  "@cleanupFilesAndSize": {
+    "placeholders": {
+      "count": {},
+      "size": {}
+    }
+  },
+  "cleanupOldDownloadsTitle": "Старые загрузки и временные файлы",
+  "cleanupCleanShort": "Чисто",
+  "cleanupSafetyNote": "Безопасно: Paranoic не заходит в зашифрованные папки и никогда не удаляет файлы без вашего выбора.",
+  "cleanupGpsHeader": "Фото с GPS-метками ({count})",
+  "@cleanupGpsHeader": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "commonUnselectAll": "снять все",
+  "commonSelectAll": "выбрать все",
+  "cleanupGpsEmptyTitle": "GPS-утечек не найдено",
+  "cleanupGpsEmptySub": "Последние снимки не содержат геокоординат.",
+  "cleanupGpsTip": "Выберите фото и нажмите «Копии без GPS» — создадутся чистые копии без координат и модели камеры.",
+  "cleanupDupsHeader": "Точные дубликаты ({count} групп)",
+  "@cleanupDupsHeader": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "cleanupSelectDuplicates": "выбрать копии",
+  "cleanupDupsEmptyTitle": "Дубликатов нет",
+  "cleanupDupsEmptySub": "Повторяющиеся файлы не найдены.",
+  "cleanupDupGroupHeader": "Группа {num} · {count} × {size}",
+  "@cleanupDupGroupHeader": {
+    "placeholders": {
+      "num": {},
+      "count": {},
+      "size": {}
+    }
+  },
+  "cleanupLargeEmptySub": "Все файлы меньше 30 МБ.",
+  "cleanupApksEmptyTitle": "APK-файлы не найдены",
+  "cleanupApksEmptySub": "После установки приложения .apk обычно можно удалить.",
+  "cleanupScreenshotsEmptySub": "Папка скриншотов чиста.",
+  "cleanupDownloadsEmptyTitle": "Загрузки и мусор чисты",
+  "cleanupDownloadsEmptySub": "Нет старых загрузок старше 30 дней и временных файлов.",
+  "cleanupFallbackDupsTitle": "Копии одного файла",
+  "cleanupFallbackNone": "Не найдены",
+  "cleanupFallbackLargeTitle": "Крупные файлы",
+  "cleanupFallbackLargeNone": "Нет крупных файлов",
+  "cleanupFallbackCopiesSection": "Копии",
+  "cleanupSelectExtras": "выбрать лишние",
+  "transferKeyCopied": "Ключ скопирован",
+  "transferNoLan": "Не удалось показать код: нет подключения к локальной сети.",
+  "transferCodeExpectsFiles": "Этот код ждёт файлы. Выберите их в Файлах и откройте «Передача» оттуда.",
+  "transferBothSending": "Этот код тоже отправляет файлы. Одно устройство отправляет, другое принимает.",
+  "transferBadCode": "Код не подошёл. Отсканируйте его ещё раз.",
+  "transferOtherCodeTitle": "Код другого устройства",
+  "transferPasteCodeSub": "Вставьте текст кода",
+  "commonFromClipboard": "Из буфера",
+  "transferConnectAction": "Подключиться",
+  "transferWaitingPeer": "Ждём другое устройство…",
+  "transferSending": "Передаём…",
+  "transferSendingFile": "Передаём · {file}",
+  "@transferSendingFile": {
+    "placeholders": {
+      "file": {}
+    }
+  },
+  "transferDoneCount": "Готово: {count}",
+  "@transferDoneCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "transferAcceptPrompt": "Принять {count} файлов ({size})?",
+  "@transferAcceptPrompt": {
+    "placeholders": {
+      "count": {},
+      "size": {}
+    }
+  },
+  "transferAuthFailed": "Не прошла проверка подлинности: код не от того устройства",
+  "transferTimeout": "Время ожидания вышло",
+  "transferPeerDeclined": "Другое устройство отказалось",
+  "transferFileCorrupt": "Файл пришёл повреждённым и не сохранён",
+  "transferNoNetwork": "Нет связи по сети",
+  "transferStorageError": "Недостаточно места или ошибка сохранения",
+  "transferTooLarge": "Слишком большой объём",
+  "transferInvalidCode": "Неверный код",
+  "commonFailedShort": "Не удалось",
+  "transferSendCount": "Отправить: {count}",
+  "@transferSendCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "transferReceiveInto": "Принять в «{folder}»",
+  "@transferReceiveInto": {
+    "placeholders": {
+      "folder": {}
+    }
+  },
+  "transferScanOnReceiver": "Отсканируйте этот код на устройстве, которое примет файлы.",
+  "transferScanOnSender": "Отсканируйте этот код на устройстве, с которого отправляете.",
+  "transferCopyKey": "Скопировать ключ",
+  "transferHintSender": "Покажите код получателю или отсканируйте его код.",
+  "transferHintReceiver": "Покажите код отправителю или отсканируйте его код.",
+  "transferShowCode": "Показать код",
+  "transferScanCode": "Сканировать код",
+  "transferPasteCode": "Вставить код",
+  "transferPasteKeyText": "Вставить ключ текстом",
+  "commonAccept": "Принять",
+  "commonDecline": "Отклонить",
+  "transferFilesProgress": "Файлов: {done} из {total}",
+  "@transferFilesProgress": {
+    "placeholders": {
+      "done": {},
+      "total": {}
+    }
+  },
+  "cameraUnavailableNote": "Камера недоступна. Разрешите доступ к камере в настройках Android.",
+  "transferPointAtQr": "Наведите на код Paranoic",
+  "scannerProcessPhotoFailed": "Не удалось обработать фото в сканере",
+  "scannerPreviewFailed": "Не удалось собрать превью страницы",
+  "scannerAddPageTitle": "Добавить страницу",
+  "scannerTakePhotoSub": "Снимок страницы",
+  "scannerFromFilesTitle": "Из файлов",
+  "scannerFromFilesSub": "Готовые фото документа",
+  "scannerFromPhoneTitle": "С телефона",
+  "scannerFromPhoneSub": "Отсканируйте телефоном — PDF придёт сюда",
+  "scannerNeedPage": "Сначала добавьте хотя бы одну страницу",
+  "scannerRemoveFailedPages": "Удалите страницы с ошибкой перед сохранением",
+  "scannerWaitProcessing": "Подождите, страница ещё обрабатывается",
+  "scannerFilenameTemplate": "Скан {y}-{m}-{d} {h}-{min}-{s}.pdf",
+  "@scannerFilenameTemplate": {
+    "placeholders": {
+      "y": {},
+      "m": {},
+      "d": {},
+      "h": {},
+      "min": {},
+      "s": {}
+    }
+  },
+  "commonSaved": "Сохранено",
+  "scannerSavePdfFailed": "Не удалось сохранить PDF-скан",
+  "scannerNeedDeviceFolder": "Откройте в Файлах папку на устройстве («Папка приложения» для сканов не используется).",
+  "scannerSubtitle": "Снимки в PDF · {pages} стр. · в «{folder}»",
+  "@scannerSubtitle": {
+    "placeholders": {
+      "pages": {},
+      "folder": {}
+    }
+  },
+  "scannerShotAction": "Снимок",
+  "scannerFilterColor": "Цвет",
+  "scannerFilterGray": "Серый",
+  "scannerFilterBw": "Ч/Б",
+  "scannerEmptyTitle": "Добавьте страницу",
+  "scannerEmptyCameraSub": "Снимите документ — края листа найдутся сами",
+  "scannerEmptyNoCameraSub": "Фото документа из файлов или со сканирования телефоном",
+  "scannerPageFailed": "Не удалось обработать",
+  "scannerPrivacyNote": "Фото страниц остаются в памяти и не сохраняются; на диск пишется только PDF.",
+  "scannerCaptureRetry": "Снимок не получился, попробуйте ещё раз.",
+  "scannerPointAtDoc": "Наведите на документ",
+  "archivesCreateTitle": "Создать архив",
+  "archivesCreatedNamed": "Создан архив «{name}»",
+  "@archivesCreatedNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "archivesExtractWhereTitle": "Куда распаковать",
+  "archivesExtractHere": "Распаковать сюда",
+  "archivesExtractedNamed": "Распаковано в «{name}»",
+  "@archivesExtractedNamed": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "archivesPasswordProtectedHint": "Архив с паролем — откройте его для ввода пароля",
+  "archivesExtractFailed": "Не удалось распаковать архив",
+  "archivesExtractEllipsis": "Распаковать…",
+  "archivesWhatToPack": "Что упаковать",
+  "archivesEnterName": "Введите имя архива.",
+  "archivesCreateFailedShort": "Не удалось создать архив",
+  "archivesNameTaken": "Такое имя уже занято.",
+  "archivesWeakPassword": "Пароль слишком простой.",
+  "archivesCreateFailedDetail": "Не удалось создать архив. Проверьте доступ и размер выбранных файлов.",
+  "archivesNameHint": "Имя архива",
+  "archivesOptionalPassword": "Пароль (необязательно)",
+  "commonCreating": "Создаётся…",
+  "fileCheckHashCopied": "Хеш скопирован",
+  "fileCheckCopyHash": "Скопировать хеш",
+  "newTextMdTitle": "Заметка Markdown",
+  "newTextMdTemplate": "# Заметка\n\n",
+  "newTextCsvTitle": "Таблица CSV",
+  "newTextCsvTemplate": "Столбец 1,Столбец 2\n",
+  "newTextHtmlTitle": "Страница HTML",
+  "newTextHtmlTemplate": "<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>Страница</title></head>\n<body>\n\n</body>\n</html>\n",
+  "newTextCreateTitle": "Создать · {format}",
+  "@newTextCreateTitle": {
+    "placeholders": {
+      "format": {}
+    }
+  },
+  "newTextEnterFilename": "Введите имя файла.",
+  "newTextAllowedExts": "Подходят: {exts}.",
+  "@newTextAllowedExts": {
+    "placeholders": {
+      "exts": {}
+    }
+  },
+  "newTextFileExists": "Файл с таким именем уже существует.",
+  "newTextCreateFailed": "Не удалось создать файл. Проверьте имя и доступ к папке.",
+  "newTextUntitled": "Без имени.{ext}",
+  "@newTextUntitled": {
+    "placeholders": {
+      "ext": {}
+    }
+  },
+  "newTextCreateAndOpen": "Создать и открыть",
+  "diagGroupCrypto": "Криптография",
+  "diagGroupDeviceKey": "Ключ устройства",
+  "diagGroupProcess": "Защита процесса",
+  "diagCheckDeviceKey": "Запечатывание ключом устройства",
+  "diagCheckJournalIntact": "Целостность журнала",
+  "diagCheckJournalSealed": "Журнал запечатан",
+  "diagCheckJournalUnfinished": "Незавершённые операции",
+  "diagCheckJournalAttention": "Требуют внимания",
+  "diagCheckConnected": "Подключено",
+  "diagCheckWritable": "Запись",
+  "diagCheckNoReplace": "Запись без замены",
+  "diagCheckLeftovers": "Остатки прерванных операций",
+  "diagCheckAppSpools": "Временные файлы приложения",
+  "diagCheckNoCoreDumps": "Без дампов памяти",
+  "diagCheckNotDumpable": "Память закрыта от других процессов",
+  "diagCheckPdfWorker": "Изолированный воркер документов",
+  "diagCheckServerHttps": "Защищённое соединение",
+  "diagCheckServerReachable": "Сервер отвечает",
+  "diagCheckSelfTest": "Самопроверка: {name}",
+  "@diagCheckSelfTest": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "diagAttnWriteInterrupted": "Операция была прервана во время записи (сбой или закрытие приложения)",
+  "diagAttnOldVersionBackup": "При замене файла старая версия сохранена в скрытой копии",
+  "diagAttnTransferMidway": "Операция с папкой или переносом остановилась на полпути",
+  "diagAttnStagedPublish": "Подготовленная публикация (корзина, архив или зашифрованная папка) не завершилась",
+  "diagAttnAwaitingConfirm": "Операция ядра ожидает вашего подтверждения",
+  "diagClosedNoticesCount": "Закрыто уведомлений: {count}",
+  "@diagClosedNoticesCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagSelfTestFailed": "Самопроверка не пройдена: {check}",
+  "@diagSelfTestFailed": {
+    "placeholders": {
+      "check": {}
+    }
+  },
+  "diagSelfTestCrash": "Самопроверка ядра не выполнилась",
+  "diagFullReportCopied": "Полный отчёт диагностики скопирован",
+  "diagCopyReportFailed": "Не удалось скопировать отчёт",
+  "diagReportSavedAt": "Отчёт сохранён: {path}",
+  "@diagReportSavedAt": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "diagSaveReportFailed": "Не удалось сохранить отчёт в файл",
+  "diagLogsCleared": "Журнал ошибок и отчёт ядра очищены",
+  "diagAndroidLayerError": "Ошибка Android-слоя",
+  "diagScreenTitle": "Диагностика и ошибки",
+  "diagSubAttentionAndErrors": "Требуют внимания: {attn} · ошибок: {errs}",
+  "@diagSubAttentionAndErrors": {
+    "placeholders": {
+      "attn": {},
+      "errs": {}
+    }
+  },
+  "diagSubAttentionOnly": "Требуют внимания: {attn}",
+  "@diagSubAttentionOnly": {
+    "placeholders": {
+      "attn": {}
+    }
+  },
+  "diagSubNoErrors": "Ошибок в сессии не зафиксировано",
+  "diagSubErrorsCount": "Ошибок в сессии: {count}",
+  "@diagSubErrorsCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagHeroErrors": "Зафиксированы ошибки: {count}",
+  "@diagHeroErrors": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagHeroAttention": "Есть незакрытые уведомления: {count}",
+  "@diagHeroAttention": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagHeroHealthy": "Система работает штатно",
+  "diagEnvFlutter": "Среда: Flutter",
+  "diagAllFilesOk": "Все файлы: OK",
+  "diagNoFileAccess": "Нет доступа к файлам",
+  "diagRamUsage": "RAM {used}/{max} МБ",
+  "@diagRamUsage": {
+    "placeholders": {
+      "used": {},
+      "max": {}
+    }
+  },
+  "diagAttentionSection": "Требуют внимания ({count})",
+  "@diagAttentionSection": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagDismissAll": "закрыть все",
+  "diagCoreOperation": "Операция ядра",
+  "diagPathLabel": "Путь: {path}",
+  "@diagPathLabel": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "diagNoticeDismissed": "Уведомление закрыто",
+  "diagCopyReportAction": "Скопировать отчёт",
+  "diagSavingProgress": "Сохранение…",
+  "diagSaveTxtAction": "Сохранить .txt",
+  "diagClearAllAction": "Очистить журнал и отчёт диагностики",
+  "diagErrorLogHeader": "Журнал ошибок ({count})",
+  "@diagErrorLogHeader": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "commonClearLower": "очистить",
+  "diagFilterErrors": "Ошибки",
+  "diagFilterCoreAndroid": "Ядро / Android",
+  "diagFilterUiTools": "UI / Инструменты",
+  "diagLogEmptyNote": "В этой категории ошибок нет. Любой сбой в интерфейсе, сканере, архивах, файлах или Android-слое появится здесь с кодом и подсказкой.",
+  "diagSelfTestTitle": "Самопроверка ядра",
+  "diagSelfTestFailedCount": "Ошибок: {count}",
+  "@diagSelfTestFailedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagSelfTestWarnCount": "Предупреждений: {count}",
+  "@diagSelfTestWarnCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagSelfTestAllPassed": "Все проверки пройдены",
+  "diagAttentionAboveHint": "Подробности и кнопка закрытия — выше в блоке «Требуют внимания»",
+  "diagPlaceBadge": "место",
+  "diagBadgeWarn": "внимание",
+  "diagBadgeError": "ошибка",
+  "diagBadgeInfo": "инфо",
+  "diagRunChecksAction": "Проверить ядро",
+  "diagIncludeServersToggle": "И серверы (сеть)",
+  "diagHideReportText": "Скрыть текст отчёта",
+  "diagShowFullReport": "Показать полный отчёт",
+  "diagPrivacyFooter": "Приватность: в журнал и отчёт не попадают пароли, ключи, имена ваших файлов и содержимое. Данные хранятся только в оперативной памяти.",
+  "diagReportCause": "  Причина: {summary}",
+  "@diagReportCause": {
+    "placeholders": {
+      "summary": {}
+    }
+  },
+  "diagReportDetail": "  Детали: {detail}",
+  "@diagReportDetail": {
+    "placeholders": {
+      "detail": {}
+    }
+  },
+  "diagReportHint": "  Подсказка: {hint}",
+  "@diagReportHint": {
+    "placeholders": {
+      "hint": {}
+    }
+  },
+  "diagReportStack": "  Стек:\n{stack}",
+  "@diagReportStack": {
+    "placeholders": {
+      "stack": {}
+    }
+  },
+  "diagHintAllFilesPerm": "Проверьте разрешение «Доступ ко всем файлам» в Настройках Android.",
+  "diagHintNoSpace": "Недостаточно свободного места на накопителе.",
+  "diagHintWorkerLimit": "Файл превышает безопасный лимит изолированного воркера (размер или разрешение).",
+  "diagHintAlreadyExists": "Объект с таким именем уже существует в этой папке.",
+  "diagHintWrongPassword": "Неверный пароль или файл защищён паролем.",
+  "diagHintTimeout": "Операция заняла слишком много времени и была безопасно прервана.",
+  "diagHintNetwork": "Проверьте локальную сеть, адрес сервера и сертификат HTTPS.",
+  "diagUiRenderFail": "Сбой отрисовки интерфейса ({library})",
+  "@diagUiRenderFail": {
+    "placeholders": {
+      "library": {}
+    }
+  },
+  "diagUncaughtAsync": "Неперехваченная асинхронная ошибка",
+  "diagReportRecentErrors": "Последние ошибки ({count}):",
+  "@diagReportRecentErrors": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagReportLocalTime": "Время (локальное): {time}",
+  "@diagReportLocalTime": {
+    "placeholders": {
+      "time": {}
+    }
+  },
+  "diagReportPlatform": "Платформа: {platform}",
+  "@diagReportPlatform": {
+    "placeholders": {
+      "platform": {}
+    }
+  },
+  "diagReportSessionErrors": "Ошибок в сессии (UI/App): {errors} (всего событий: {events})",
+  "@diagReportSessionErrors": {
+    "placeholders": {
+      "errors": {},
+      "events": {}
+    }
+  },
+  "diagReportAndroidSection": "\n--- Устройство (Android) ---",
+  "diagReportModel": "Модель: {manufacturer} {model} · Android {release} (SDK {sdk})",
+  "@diagReportModel": {
+    "placeholders": {
+      "manufacturer": {},
+      "model": {},
+      "release": {},
+      "sdk": {}
+    }
+  },
+  "diagReportJvmHeap": "JVM Heap: {used} / {max} МБ",
+  "@diagReportJvmHeap": {
+    "placeholders": {
+      "used": {},
+      "max": {}
+    }
+  },
+  "commonYesLower": "да",
+  "diagReportHwKey": "Аппаратный ключ (L1): {label} ({level})",
+  "@diagReportHwKey": {
+    "placeholders": {
+      "label": {},
+      "level": {}
+    }
+  },
+  "diagReportThreatProbe": "ThreatProbe (L2): {level} · подпись={sig} · debug={debug} · hooks={hooks} · root={root}",
+  "@diagReportThreatProbe": {
+    "placeholders": {
+      "level": {},
+      "sig": {},
+      "debug": {},
+      "hooks": {},
+      "root": {}
+    }
+  },
+  "diagReportAndroidErrors": "\n--- Ошибки Android-слоя ({count}) ---",
+  "@diagReportAndroidErrors": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagReportRustCore": "\n--- Ядро Rust ---",
+  "diagReportCoreFailed": "Не удалось получить отчёт ядра: {error}",
+  "@diagReportCoreFailed": {
+    "placeholders": {
+      "error": {}
+    }
+  },
+  "diagReportAppEvents": "\n--- Журнал событий приложения ({count}) ---",
+  "@diagReportAppEvents": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "diagReportNoEvents": "Ошибок и событий пока нет.",
+  "diagReportFooter": "\n=== END OF REPORT (без паролей, ключей и имён файлов) ===",
+  "deleteDefaultWarning": "Объект будет удалён без возможности восстановления.",
+  "bioEnableTitle": "Включить быстрый вход",
+  "bioSignInTitle": "Войти в Paranoic",
+  "bioUsePassword": "Использовать пароль",
+  "noticeChannelName": "Работа и открытые папки",
+  "noticeChannelDesc": "Идёт шифрование или копирование, открыта зашифрованная папка",
+  "noticeOneOpen": "Зашифрованная папка открыта",
+  "noticeManyOpen": "Открыто зашифрованных папок: {count}",
+  "@noticeManyOpen": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "lockDeviceKeyUnavailable": "Ключ устройства недоступен. Данные, скопированные с другого телефона, открыть нельзя.",
+  "vaultHeavyCostTitle": "Тяжёлые параметры защиты",
+  "vaultHeavyCostSub": "Открытие потребует больше памяти и времени",
+  "vaultHeavyCostBody": "Для проверки пароля этой папки потребуется около {memoryMb} МБ памяти и примерно {lowSec}–{highSec} с ({iterations} прох., потоков: {lanes}). Продолжить?",
+  "@vaultHeavyCostBody": {
+    "placeholders": {
+      "memoryMb": {},
+      "lowSec": {},
+      "highSec": {},
+      "iterations": {},
+      "lanes": {}
+    }
+  },
+  "vaultHeavyCostTooLarge": "Для открытия этой папки требуется больше памяти, чем доступно на этом устройстве.",
+  "encModeTitle": "Режим защиты",
+  "encModePasswordOnly": "Только пароль",
+  "encModeKeyAndPassword": "Ключ + пароль",
+  "encModePasswordOnlyWarn": "Надёжность зависит только от сложности пароля. Простой пароль могут подобрать при копировании файла или папки.",
+  "encModeKeyAndPasswordWarn": "Для открытия нужны и ключ, и пароль одновременно. Если потерять файл-ключ или QR-карточку, доступ восстановить нельзя — храните ключ отдельно.",
+  "keyCardTitle": "Ключ защиты",
+  "keyCardSub": "Сохраните файл-ключ или распечатайте / сохраните QR-карточку отдельно",
+  "keyCardSaveFile": "Сохранить файл ключа (.key)",
+  "keyCardSavedNotice": "Файл ключа сохранён",
+  "keyCardGenerateNew": "Создать новый ключ",
+  "keyCardPickFile": "Выбрать файл ключа (.key)",
+  "keyCardPasteHint": "Или вставьте код PRNKEY1:...",
+  "keyCardLoaded": "Ключ загружен",
+  "keyCardInvalid": "Это не ключ Paranoic (нужен файл .key или QR-код PRNKEY1:).",
+  "keyCardRequired": "Для открытия нужен файл ключа или QR-карточка.",
+  "keyCardConfirmSaved": "Я сохранил ключ отдельно",
+  "keyCardPointAtQr": "Наведите на QR-карточку ключа Paranoic",
+  "fileEncryptAction": "Зашифровать файл",
+  "fileEncryptTitle": "Зашифровать файл",
+  "fileEncryptSub": "Формат Paranoic (.paranoic)",
+  "fileEncryptDeleteOriginal": "Удалить оригинал",
+  "fileEncryptDeleteOriginalSub": "Оригинал удалится только после проверки зашифрованной копии",
+  "fileEncryptButton": "Зашифровать",
+  "fileEncryptedDeletedNotice": "Файл зашифрован: {name}. Оригинал удалён после проверки.",
+  "@fileEncryptedDeletedNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "fileEncryptedKeptNotice": "Файл зашифрован: {name}. Оригинал оставлен.",
+  "@fileEncryptedKeptNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "fileEncryptedKeepWarnNotice": "Файл зашифрован: {name}. Оригинал не удалось удалить — он оставлен.",
+  "@fileEncryptedKeepWarnNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "fileDecryptOpenTitle": "Зашифрованный файл",
+  "fileDecryptViewInMemory": "Открыть просмотр (в памяти)",
+  "fileDecryptSaveCopy": "Сохранить расшифрованную копию",
+  "fileDecryptCopySaved": "Расшифрованная копия сохранена: {name}",
+  "@fileDecryptCopySaved": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "fileDecryptClosedNotice": "Файл закрыт, ключи стёрты из памяти",
+  "cloudPasswordModeTitle": "Пароль сервера",
+  "cloudPasswordRemember": "Запомнить",
+  "cloudPasswordAskEveryTime": "Спрашивать каждый раз",
+  "cloudPasswordRememberNote": "Пароль хранится запечатанным ключом телефона. При нажатии сервер подключается сразу.",
+  "cloudPasswordAskNote": "Пароль не сохраняется на диск и стирается при блокировке или выходе.",
+  "cloudTapToConnect": "Нажмите для подключения",
+  "cloudAskPasswordSub": "Пароль не сохранён · нажмите для входа",
+  "cloudOpenInFiles": "Открыть в Файлах",
+  "cloudDisconnect": "Отключить",
+  "cloudDisconnectSub": "Разорвать соединение, не забывая сервер",
+  "cloudDisconnectedNotice": "«{name}» отключён",
+  "@cloudDisconnectedNotice": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "cloudDisconnectBusy": "Нельзя отключить «{name}»: идёт передача файлов",
+  "@cloudDisconnectBusy": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "cloudEnterPasswordTitle": "Вход на сервер",
+  "cloudEnterPasswordSub": "{label} · пользователь {user}",
+  "@cloudEnterPasswordSub": {
+    "placeholders": {
+      "label": {},
+      "user": {}
+    }
+  },
+  "cloudCertCustomTitle": "Свой сертификат сервера",
+  "cloudCertCustomSub": "Сертификат не подписан публичным центром",
+  "cloudCertCustomBody": "Проверьте отпечаток SHA-256 на своём сервере {host}:{port}. Если вы подтвердите его, Paranoic запомнит именно этот сертификат и заблокирует соединение при любой его смене.",
+  "@cloudCertCustomBody": {
+    "placeholders": {
+      "host": {},
+      "port": {}
+    }
+  },
+  "cloudCertFingerprintLabel": "Отпечаток SHA-256",
+  "cloudCertTrustButton": "Доверять этому сертификату",
+  "cloudCertPinnedLabel": "Запомнен свой сертификат",
+  "cloudCertMismatchTitle": "Сертификат сервера изменился",
+  "cloudCertMismatchSub": "Подключение заблокировано — возможен перехват",
+  "cloudCertMismatchBody": "Сервер «{label}» предъявил другой сертификат. Ни пароль, ни файлы не отправлены. Если вы сами не меняли сертификат на сервере, не подключайтесь — это может быть атака перехвата (MitM). Чтобы переподключиться к обновлённому серверу, сначала забудьте старую запись и проверьте новый отпечаток.",
+  "@cloudCertMismatchBody": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "cloudCertExpectedLabel": "Ожидался (запомненный)",
+  "cloudCertActualLabel": "Предъявлен сервером сейчас",
+  "cloudSavedCount": "Сохранено: {count}",
+  "@cloudSavedCount": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "deleteServerWarning": "Файл попадёт в корзину на сервере.",
+  "secBoundsA11yProtectTitle": "Защита экрана от спецвозможностей",
+  "secBoundsA11yProtectOn": "Активна (ACCESSIBILITY_DATA_SENSITIVE) — сторонние службы не читают экран",
+  "secBoundsA11yProtectOff": "Не подтверждена на текущей платформе",
+  "secBoundsOverlayProtectTitle": "Защита от чужих наложений",
+  "secBoundsOverlayProtectOn": "Активна (setHideOverlayWindows) — сторонние окна поверх скрываются",
+  "secBoundsOverlayProtectOff": "Не подтверждена на текущей платформе",
+  "secBoundsA11yServicesTitle": "Подозрительные службы спецвозможностей",
+  "secBoundsA11yServicesClean": "Сторонние службы с доступом к экрану не активны",
+  "secBoundsA11yServicesWarn": "Обнаружено активных служб: {count} — нажмите для проверки в настройках",
+  "@secBoundsA11yServicesWarn": {
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "secBoundsA11yWarnBannerTitle": "Активна сторонняя служба спецвозможностей",
+  "secBoundsA11yWarnBannerBody": "Приложение не блокируется, но сторонние службы с доступом к экрану или вводу могут перехватывать действия. Проверьте список и отключите лишние.",
+  "secBoundsA11yOpenSettings": "Настройки спецвозможностей",
+  "secBoundsCapReadScreen": "чтение экрана",
+  "secBoundsCapScreenshot": "снимки экрана",
+  "secBoundsCapKeys": "перехват клавиш",
+  "secBoundsCapGestures": "жесты",
+  "viewerMetaTitle": "Название",
+  "viewerMetaPlace": "Место",
+  "viewerMetaPlaceHint": "Город или координаты (52.52, 13.40)",
+  "viewerMetaSoftware": "Программа",
+  "viewerMetaExtraTitle": "Скрытые метаданные",
+  "viewerMetaExtraPresent": "Есть XMP, миниатюра или служебные свойства",
+  "viewerMetaNone": "Метаданные не обнаружены",
+  "viewerDocMetaAction": "Метаданные",
+  "viewerDocMetaSub": "Просмотр, очистка или замена тегов новым файлом",
+  "scannerSaveInternal": "В приложении · Сканы",
+  "scannerSaveOpenFolder": "Открытая папка ({folder})",
+  "@scannerSaveOpenFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "scannerSaveWhere": "Куда сохранить",
+  "scannerOcrToggle": "Распознать текст (OCR)",
+  "scannerOcrSub": "Поиск по словам внутри сохранённого PDF · офлайн",
+  "scannerOcrLangAuto": "Рус + Eng",
+  "scannerOcrLangRu": "Русский",
+  "scannerOcrLangEn": "English",
+  "scannerOcrRunning": "Распознаём текст: стр. {current} из {total}…",
+  "@scannerOcrRunning": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerOcrSummary": "Текст распознан на {count} стр. — поиск по PDF работает",
+  "@scannerOcrSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "scannerOcrUnavailable": "OCR недоступен на этом устройстве — PDF сохранён как скан",
+  "scannerOcrEmpty": "Текст не обнаружен — PDF сохранён как скан",
+  "scannerViewText": "Распознанный текст",
+  "viewerOcrPageAction": "Распознать текст (OCR)",
+  "viewerOcrPageSub": "Извлечь текст со страницы офлайн или сделать копию с поиском",
+  "viewerOcrRunning": "Распознаём текст со страницы…",
+  "viewerOcrTitle": "Распознанный текст",
+  "viewerOcrEmpty": "Текст на странице не распознан или OCR недоступен.",
+  "viewerOcrSaveSearchable": "Сделать копию PDF с поиском",
+  "viewerOcrBuildingPdf": "Распознаём страницы ({current}/{total})…",
+  "@viewerOcrBuildingPdf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerOcrSavedPdf": "Сохранён PDF с поиском: {name}",
+  "@viewerOcrSavedPdf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "documentsSearchHint": "Поиск по документам и сканам…",
+  "documentsSearchContentAction": "Искать внутри PDF",
+  "documentsSearchingPdfs": "Ищем текст в PDF ({done}/{total})…",
+  "@documentsSearchingPdfs": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "documentsMatchPages": "Найдено в тексте · стр. {pages}",
+  "@documentsMatchPages": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "documentsScanAction": "Сканер",
+  "safModeTitle": "Режим: только выбранные папки",
+  "safModeBody": "Сейчас доступны внутренняя память приложения и папки, которые вы подключите сами. Без полного доступа недоступны: общая галерея телефона, поиск по всей памяти, разбивка шкалы по видам файлов и автоподключение флешек.",
+  "safConnectAction": "+ Подключить папку",
+  "safFullAccessAction": "Полный доступ в настройках",
+  "safConnectedNotice": "Папка «{name}» подключена через SAF",
+  "@safConnectedNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "safPartialCleanupNote": "Частичный доступ: проверка идёт только во внутренней памяти приложения и подключённых папках.",
+  "homeStoragePartialNote": "Частичный доступ · только общий объём",
+  "homeStoragePhoneTab": "Телефон",
+  "homeStorageSdBadge": "SD-карта",
+  "homeStorageUsbBadge": "USB-накопитель",
+  "filesFolderMenuTitle": "Действия с папкой",
+  "filesMenuGroupCreate": "Создать",
+  "filesMenuGroupView": "Вид и выбор",
+  "filesMenuGroupTools": "Инструменты",
+  "filesMenuGroupOpen": "Открыть",
+  "filesMenuGroupOrganize": "Действия",
+  "filesMenuGroupProtect": "Защита и упаковка",
+  "filesMenuGroupOther": "Сведения и удаление",
+  "filesMenuSelectAll": "Выбрать всё",
+  "filesMenuClearSelection": "Снять выделение",
+  "filesMenuRefresh": "Обновить",
+  "shareIncomingTitle": "Получено через «Поделиться»",
+  "shareIncomingCount": "Файлов на проверку: {count}",
+  "@shareIncomingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareIncomingChecking": "Проверяем содержимое и безопасность…",
+  "shareIncomingDestination": "Куда сохранить",
+  "shareIncomingChooseHere": "Сохранять сюда",
+  "shareIncomingSaveCount": "Сохранить ({count})",
+  "@shareIncomingSaveCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareIncomingSaving": "Сохраняем…",
+  "shareIncomingSaved": "Сохранено файлов: {count}",
+  "@shareIncomingSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareIncomingImportFailed": "Не удалось сохранить один из файлов",
+  "shareVerdictOk": "Проверено",
+  "shareVerdictWarning": "Требует внимания",
+  "shareVerdictBlocked": "Заблокировано",
+  "shareIssueBidiSpoof": "Скрытые символы подмены направления текста в имени — удалены",
+  "shareIssuePathName": "Попытка выхода из папки в имени файла — имя очищено",
+  "shareIssueExtMismatch": "Расширение файла не совпадает с реальным содержимым",
+  "shareIssueExecutable": "Исполняемый файл или скрипт",
+  "shareIssueZipBomb": "Обнаружена архивная бомба (слишком высокий размер при распаковке)",
+  "shareIssueArchiveTraversal": "Архив содержит небезопасные пути («..») — импорт запрещён",
+  "shareIssueArchiveCorrupt": "Архив повреждён или имеет недопустимую структуру",
+  "shareIssueSizeLimit": "Превышен лимит размера для приёма (512 МБ)",
+  "shareIssueEmpty": "Пустой файл (0 байт)",
+  "shareKindText": "Текст",
+  "shareKindExecutable": "Исполняемый",
+  "driveUnavailable": "Съёмный накопитель недоступен",
+  "driveSheetSubtitle": "Съёмный накопитель",
+  "driveActionsGroup": "Накопитель",
+  "driveManageAction": "Управление накопителем",
+  "driveManageSub": "Безопасное извлечение и форматирование",
+  "driveSafeEjectAction": "Безопасное извлечение",
+  "driveSafeEjectSub": "Закрыть зашифрованные папки и дописать данные",
+  "driveSafeEjectConfirmBody": "Paranoic закроет зашифрованные папки, допишет данные на накопитель и отпустит его.",
+  "driveSafeEjectConfirmButton": "Подготовить и извлечь",
+  "driveEjectedDone": "«{name}» безопасно извлечён — можно отключать",
+  "@driveEjectedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "driveEjectSystemHandoff": "«{name}» готов. Нажмите «Извлечь» в настройках Android",
+  "@driveEjectSystemHandoff": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "driveEjectFailed": "Не удалось подготовить накопитель к извлечению",
+  "driveFormatAction": "Форматировать",
+  "driveFormatSub": "Через настройки системы",
+  "driveFormatWarning": "Форматирование удалит с накопителя все файлы и зашифрованные папки. Вернуть их будет нельзя.",
+  "driveFormatFailed": "Не удалось подготовить накопитель",
+  "driveSystemFormatNote": "Форматирует сам Android. Paranoic закроет зашифрованные папки, допишет данные и откроет нужные настройки.",
+  "driveSystemFormatButton": "Форматировать в настройках системы",
+  "driveSystemFormatOpened": "Папки закрыты. Выберите форматирование в настройках",
+  "backupTitle": "Резервная копия",
+  "backupSub": "Папка приложения одним зашифрованным файлом",
+  "backupWarningTitle": "При удалении приложения «Папка приложения» стирается",
+  "backupWarningBody": "Все файлы внутри «Папки приложения» будут удалены вместе с приложением. Папки снаружи (память телефона, SD-карта, флешка и сервер) остаются на месте. Android может предложить сохранить данные при удалении, но рассчитывать на это нельзя — делайте зашифрованную копию заранее.",
+  "backupFilesBannerText": "«Папка приложения» стирается при удалении приложения. Сохраняйте зашифрованную копию наружу.",
+  "backupFilesBannerAction": "Копия",
+  "backupStatusNever": "Резервная копия ещё не создавалась",
+  "backupStatusLast": "Последняя копия: {date}",
+  "@backupStatusLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreateTitle": "Создать резервную копию",
+  "backupCreateSub": "Упаковать «Папку приложения» в один зашифрованный файл .paranoic — на телефон, флешку или сервер",
+  "backupRestoreTitle": "Восстановить из копии",
+  "backupRestoreSub": "Расшифровать файл .paranoic и вернуть файлы без перезаписи существующих",
+  "backupReminderTitle": "Напоминание раз в месяц",
+  "backupReminderSub": "Напоминать о резервной копии на главном экране каждые 30 дней",
+  "backupNoExternalTarget": "Нет доступной папки снаружи. Подключите папку, флешку или сервер, чтобы сохранить копию вне приложения.",
+  "backupTargetCannotBeInternal": "Нельзя сохранить копию в саму «Папку приложения» — выберите память телефона, флешку, карту или сервер.",
+  "backupPickFolderTitle": "Куда сохранить копию",
+  "backupPickFolderAction": "Сохранить сюда",
+  "backupPickFileTitle": "Выберите файл копии (.paranoic)",
+  "backupPickFileAction": "Выбрать",
+  "backupNotParanoicFile": "Выберите файл резервной копии с расширением .paranoic",
+  "backupSheetCreateTitle": "Зашифрованная копия",
+  "backupSheetCreateSub": "Папка назначения: {where}",
+  "@backupSheetCreateSub": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFileNameLabel": "Имя файла",
+  "backupPasswordLabel": "Пароль шифрования (от 8 символов)",
+  "backupPasswordConfirmLabel": "Повторите пароль",
+  "backupPasswordNote": "Без этого пароля копию невозможно расшифровать. Сохраните его отдельно.",
+  "backupPasswordShort": "Пароль должен содержать минимум 8 символов",
+  "backupPasswordMismatch": "Пароли не совпадают",
+  "backupCreatingBusy": "Шифруем и проверяем копию…",
+  "backupCreatedDone": "Копия «{name}» сохранена ({files} файлов, {size})",
+  "@backupCreatedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "files": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "backupCreateFailed": "Не удалось создать резервную копию",
+  "backupSheetRestoreTitle": "Восстановление из копии",
+  "backupSheetRestoreSub": "Существующие файлы не перезаписываются; отличающиеся сохраняются рядом.",
+  "backupPasswordEnterLabel": "Пароль резервной копии",
+  "backupRestoringBusy": "Расшифровываем и восстанавливаем…",
+  "backupRestoredDone": "Восстановлено файлов: {restored}, без изменений: {skipped}",
+  "@backupRestoredDone": {
+    "placeholders": {
+      "restored": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "backupWrongPassword": "Неверный пароль резервной копии",
+  "backupInvalidFile": "Этот файл .paranoic не является резервной копией «Папки приложения»",
+  "backupRestoreFailed": "Не удалось восстановить резервную копию",
+  "backupHomeBannerTitle": "Пора сделать резервную копию",
+  "backupHomeBannerBody": "«Папка приложения» стирается при удалении приложения. Сохраните зашифрованную копию на телефон, флешку или сервер.",
+  "backupHomeBannerAction": "Создать копию",
+  "backupHomeBannerSnooze": "Через месяц",
+  "backupHomeBannerDisable": "Не напоминать",
+  "backupHomeSnoozedNotice": "Напомним о резервной копии через 30 дней",
+  "backupHomeDisabledNotice": "Ежемесячные напоминания о резервной копии выключены",
+  "photoEditorResizeTitle": "Размер фото",
+  "photoEditorQualityTitle": "Качество JPEG",
+  "photoEditorQualityHigh": "Высокое",
+  "photoEditorQualityMedium": "Среднее",
+  "photoEditorQualityLight": "Лёгкое",
+  "photoEditorMetadataTitle": "Метаданные",
+  "photoEditorStripMeta": "Без метаданных",
+  "photoEditorKeepMeta": "Сохранить метаданные",
+  "photoEditorSaveTitle": "Сохранить фото",
+  "photoEditorSaveAsCopy": "Сохранить как копию",
+  "photoEditorSaveAsCopySub": "Оригинал останется нетронутым рядом",
+  "photoEditorReplaceOriginal": "Заменить оригинал",
+  "photoEditorReplaceOriginalSub": "Перезаписать исходный файл новым изображением",
+  "photoEditorReplaceConfirmTitle": "Заменить оригинал?",
+  "photoEditorReplaceConfirmBody": "Исходный файл «{name}» будет заменён новым изображением. Отменить это действие нельзя.",
+  "@photoEditorReplaceConfirmBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEditorReplacedDone": "Оригинал «{name}» обновлён",
+  "@photoEditorReplacedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "photoEditorZoomHint": "Щипок — приблизить",
+  "photoEditorSaveAction": "Сохранить",
+  "vaultExportEncryptedAction": "Выгрузить зашифрованным (.paranoic)",
+  "vaultExportEncryptedSub": "Потоково в .paranoic без открытого файла на диске",
+  "vaultExportEncryptedPickTitle": "Куда сохранить .paranoic",
+  "vaultExportEncryptedSheetTitle": "Выгрузка в .paranoic",
+  "vaultExportEncryptedDone": "Сохранено зашифрованным: {name}",
+  "@vaultExportEncryptedDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultExportEncryptedFailed": "Не удалось выгрузить в .paranoic",
+  "transferTargetLabel": "Папка приёма",
+  "transferTargetChange": "Изменить",
+  "transferPickFolderTitle": "Куда сохранять принятые файлы",
+  "transferFilterNote": "Канал защищён X25519 + ML-KEM-768 + ChaCha20-Poly1305; все входящие файлы проверяются фильтром (BiDi, архивы, ..) до сохранения.",
+  "deleteForeverWarning": "Удалится навсегда — это место не поддерживает корзину.",
+  "kdfProfileTitle": "Усиление пароля (Argon2id)",
+  "kdfProfileStandard": "128 МБ",
+  "kdfProfileStrong": "256 МБ",
+  "kdfProfileStandardNote": "Стандарт (128 МБ RAM, ~0.4 с) — подходит для любых телефонов.",
+  "kdfProfileStrongNote": "Усиленный (256 МБ RAM, ~0.8 с) — рекомендован для телефонов с 6–16 ГБ RAM и ПК.",
+  "passGenPhrase": "Фраза (7 слов)",
+  "passGenSymbols": "Пароль (20 знаков)",
+  "passGenGeneratedHint": "Запишите или сохраните пароль — без него данные не восстановить.",
+  "vaultChangePasswordSub": "Меняет только заголовок. Старые копии папки всё ещё откроются старым паролем.",
+  "vaultRekeyTitle": "Смена мастер-ключа (Re-key)",
+  "vaultRekeySub": "Создать новую папку с новым мастер-ключом и перешифровать все файлы",
+  "vaultRekeyBanner": "Все файлы будут перешифрованы в новую папку с новым мастер-ключом и ключами файлов (без записи открытых данных на диск). Старая папка останется нетронутой, пока вы сами не подтвердите её удаление.",
+  "vaultRekeyNewName": "Имя новой папки",
+  "vaultRekeyAction": "Перешифровать в новую папку",
+  "vaultRekeyRunning": "Перешифрование и проверка…",
+  "vaultRekeyPasswordReused": "Эти данные уже открывают старую папку — задайте новый пароль или ключ.",
+  "vaultRekeyDoneTitle": "Новая папка создана и проверена",
+  "vaultRekeyDoneSub": "Все файлы сверены, старый мастер-ключ к новой папке не подходит.",
+  "vaultRekeyDoneBody": "Новая папка «{name}» готова. Рекомендуется создать для неё ключ восстановления отдельно. Старую папку можно удалить сейчас или оставить.",
+  "@vaultRekeyDoneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultRekeyDeleteOld": "Удалить старую папку",
+  "vaultRekeyKeepOld": "Оставить старую папку",
+  "vaultRekeyOldDeleted": "Старая папка удалена",
+  "vaultRekeyDoneNotice": "Создана новая папка «{name}»",
+  "@vaultRekeyDoneNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultDeviceBindTitle": "Привязка к чипу этого телефона",
+  "vaultDeviceBindSub": "В ключ шифрования добавится секрет из защищённого чипа (StrongBox/TEE)",
+  "vaultDeviceBindUnavailable": "Аппаратный чип Keystore недоступен на этом устройстве",
+  "vaultDeviceBindWarn": "Папку нельзя будет перебрать на чужом компьютере даже зная пароль. При создании автоматически выпустится ключ восстановления — обязательно сохраните его на случай замены телефона.",
+  "vaultDeviceBindUnlockBadge": "Папка привязана к чипу устройства. Если она перенесена с другого телефона, откройте её ключом восстановления.",
+  "vaultDeviceKeyMissing": "Эта папка привязана к чипу другого устройства. Откройте её через «Забыли пароль / ключ восстановления».",
+  "vaultMandatoryRecoveryTitle": "Сохраните ключ восстановления",
+  "vaultMandatoryRecoverySub": "Обязательно для папки с привязкой к чипу",
+  "vaultMandatoryRecoveryBody": "Если телефон сломается, потеряется или приложение будет переустановлено, пароль без чипа не подойдёт. Запишите этот ключ на бумагу или сохраните в надёжном месте — он показывается только один раз.",
+  "vaultMandatoryRecoveryConfirm": "Я записал(а) ключ восстановления",
+  "vaultServerConnectToOpen": "Нажмите, чтобы подключить сервер и открыть",
+  "newVaultServerNote": "Зашифрованная папка создастся прямо на вашем сервере — файлы уходят на сервер уже зашифрованными.",
+  "vaultBioRowTitle": "Отпечаток для этой папки",
+  "vaultBioRowOn": "Включено на этом телефоне · нажмите, чтобы выключить",
+  "vaultBioRowOff": "Выключено · вход только по паролю",
+  "vaultBioEnableTitle": "Включить отпечаток для папки",
+  "vaultBioEnableWarn": "Эту папку можно будет открыть отпечатком на этом телефоне без ввода пароля. Ключ хранится в защищённом чипе и автоматически сбрасывается при добавлении нового отпечатка. Включайте по своему желанию — для особо критичных папок лучше оставить только пароль.",
+  "vaultBioEnableAction": "Подтвердить отпечатком",
+  "vaultBioPromptEnable": "Включить отпечаток для «{name}»",
+  "@vaultBioPromptEnable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultBioPromptOpen": "Открыть «{name}»",
+  "@vaultBioPromptOpen": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultBioEnabledNotice": "Отпечаток включён для этой папки",
+  "vaultBioDisabledNotice": "Отпечаток выключен для этой папки",
+  "vaultBioVerifyPass": "Введите текущий пароль папки, чтобы запечатать быстрое открытие в чипе",
+  "vaultNewDocAction": "Создать документ",
+  "vaultNewDocTitle": "Новый документ в папке",
+  "vaultNewDocSub": "Создаётся и шифруется сразу внутри папки — без выхода на обычный диск",
+  "vaultNewDocNameHint": "Имя файла (например заметка.md)",
+  "vaultNewDocBodyHint": "Текст документа…",
+  "vaultNewDocSave": "Сохранить в папку",
+  "vaultNewDocCreated": "Документ «{name}» сохранён в зашифрованную папку",
+  "@vaultNewDocCreated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultBioTipTitle": "Открытие этой папки по отпечатку",
+  "vaultBioTipBody": "Можно включить быстрый вход по отпечатку отдельно для этой папки (кнопка ключа сверху → «Отпечаток на эту папку»). По умолчанию выключено.",
+  "vaultBioTipSetup": "Настроить",
+  "vaultBioTipDismiss": "Понятно",
+  "protectionSingleFileTitle": "Зашифровать файл",
+  "protectionSingleFileSub": "Отдельный файл .paranoic без создания папки",
+  "protectionSingleFilePickerTitle": "Выберите файл для шифрования",
+  "protectionSingleFilePickerAction": "Зашифровать",
+  "protectionSingleFileAlready": "Этот файл уже зашифрован (.paranoic)",
+  "settingsHwSecuritySection": "Аппаратная защита устройства",
+  "settingsHwChipStrongBox": "Выделенный чип безопасности (StrongBox)",
+  "settingsHwChipStrongBoxVendor": "Выделенный чип · {vendor}",
+  "@settingsHwChipStrongBoxVendor": {
+    "placeholders": {
+      "vendor": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsHwChipTee": "Стандартный аппаратный чип (TEE)",
+  "settingsHwChipSoftware": "Программный Keystore (без спецчипа)",
+  "settingsHwStrongBoxDetail": "Ключи изолированы в отдельном чипе безопасности. Доступны привязка зашифрованных папок к устройству, аппаратная защита входа и аппаратный отпечаток.",
+  "settingsHwTeeDetail": "Ключи защищены в зоне процессора (TEE), отдельного чипа StrongBox нет. Привязка зашифрованных папок и защита входа работают через TEE.",
+  "settingsHwSoftwareDetail": "Устройство не подтвердило аппаратную изоляцию ключей. Полагайтесь на длинный пароль и отдельный файл-ключ.",
+  "settingsHwSupportsRow": "Поддерживается на этом устройстве",
+  "settingsHwCapStrongBox": "Чип StrongBox",
+  "settingsHwCapTee": "Аппаратный TEE",
+  "settingsHwCapDeviceBind": "Привязка папок к чипу",
+  "settingsHwCapBiometric": "Аппаратный отпечаток",
+  "settingsHwCapNone": "Только программная защита",
+  "cleanupShowMore": "Показать ещё ({count})",
+  "@cleanupShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashTitle": "Корзина",
+  "trashEmptyNote": "Удалённые файлы и папки хранятся здесь {days} дн. на том же носителе, затем очищаются автоматически.",
+  "@trashEmptyNote": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashPrivacyBanner": "Файлы в корзине не зашифрованы и лежат на том же носителе. Для секретного — зашифрованные папки.",
+  "trashVolumeOffline": "Носитель не подключён",
+  "trashExpiresInDays": "Удалится через {days} дн.",
+  "@trashExpiresInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "trashExpiresToday": "Удалится сегодня",
+  "trashRestored": "Восстановлено: «{name}»",
+  "@trashRestored": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "trashPurgedCount": "Удалено навсегда: {count}",
+  "@trashPurgedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashActionFailed": "Не удалось выполнить действие с корзиной",
+  "trashEmptyAllConfirm": "Все доступные объекты из корзины будут удалены навсегда. Восстановить их будет невозможно.",
+  "trashPurgeOneConfirm": "Объект будет удалён из корзины навсегда. Восстановить его будет невозможно.",
+  "trashDaysOption": "{days} дн.",
+  "@trashDaysOption": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTrashRetentionTitle": "Хранить в корзине",
+  "settingsTrashRetentionSub": "Срок хранения удалённых файлов и папок до автоматической очистки",
+  "deleteToTrashWarning": "Переместится в корзину на том же носителе (хранится {days} дн.). Можно восстановить в любой момент.",
+  "@deleteToTrashWarning": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteMixedTrashBreakdown": "В корзину: {toTrash}. Навсегда (сервер, подключённые папки): {forever}.",
+  "@deleteMixedTrashBreakdown": {
+    "placeholders": {
+      "toTrash": {
+        "type": "int"
+      },
+      "forever": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteBypassTrash": "Удалить сразу навсегда",
+  "fileEncryptHideName": "Скрыть имя файла",
+  "fileEncryptHideNameSub": "Сохранит как pnc-XXXX.paranoic. Настоящее имя зашифровано внутри и вернётся при открытии.",
+  "vaultRekeyDeviceBindTitle": "Привязка к этому устройству",
+  "vaultRekeyDeviceBindKeepSub": "Новая папка останется привязана к чипу телефона и получит новый ключ восстановления.",
+  "vaultRekeyDeviceBindEnableSub": "Привязать новую папку к чипу этого телефона (будет выпущен обязательный ключ восстановления).",
+  "vaultRekeyDeviceBindDropWarn": "Внимание: снятие аппаратной привязки снизит уровень защиты новой папки — её копию можно будет перебирать на другом устройстве.",
+  "vaultRekeyKeyDropWarn": "Внимание: переход с «Ключ + пароль» на «Только пароль» снизит защиту новой папки — внешний 256-битный ключ больше не потребуется.",
+  "vaultRekeyReduceTitle": "Снижение уровня защиты",
+  "vaultRekeyReduceSub": "Подтвердите ослабление защиты новой папки",
+  "vaultRekeyReduceBothBody": "Новая папка потеряет два фактора защиты: внешний 256-битный ключ и аппаратную привязку к чипу этого устройства. Продолжить всё равно?",
+  "vaultRekeyReduceKeyBody": "Новая папка будет открываться только паролем, без внешнего 256-битного ключа. Продолжить всё равно?",
+  "vaultRekeyReduceBindBody": "Новая папка потеряет аппаратную привязку к чипу этого устройства и станет переносимой. Продолжить всё равно?",
+  "vaultRekeyReduceConfirm": "Да, снизить защиту",
+  "trashUnavailableAbort": "Корзина временно недоступна — удаление остановлено, чтобы не удалить файлы навсегда. Повторите позже.",
+  "trashSectionRecent": "Недавно удалённые",
+  "trashSectionOffline": "Недоступные накопители",
+  "trashSectionOrphaned": "Найденные файлы",
+  "trashOrphanedHint": "Найдено в .pfm-trash без записи в каталоге. Автоочистка эти файлы не трогает.",
+  "trashRestoreToAction": "Восстановить в папку",
+  "trashSizePending": "Размер уточняется",
+  "trashLockedTitle": "Каталог корзины заблокирован",
+  "trashLockedBody": "Системный ключ устройства временно недоступен. Файлы в сохранности, автоочистка приостановлена.",
+  "trashRetryAction": "Повторить",
+  "trashCorruptTitle": "Каталог корзины повреждён",
+  "trashCorruptBody": "Автоочистка заблокирована, файлы в .pfm-trash не тронуты. Можно восстановить доступ к найденным файлам.",
+  "trashRecoverOrphansAction": "Найти и восстановить файлы",
+  "trashClockJumpTitle": "Автоочистка приостановлена",
+  "trashClockJumpBody": "Системное время заметно сдвинулось вперёд. Подтвердите очистку просроченных файлов вручную.",
+  "trashClockJumpConfirm": "Подтвердить очистку",
+  "trashLoadMore": "Показать ещё ({remaining})",
+  "@trashLoadMore": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "lockCheckingState": "Проверка состояния блокировки…",
+  "lockKeyUnavailableTitle": "Ключ устройства недоступен",
+  "lockKeyUnavailableBody": "Android Keystore временно недоступен. Интерфейс остаётся закрытым, запись блокировки сохранена.",
+  "lockCorruptTitle": "Запись блокировки повреждена",
+  "lockCorruptBody": "Не удалось проверить запись блокировки. Доступ закрыт — для восстановления переустановите приложение или очистите его данные. Зашифрованные папки в памяти устройства сохранятся.",
+  "lockRetryButton": "Повторить проверку",
+  "settingsHwPerKeyTitle": "Защита ключей по назначению",
+  "settingsHwKeyLock": "Пароль входа",
+  "settingsHwKeyJournal": "Журнал и каталог",
+  "settingsHwKeyQuick": "Быстрый вход",
+  "settingsHwKeyVaultBio": "Биометрия папок",
+  "settingsHwKeyVaultBind": "Привязка папок",
+  "settingsHwLevelStrongBox": "StrongBox",
+  "settingsHwLevelTee": "TEE",
+  "settingsHwLevelSoftware": "Программный",
+  "settingsHwLevelUnavailable": "Не создан",
+  "settingsHwLevelUnknown": "Неизвестно",
+  "shareVerdictUninspectable": "Не проверено внутри",
+  "shareIssueEncryptedArchive": "Архив защищён паролем. Внутреннее содержимое не проверено.",
+  "transferShowAllFiles": "Показать все файлы ({count})",
+  "@transferShowAllFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transferAllFilesTitle": "Все файлы передачи",
+  "transferManifestTooLarge": "Список файлов слишком велик для одного пакета. Разделите передачу на несколько частей.",
+  "transferPartialTitle": "Передача прервана",
+  "transferPartialSummary": "Сохранено {saved} из {total} файлов. Не получено: {missing}.",
+  "@transferPartialSummary": {
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "transferShowSaved": "Показать сохранённые ({count})",
+  "@transferShowSaved": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "transferSavedFilesTitle": "Сохранённые файлы",
+  "transferWarningTitle": "Проверьте входящий файл",
+  "transferWarningPrompt": "Файл «{name}» требует подтверждения перед сохранением.",
+  "@transferWarningPrompt": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "transferAllowFile": "Сохранить файл",
+  "transferSkipFile": "Отклонить",
+  "cloudCertTofuWarning": "При первом подключении сверьте этот отпечаток напрямую на сервере — до закрепления перехват соединения не исключён.",
+  "viewerStripDocBasic": "Очистить основные метаданные",
+  "viewerStripDocExtended": "Расширенная очистка приватности",
+  "viewerStripDocExtendedHint": "Расширенная очистка дополнительно удаляет имена, инициалы и даты рецензентов в комментариях и истории правок Office.",
+  "viewerMetaCommentsTitle": "Комментарии и правки",
+  "viewerMetaCommentsPresent": "Могут содержать имена и инициалы редакторов",
+  "viewerMetaAttachmentsTitle": "Вложения в документе",
+  "viewerMetaAttachmentsPresent": "Вложенные файлы не очищаются автоматически",
+  "viewerMetaSignaturesTitle": "Цифровая подпись",
+  "viewerMetaSignaturesPresent": "Очистка метаданных сделает подпись недействительной",
+  "viewerMetaRevisionsTitle": "История изменений PDF",
+  "viewerMetaRevisionsPresent": "Документ будет пересобран в одну чистую ревизию",
+  "driveBlockedByActiveJobs": "Операция остановлена: активных заданий — {count}. Дождитесь их завершения или отмените.",
+  "@driveBlockedByActiveJobs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "driveLockFailed": "Не удалось закрыть зашифрованные папки — операция остановлена",
+  "driveDetachFailed": "Не удалось отключить накопитель. Операция остановлена",
+  "driveVolumeChanged": "Накопитель был отключён или заменён — операция отменена",
+  "driveSyncFailed": "Не удалось дописать данные. Проверьте накопитель, прежде чем отключать",
+  "vaultLengthUnconfirmedShort": "длина не подтверждена форматом",
+  "vaultLengthUnconfirmedTitle": "Длина файла не подтверждена Cryptomator",
+  "vaultLengthUnconfirmedBody": "Каждый прочитанный блок Cryptomator прошёл проверку подлинности, но сам формат не подтверждает, не были ли удалены целые блоки в конце файла. Это также бывает у пустых файлов и файлов с размером, кратным 32 КиБ, и само по себе не означает повреждение.",
+  "vaultLengthUnconfirmedOpenAction": "Открыть",
+  "vaultLengthUnconfirmedExportAction": "Выгрузить",
+  "vaultLengthUnconfirmedSaveCopyAction": "Редактировать как отдельную копию",
+  "vaultLengthUnconfirmedCopyTitle": "Сохранить отдельную копию",
+  "vaultLengthUnconfirmedCopySub": "Исходный файл в Cryptomator останется нетронутым",
+  "cleanupModeQuick": "Быстрый",
+  "cleanupModeDeep": "Глубокий",
+  "cleanupPartialBannerTitle": "Частичный анализ",
+  "cleanupPartialBannerBody": "Анализ остановился по защитным лимитам времени или объёма — часть файлов и дубликатов не проверялась.",
+  "cleanupRunDeepAction": "Запустить глубокий анализ",
+  "cleanupCancelScan": "Отменить анализ",
+  "cleanupKeeperBadge": "Сохранить",
+  "cleanupKeepOneCopyNotice": "В каждой группе дубликатов должна остаться хотя бы одна невыбранная копия",
+  "cleanupVerifyingDuplicates": "Проверяем содержимое дубликатов…",
+  "cleanupDupsSkippedChanged": "Пропущено {count}: файл или сохранённая копия изменились с момента сканирования",
+  "@cleanupDupsSkippedChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleanupMovedToTrashSummary": "Перемещено в корзину: {count} ({size}) · место освободится после очистки корзины",
+  "@cleanupMovedToTrashSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "cleanupFreedSummary": "Удалено навсегда: {count} · освобождено {size}",
+  "@cleanupFreedSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "transferKeyCopiedSensitive": "Ключ скопирован (очистится через 60 с)",
+  "editorDiscardedOnLock": "Несохранённые правки текста были сброшены при блокировке",
+  "trashRebindVolumeAction": "Это тот же накопитель",
+  "trashRebindVolumeConfirm": "Если метка накопителя повредилась при сбое питания, Paranoic перепривяжет только те записи, файлы которых реально находятся в корзине этого накопителя.",
+  "trashRebindVolumeDone": "Восстановлена связь с накопителем: {count}",
+  "@trashRebindVolumeDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trashRebindVolumeNone": "На текущем накопителе не найдено подходящих файлов корзины",
+  "deleteNestedVaultRefused": "Внутри папки есть зашифрованная папка — сначала перенесите или удалите её отдельно",
+  "errNoSpace": "Недостаточно места на накопителе",
+  "placeDisconnectAction": "Отключить папку",
+  "placeDisconnectSub": "Убрать из списка мест (файлы останутся на месте)",
+  "placeDisconnectConfirmTitle": "Отключить папку «{name}»?",
+  "@placeDisconnectConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeDisconnectConfirmBody": "Папка исчезнет из списка мест в Paranoic. Сами файлы на устройстве не будут затронуты.",
+  "placeDisconnectedNotice": "Папка «{name}» отключена",
+  "@placeDisconnectedNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "usageSystemAndAppData": "Система и приложения",
+  "vaultCopyOnlyNotice": "Зашифрованная папка скопирована в закрытом виде. Проверьте, что копия открывается, затем удалите оригинал вручную",
+  "vaultCopyOnlyHint": "Переносится копированием в закрытом виде — оригинал остаётся на месте до вашей проверки",
+  "filesImportFiles": "Импортировать файл…",
+  "filesImportSub": "Скопировать в текущую папку",
+  "filesImportFromPlaces": "Из подключённых папок",
+  "filesImportFromSystem": "Выбрать через систему",
+  "filesImportedCount": "Импортировано файлов: {count}",
+  "@filesImportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesImportBlocked": "Файл отклонён проверкой безопасности",
+  "vaultSafReadOnlyTitle": "Только чтение в режиме SAF",
+  "vaultSafReadOnlyBody": "Открытие, просмотр и экспорт работают. Для добавления и правки файлов во внешней зашифрованной папке включите «Доступ ко всем файлам» (Android SAF не гарантирует атомарную замену) или создайте зашифрованную папку во «Внутренней памяти».",
+  "vaultUnavailableSaf": "{format} · нужен полный доступ к памяти",
+  "@vaultUnavailableSaf": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "filesSafGrantStorageHint": "Подключите нужную папку или включите «Доступ ко всем файлам» в настройках",
+  "vaultFileExported": "Файл сохранён",
+  "homeStorageAnalyzeAction": "Очистка",
+  "settingsGroupSecurityAccess": "Защита и доступ",
+  "settingsGroupInterfaceFiles": "Интерфейс и файлы",
+  "settingsGroupSystemAbout": "Система и приложение",
+  "toolsSearchCut": "Показаны не все совпадения — уточните запрос",
+  "deleteHasVault": "Внутри зашифрованная папка «{name}». В корзину она не кладётся: удалится навсегда, восстановить её будет нельзя.",
+  "@deleteHasVault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteVaultUnknown": "В «{name}» слишком много папок, проверить все не удалось. Если внутри есть зашифрованная папка, она удалится вместе с остальным.",
+  "@deleteVaultUnknown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteOriginalsQuestion": "Удалить открытые оригиналы ({count})?",
+  "@deleteOriginalsQuestion": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteOriginalsWarning": "Файлы зашифрованы, но их открытые копии остались на прежнем месте. Из корзины они сотрутся через {days} дн.; корзина не зашифрована.",
+  "@deleteOriginalsWarning": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteOriginalsKeep": "Оставить",
+  "vaultAddStopped": "Остановлено. Добавлено {added} из {total}",
+  "@vaultAddStopped": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "vaultAddLocked": "Прервано блокировкой. Добавлено {added} из {total}",
+  "@vaultAddLocked": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "vaultAddNoSpace": "Не хватило места. Добавлено {added} из {total}",
+  "@vaultAddNoSpace": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "vaultAddPartly": "Добавлено {added} из {total}. Остальные не приняты: такое имя уже есть или файл недоступен",
+  "@vaultAddPartly": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jobEncrypting": "Шифрование · {name}",
+  "@jobEncrypting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "jobEncryptingDetail": "{done} из {total} · {percent}%",
+  "@jobEncryptingDetail": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "shareToApp": "Другому приложению",
+  "shareToAppSub": "Мессенджер, почта, печать",
+  "shareByQr": "На своё устройство по QR",
+  "shareByQrSub": "По локальной сети, минуя интернет",
+  "shareEncryptedCopy": "Копия под паролем",
+  "shareEncryptedCopySub": "Файл .paranoic, который можно отправить куда угодно",
+  "toEncryptedFolder": "В зашифрованную папку",
+  "toEncryptedFolderSub": "Добавить в свою папку под паролем",
+  "shareNoApp": "Не удалось отправить: файл изменился или нет подходящего приложения",
+  "shareCopyFirst": "Этот файл не на телефоне. Сначала скопируйте его в память",
+  "shareFilesOnly": "Выберите файлы: папку можно отправить архивом",
+  "shareIncomingToVault": "Сохранить и зашифровать в папку",
+  "vaultAddHere": "Добавить сюда ({count})",
+  "@vaultAddHere": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoritesHint": "Места, папки и файлы под рукой",
+  "filesHashCompareHint": "Вставьте сумму с сайта автора",
+  "filesHashSame": "Совпадает: файл не изменён",
+  "filesHashDifferent": "Не совпадает: файл другой или повреждён",
+  "filesHashShort": "В сумме SHA-256 должно быть 64 знака",
+  "cleanupNothing": "Лишнего не найдено",
+  "newVaultMore": "Дополнительно",
+  "cleanupCanFree": "Можно освободить {size}",
+  "@cleanupCanFree": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "workStop": "Остановить",
+  "workStopped": "Остановлено",
+  "workEncrypting": "Идёт шифрование",
+  "workPacking": "Упаковка архива",
+  "workUnpacking": "Распаковка архива",
+  "workBackup": "Резервная копия",
+  "workRestore": "Восстановление из копии",
+  "workTransfer": "Передача файлов",
+  "workRunning": "Работа с файлами",
+  "noticeLock": "Заблокировать",
+  "noticeTapToOpen": "Нажмите, чтобы вернуться в приложение",
+  "workMore": "ещё: {count}",
+  "@workMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filesDocWord": "Документ Word",
+  "filesDocExcel": "Таблица Excel",
+  "filesDocOdt": "Документ OpenDocument",
+  "toolsFormatsOfficeSub": "Просмотр. DOCX, ODT и XLSX можно создать и править; файлы из других программ — только просмотр",
+  "editorLeaveTitle": "Сохранить изменения?",
+  "editorLeaveWithoutSaving": "Выйти без сохранения",
+  "sheetSubtitle": "Таблица · без формул",
+  "sheetCellHint": "Текст или число",
+  "sheetInsertRow": "Вставить строку перед {name}",
+  "@sheetInsertRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetInsertColumn": "Вставить столбец перед {name}",
+  "@sheetInsertColumn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetDeleteRow": "Удалить строку {name}",
+  "@sheetDeleteRow": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetDeleteColumn": "Удалить столбец {name}",
+  "@sheetDeleteColumn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diagReportBuild": "сборка={sha}",
+  "@diagReportBuild": {
+    "placeholders": {
+      "sha": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportNativeHeap": "Native Heap: {mb} МБ",
+  "@diagReportNativeHeap": {
+    "placeholders": {
+      "mb": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportStorage": "Внутреннее хранилище: свободно {free} / {total} МБ",
+  "@diagReportStorage": {
+    "placeholders": {
+      "free": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportSaf": "SAF-сессии: чтение={read}, запись={write}",
+  "@diagReportSaf": {
+    "placeholders": {
+      "read": {
+        "type": "Object"
+      },
+      "write": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportKeys": "Keystore по ключам: {keys}",
+  "@diagReportKeys": {
+    "placeholders": {
+      "keys": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportSubsystems": "--- Состояние подсистем ---",
+  "diagReportLock": "Блокировка входа: state={state}, настроена={set}",
+  "@diagReportLock": {
+    "placeholders": {
+      "state": {
+        "type": "Object"
+      },
+      "set": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportLockFailed": "Блокировка входа: ошибка ({error})",
+  "@diagReportLockFailed": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportTrash": "Корзина: {stats}",
+  "@diagReportTrash": {
+    "placeholders": {
+      "stats": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportTrashFailed": "Корзина: ошибка ({error})",
+  "@diagReportTrashFailed": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportPlaces": "Места и хранилища: мест={places}, серверов={servers}, хранилищ в каталоге={vaults}, в корзине={trash}",
+  "@diagReportPlaces": {
+    "placeholders": {
+      "places": {
+        "type": "Object"
+      },
+      "servers": {
+        "type": "Object"
+      },
+      "vaults": {
+        "type": "Object"
+      },
+      "trash": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportJobs": "Журнал задач ({count}): {stats}",
+  "@diagReportJobs": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "stats": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportJobsFailed": "Журнал задач: ошибка ({error})",
+  "@diagReportJobsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportChecks": "--- Самопроверка ядра ({count}) ---",
+  "@diagReportChecks": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagReportChecksTotal": "Итог: {stats}",
+  "@diagReportChecksTotal": {
+    "placeholders": {
+      "stats": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagBadgeNative": "Native: {mb} МБ",
+  "@diagBadgeNative": {
+    "placeholders": {
+      "mb": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagBadgeFree": "Свободно: {gb} ГБ",
+  "@diagBadgeFree": {
+    "placeholders": {
+      "gb": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagBadgeTrash": "Корзина: {state} ({count})",
+  "@diagBadgeTrash": {
+    "placeholders": {
+      "state": {
+        "type": "Object"
+      },
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagBadgeJobs": "Задачи: акт. {active} · ош. {failed}",
+  "@diagBadgeJobs": {
+    "placeholders": {
+      "active": {
+        "type": "Object"
+      },
+      "failed": {
+        "type": "Object"
+      }
+    }
+  },
+  "diagBadgeBuild": "сборка {sha}",
+  "@diagBadgeBuild": {
+    "placeholders": {
+      "sha": {
+        "type": "Object"
+      }
+    }
+  },
+  "vaultDeleteFailedDiag": "Не удалось удалить зашифрованную папку",
+  "safFolderUnnamed": "Папка",
+  "categoryVaults": "Зашифрованные",
+  "vaultSearchHint": "Поиск во всей зашифрованной папке",
+  "vaultSearchNarrow": "Показано не всё — уточните запрос.",
+  "vaultSearchUnread": "Не удалось прочитать папок: {count}",
+  "@vaultSearchUnread": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vaultMoveTitle": "Куда переместить",
+  "vaultMovedCount": "Перемещено: {count}",
+  "@vaultMovedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vaultDeletedCount": "Удалено: {count}",
+  "@vaultDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vaultExportedCount": "Сохранено незашифрованных копий: {count}",
+  "@vaultExportedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "vaultDonePartly": "Сделано {done} из {total}. {reason}",
+  "@vaultDonePartly": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultDeleteManyWarning": "Внутри зашифрованной папки корзины нет: выбранное будет удалено навсегда.",
+  "vaultNoSubfolders": "Папок здесь нет",
+  "vaultAlreadyHere": "Уже лежит здесь",
+  "vaultTakePhoto": "Снять фото",
+  "vaultPhotoHint": "Сразу в «{name}», мимо галереи",
+  "@vaultPhotoHint": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaultPhotosTaken": "Зашифровано снимков: {count}",
+  "@vaultPhotosTaken": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "openedFailed": "Не удалось принять файл: он слишком большой или приложение его не отдало",
+  "openedChangesKept": "Изменённое сохранено в «В приложении»",
+  "openedAfterTitle": "Что сделать с файлом?",
+  "openedReturn": "Вернуться",
+  "openedReturnSub": "Копия в Paranoic будет удалена",
+  "openedKeep": "Сохранить",
+  "openedKeepSub": "Выбрать папку",
+  "batchRenameTitle": "Переименовать по порядку",
+  "batchRenameHint": "Общее имя, например «Отпуск»",
+  "batchRenameClash": "Такие имена в папке уже есть. Выберите другое.",
+  "batchRenamed": "Переименовано: {count}",
+  "@batchRenamed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchRenamePartly": "Переименованы не все файлы",
+  "mediaResumedAt": "Продолжаем с {time}",
+  "@mediaResumedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutScanner": "Сканер",
+  "shortcutNote": "Новая заметка",
+  "shortcutLock": "Заблокировать всё",
+  "defaultsTitle": "Открывать в Paranoic",
+  "defaultsSub": "Приложение по умолчанию для форматов",
+  "defaultsHow": "Нажмите формат. В окне Android выберите Paranoic, затем «Всегда». Android запоминает каждый формат отдельно и разрешает выбирать только вам.",
+  "defaultsBooks": "Книги",
+  "defaultsOwn": "Открывает Paranoic",
+  "defaultsAsk": "Android каждый раз спрашивает",
+  "defaultsAlready": "{format} уже открывает Paranoic",
+  "@defaultsAlready": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultsNoDialog": "Android не показал выбор приложения",
+  "defaultsOtherTitle": "{format} открывает {app}",
+  "@defaultsOtherTitle": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultsOtherHow": "Android не даёт одному приложению сменить выбор другого. На странице откройте «Открывать по умолчанию» и сбросьте настройки. Потом вернитесь сюда и нажмите формат ещё раз.",
+  "defaultsOpenPage": "Страница «{app}»",
+  "@defaultsOpenPage": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "defaultsClear": "Больше не открывать в Paranoic",
+  "defaultsCleared": "Выбор сброшен. Android снова будет спрашивать",
+  "defaultsNotCleared": "Android не сбросил выбор. Это можно сделать на странице приложения в настройках"
+}

@@ -1,0 +1,16 @@
+name: paranoic_app_tests
+description: "Interface tests for the Paranoic app (Quick Lock, protected media, viewers). Kept outside app/."
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  paranoic:
+    path: ../../app
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

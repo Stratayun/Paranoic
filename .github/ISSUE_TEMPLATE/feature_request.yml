@@ -1,0 +1,19 @@
+name: Feature Request / Предложение
+description: Suggest an improvement or workflow idea
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow / Задача или сценарий
+      description: Describe the real workflow problem you want to solve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / Предлагаемое решение
+      description: How should it work without compromising offline privacy or simplicity?
+    validations:
+      required: false

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private) / Сообщить об уязвимости приватно
+    url: https://github.com/Stratayun/Paranoic/security/advisories/new
+    about: Report security or cryptography issues privately instead of opening a public issue.
+  - name: Privacy Policy / Политика конфиденциальности
+    url: https://github.com/Stratayun/Paranoic/blob/main/PRIVACY.md
+    about: How Paranoic handles files, permissions, and local-only processing.

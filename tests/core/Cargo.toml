@@ -1,0 +1,43 @@
+# Tests of the Rust core. Not a member of the core workspace: building the core never compiles it.
+[package]
+name = "paranoic-tests"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = ["pdf"]
+# Tests that need the confined document worker (PDFium, 7z in the worker).
+pdf = ["paranoic-documents/pdf"]
+
+[dependencies]
+paranoic-core = { path = "../../core/crates/paranoic-core" }
+paranoic-local = { path = "../../core/crates/paranoic-local" }
+paranoic-crypto = { path = "../../core/crates/paranoic-crypto" }
+paranoic-formats = { path = "../../core/crates/paranoic-formats" }
+paranoic-documents = { path = "../../core/crates/paranoic-documents" }
+paranoic-cloud = { path = "../../core/crates/paranoic-cloud" }
+paranoic-transfer = { path = "../../core/crates/paranoic-transfer" }
+paranoic-bridge = { path = "../../core/crates/paranoic-bridge" }
+paranoic-app = { path = "../../core/crates/paranoic-app", features = ["test-hooks"] }
+blake3 = "1.5"
+crc32fast = "1.4"
+rusqlite = { version = "0.41", features = ["bundled"] }
+serde_json = "1"
+sha2 = "0.10"
+uuid = { version = "1.11", features = ["v4", "serde"] }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+image = { version = "=0.25.9", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+zeroize = "1.8"
+zip = { version = "=9.0.5", default-features = false, features = ["deflate", "aes-crypto"] }
+flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
+
+# Argon2 and the archive codecs are slow unoptimised; tests keep debug assertions and overflow checks.
+[profile.dev.package."*"]
+opt-level = 3

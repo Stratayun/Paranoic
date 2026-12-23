@@ -1,0 +1,5 @@
+# Bridge generator settings: Rust API in core/crates/paranoic-ffi, Dart bindings in lib/bridge.
+rust_input: crate::api
+rust_root: ../core/crates/paranoic-ffi/
+dart_output: lib/bridge
+web: false

@@ -1,0 +1,41 @@
+# Manual only. Builds the app for Windows with the Rust core.
+name: App · Windows
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: app-windows-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  FLUTTER_VERSION: "3.50.1"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Flutter
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: |
+          Invoke-WebRequest "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_$env:FLUTTER_VERSION-stable.zip" -OutFile flutter.zip
+          Expand-Archive flutter.zip -DestinationPath .
+          "$env:RUNNER_TEMP\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Document worker and PDFium (isolated decoders, pinned PDFium checked by SHA-256)
+        run: python tool/document_worker.py windows
+      - run: flutter pub get
+      - run: flutter analyze --fatal-infos
+      - run: flutter build windows --release
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Paranoic-windows-${{ github.sha }}
+          path: app/build/windows/x64/runner/Release
+          if-no-files-found: error
+          retention-days: 14

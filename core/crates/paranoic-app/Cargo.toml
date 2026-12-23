@@ -1,0 +1,24 @@
+[package]
+name = "paranoic-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# Exposes internal test helpers (synthetic clock, pending entry injection) only to test crates.
+test-hooks = []
+
+[dependencies]
+fs2.workspace = true
+paranoic-bridge = { path = "../paranoic-bridge" }
+paranoic-crypto = { path = "../paranoic-crypto" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+zeroize = "1.8"
+
+[lints]
+workspace = true

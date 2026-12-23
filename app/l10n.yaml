@@ -1,0 +1,7 @@
+# Interface texts: Russian is the source language, every other language is a translation of it.
+arb-dir: lib/l10n
+template-arb-file: app_ru.arb
+output-dir: lib/l10n/gen
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
