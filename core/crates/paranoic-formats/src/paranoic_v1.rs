@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Paranoic encrypted folder format v1 (spec:
 //! docs/format/paranoic-v1.md). This module is the cryptographic core:
 //! vault header and key slots, object naming, entry headers and the chunked

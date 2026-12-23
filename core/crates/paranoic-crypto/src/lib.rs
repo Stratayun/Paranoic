@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Authenticated envelopes, bounded streaming and password-wrapped keys.
 //! This is not a Vault implementation. Secrets are non-serializable.
 

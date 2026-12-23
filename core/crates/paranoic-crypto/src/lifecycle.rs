@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::{collections::HashMap, io::Read, sync::{Arc, Condvar, Mutex}, thread::{self, JoinHandle}, time::Duration};
 
 use zeroize::Zeroizing;

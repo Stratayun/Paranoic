@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::io::{Read, Write};
 
 use chacha20poly1305::aead::{stream::{DecryptorBE32, EncryptorBE32}, Payload};

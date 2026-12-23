@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Password strength for vault passwords: a conservative estimate, not a
 //! promise. Weak passwords are refused; Fair is allowed with a warning.
 

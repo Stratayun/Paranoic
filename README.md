@@ -6,6 +6,7 @@
 
 [![Download](https://img.shields.io/badge/Download-APK%20for%20Android%2014%2B-d6a866?style=for-the-badge&logo=android&logoColor=141210)](https://github.com/Stratayun/Paranoic/releases/latest)
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-6366f1?style=for-the-badge)](LICENSE)
+[![MIT](https://img.shields.io/badge/Encryption%20format-MIT-10b981?style=for-the-badge)](LICENSE-MIT)
 
 **[Русский](README.ru.md)** · [What it is](#what-it-is) · [Features](#features) · [How it works](#how-it-works) · [Download](#download) · [Tests](#tests) · [Report a bug](#found-a-bug) · [Donate](#donate)
 
@@ -58,18 +59,55 @@ It is for people who:
 
 ## Features
 
-| | |
-|---|---|
-| **Encryption** | Encrypted folders and single files, protected by a password or by a password with a key file. Recovery key, optional binding to the phone's security chip, fingerprint unlock. Opens Cryptomator vaults (formats 7 and 8). |
-| **Files** | Phone storage, USB drives and the app's own private storage. Can work with selected folders only, without access to all files. Search, tabs, ZIP and 7z archives, duplicate cleanup, Trash with recovery. |
-| **Documents** | PDF, DOCX, ODT, XLSX, ODS, EPUB, FB2, Markdown and text. Creates and edits DOCX, ODT, XLSX and notes. Scans paper to PDF and recognises text offline (English and Russian). |
-| **Media** | Gallery, video and audio player, photo editing, video trimming. Encrypted photos and videos open without a decrypted copy on the disk. |
-| **Clean copies** | Removes location, camera data, author and other hidden data from photos, videos, PDF and Office files. The original is not touched. |
-| **Transfer and server** | Direct transfer between two devices on a local network by QR code. Your own WebDAV, Nextcloud or NAS. |
-| **App protection** | App lock with a password and fingerprint, one tap to lock everything, protection from screenshots and overlays. |
-| **Backup** | One encrypted file with the app's private storage. |
+**Encryption**
+- Encrypted folders on the phone, in the app's private storage, on a USB drive or on your own server
+- Single files encrypted into `.paranoic`, with the real name hidden if you wish
+- Password, or password with a key: a `.key` file or a printed QR card
+- Recovery key, password change, and a full change of keys with re-encryption
+- Optional binding to the phone's security chip (StrongBox / TEE) and fingerprint unlock for a chosen folder
+- Generator of passwords and memorable word phrases
+- Cryptomator vaults: opens formats 7 and 8, creates format 8
+- Inside an open folder: search, moving, renaming, text editing, viewing archives, taking a photo straight into it past the gallery
 
-Interface languages: English and Russian. Six themes.
+**Files**
+- Phone storage, USB drives and the app's private storage; tabs and two panes on a wide screen
+- Works without access to all files, if you choose only the folders it may see
+- Copying and moving survive a sudden stop: an operation is either finished or safely undone
+- Search, favourites, numbering of several files at once, checksums
+- ZIP and 7z: open, create, extract
+- Trash on the same drive, kept for 7, 14 or 30 days; search for duplicates and large files
+- Long work goes on in the background, with progress and a stop button
+- Can be the default app for the formats you choose
+
+**Documents**
+- Reads PDF, DOCX, ODT, XLSX, ODS, EPUB, FB2, Markdown and text, and remembers where you stopped
+- Creates DOCX, ODT and XLSX and edits the ones it created; notes in Markdown
+- Scans paper to PDF and recognises text offline in English and Russian, so scans can be searched
+
+**Media**
+- Gallery, video and audio player
+- Photo editing: crop, rotate, mirror, brightness, smaller size; video trimming without re-encoding
+- Encrypted photos, video and audio open without a decrypted copy on the disk
+
+**Hidden data in files**
+- Removes location, camera data, author and other metadata from photos, video, PDF and Office files, or writes your own values into photos, PDF and Office files
+- The result is a new file; the original is not touched
+
+**Sharing, transfer, server**
+- Direct transfer between two devices by QR code on a local network, with post-quantum protection
+- Sharing to other apps through a temporary read-only link that expires in 15 minutes
+- Files received from other apps or by QR are checked before saving: disguised types, dangerous names, archive bombs
+- Your own WebDAV, Nextcloud, ownCloud or NAS over HTTPS, including a self-signed certificate that you confirm
+
+**Protection of the app**
+- App lock with a password and a fingerprint; growing pauses after wrong attempts
+- One tap locks everything: from the app, the notification or the icon's menu; auto-lock by time or on leaving the app
+- Screenshots are blocked by default, other apps' overlays are hidden, suspicious accessibility services are pointed out
+
+**Backup and appearance**
+- One encrypted file with the app's private storage, saved to the phone, a USB drive or your server
+- Six themes, glass or solid surfaces, an animated storage gauge that can be made still
+- English and Russian; layouts for phones, foldables and tablets
 
 ## How it works
 
@@ -138,4 +176,9 @@ Check the network before sending. Trust only the addresses published in this rep
 
 ## License
 
-© 2026 Stratayun · [GNU AGPL v3.0 or later](LICENSE) · [Privacy policy](PRIVACY.md) · [Third-party licenses](app/assets/THIRD_PARTY_LICENSES.txt)
+© 2026 Stratayun
+
+- **The app** — [GNU AGPL v3.0 or later](LICENSE).
+- **The Paranoic encryption format** — [MIT](LICENSE-MIT), so that any program, open or closed, may read and write it. This covers the [specification](core/docs/format/paranoic-v1.md) with its test vectors, the [overview](docs/CRYPTOGRAPHY.md), and the code that implements the format; the exact list is in [LICENSING.md](LICENSING.md).
+
+[Third-party licenses](app/assets/THIRD_PARTY_LICENSES.txt) · [Privacy policy](PRIVACY.md)

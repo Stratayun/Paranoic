@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::{fs::{File, OpenOptions}, path::Path, sync::Mutex, time::{Duration, Instant, SystemTime, UNIX_EPOCH}};
 
 use fs2::FileExt;

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::{sync::Mutex, time::{Duration, Instant}};
 
 use zeroize::Zeroizing;

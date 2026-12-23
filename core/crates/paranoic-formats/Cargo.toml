@@ -3,7 +3,8 @@ name = "paranoic-formats"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
-license.workspace = true
+# The native Paranoic format is MIT (see LICENSE-MIT), the rest of the crate is AGPL.
+license = "AGPL-3.0-or-later AND MIT"
 publish.workspace = true
 
 [dependencies]

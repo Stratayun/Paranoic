@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Curated 1024-word Diceware wordlist (10.0 bits of entropy per word).
 //!
 //! Every entry is a distinct 5-letter lowercase ASCII word, sorted strictly ascending,

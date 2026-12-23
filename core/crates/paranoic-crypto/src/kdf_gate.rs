@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Process-wide admission for every expensive password derivation:
 //! Argon2id of format 1.8 and of Safe/journal keys, scrypt of Cryptomator and of
 //! age passwords. One budget bounds concurrent derivations and the total memory

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::{io::{Read, Write}, path::Path};
 
 use cap_std::{ambient_authority, fs::{Dir, File, OpenOptions}};

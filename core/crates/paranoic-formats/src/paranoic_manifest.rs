@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Version manifest of format 1.8 (spec docs/format/paranoic-v1.md §9, owner
 //! decision Р-2). One sealed object `paranoic.manifest` per vault holds a
 //! sequence number and, for every entry object, the hash of its current entry

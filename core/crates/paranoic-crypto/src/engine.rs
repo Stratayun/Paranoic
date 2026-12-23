@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 use std::{path::Path, time::Duration};
 
 use crate::{KeyPage, KeyRecord, LifecycleEvent, ObjectId, PasswordKeyring, Result, SessionHandle, SessionManager};

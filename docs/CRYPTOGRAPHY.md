@@ -60,3 +60,7 @@ certificate is. Files outside an encrypted folder are visible to the server's ow
 Keys and password buffers are wiped after use. Quick Lock closes every open folder, stops playback of encrypted media
 and clears the picture cache. Encrypted video and audio reach the player through the device's own loopback address with
 a one-time random token.
+
+---
+
+© 2026 Stratayun. This document and the format it describes are free to implement: [MIT license](../LICENSE-MIT).

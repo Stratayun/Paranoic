@@ -310,3 +310,7 @@ object name (no name-length leak, no long-name shortening files), the content
 AEAD covers a final-chunk flag (truncation detected), the header is MACed
 (no parameter downgrade), KDF parameters are bounded, optional size padding,
 explicit master-key rotation separate from password change.
+
+---
+
+© 2026 Stratayun. This document and the format it describes are free to implement: [MIT license](../../../LICENSE-MIT).

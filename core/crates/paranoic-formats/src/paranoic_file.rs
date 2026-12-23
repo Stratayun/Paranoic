@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Paranoic single-file encryption format v1 (`PRNFIL01`, extension `.paranoic`).
 //!
 //! Uses the same primitives as Paranoic folder format v1:

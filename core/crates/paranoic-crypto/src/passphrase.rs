@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! Random passwords from the OS random source (no external word list).
 //! Every generated password contains a lowercase
 //! letter, an uppercase letter, a digit and a symbol. Characters are picked by

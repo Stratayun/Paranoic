@@ -21,6 +21,7 @@ All core features run locally on your Android device:
 - **Encryption & Vaults:** XChaCha20-Poly1305, AES-GCM, Argon2id, optional Android Keystore (StrongBox/TEE) binding, and biometric unlock (`CryptoObject`) are executed locally. Plaintext passwords and keys never leave the device.
 - **Document & Media Viewers:** PDF rendering (`PDFium`), Office/archive parsing, image decoding, metadata stripping, and offline OCR (`Tesseract`) run strictly offline inside isolated local components.
 - **Diagnostics:** Diagnostic reports are generated on-device only when you explicitly request them, omit file names, paths, keys, and passwords, and are never uploaded automatically.
+- **History:** recent files and the place where you stopped in a book or a video are kept only on the device; you can turn them off and clear them in Settings. They are not remembered for files from encrypted folders.
 - **System Backups Disabled:** Android cloud backup and device-to-device transfer are disabled (`allowBackup="false"`, `dataExtractionRules`) so private app data is never silently uploaded.
 
 ### 3. Permissions & Why They Are Requested

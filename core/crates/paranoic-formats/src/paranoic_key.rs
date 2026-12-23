@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 //! 256-bit key material for Paranoic "key + password" mode.
 //!
 //! The same canonical text representation (`PRNKEY1:<grouped-base32>`) is used for
