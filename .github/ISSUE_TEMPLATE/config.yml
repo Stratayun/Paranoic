@@ -6,3 +6,6 @@ contact_links:
   - name: Privacy Policy / Политика конфиденциальности
     url: https://github.com/Stratayun/Paranoic/blob/main/PRIVACY.md
     about: How Paranoic handles files, permissions, and local-only processing.
+  - name: Questions and collaboration / Вопросы и сотрудничество
+    url: https://github.com/Stratayun/Paranoic#contact
+    about: Contact address for anything that is not a bug or an idea.

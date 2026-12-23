@@ -13,7 +13,8 @@ Security fixes are applied to the `main` branch and published in the latest Andr
 Please **do not** open a public GitHub issue for security vulnerabilities.
 
 1. Use GitHub's **Private Vulnerability Reporting**:  
-   https://github.com/Stratayun/Paranoic/security/advisories/new
+   https://github.com/Stratayun/Paranoic/security/advisories/new  
+   No GitHub account? Write to [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com) that you have found a vulnerability, without details; we will agree on a safe way to send them.
 2. Include:
    - Affected component (`core/` Rust crate, Android/Kotlin layer, or Flutter UI) and the app version.
    - Minimal reproduction steps using **synthetic test data only**.
@@ -39,7 +40,8 @@ In scope:
 Пожалуйста, **не публикуйте** детали уязвимостей в открытых Issues.
 
 1. Используйте приватную форму **GitHub Security Advisories**:  
-   https://github.com/Stratayun/Paranoic/security/advisories/new
+   https://github.com/Stratayun/Paranoic/security/advisories/new  
+   Нет аккаунта GitHub? Напишите на [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com), что нашли уязвимость, без подробностей: договоримся, как передать их безопасно.
 2. Укажите:
    - Компонент (`core/` Rust, слой Android/Kotlin или Flutter UI) и версию приложения.
    - Минимальные шаги воспроизведения на **тестовых (синтетических) файлах**.

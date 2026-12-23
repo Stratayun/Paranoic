@@ -42,8 +42,8 @@ Paranoic does not collect data from anyone, including children under 13 (or the 
 The complete source code is publicly auditable at:  
 https://github.com/Stratayun/Paranoic
 
-Questions or privacy reports:  
-https://github.com/Stratayun/Paranoic/issues
+Privacy questions: [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com)  
+Bugs and ideas: https://github.com/Stratayun/Paranoic/issues
 
 ---
 
@@ -82,5 +82,5 @@ Paranoic не собирает персональные данные каких-
 Исходный код открыт для независимого аудита:  
 https://github.com/Stratayun/Paranoic
 
-Вопросы по конфиденциальности:  
-https://github.com/Stratayun/Paranoic/issues
+Вопросы по конфиденциальности: [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com)  
+Ошибки и идеи: https://github.com/Stratayun/Paranoic/issues

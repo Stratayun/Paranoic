@@ -162,6 +162,12 @@ The tests live in [`tests/`](tests/), apart from the app code: about 280 for the
 - **An ordinary bug or an idea** — [open an issue](https://github.com/Stratayun/Paranoic/issues/new/choose). The report from Settings → Diagnostics helps; it contains no file names, passwords or keys.
 - **A vulnerability** — please report it [privately](https://github.com/Stratayun/Paranoic/security/advisories/new), not in a public issue. Details: [SECURITY.md](SECURITY.md).
 
+## Contact
+
+Collaboration, development and general questions: [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com)
+
+Please never send passwords, recovery keys or private files.
+
 ## Donate
 
 Paranoic is free and has no ads. If it is useful to you, you can support its development:

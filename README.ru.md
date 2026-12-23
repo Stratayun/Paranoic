@@ -162,6 +162,12 @@ cd app && flutter build apk --release --target-platform android-arm64
 - **Обычная ошибка или идея** — [создайте обращение](https://github.com/Stratayun/Paranoic/issues/new/choose). Поможет отчёт из «Настройки → Диагностика»: в нём нет имён файлов, паролей и ключей.
 - **Уязвимость** — сообщите, пожалуйста, [приватно](https://github.com/Stratayun/Paranoic/security/advisories/new), а не в открытом обращении. Подробнее: [SECURITY.md](SECURITY.md).
 
+## Связь
+
+Сотрудничество, разработка и общие вопросы: [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com)
+
+Пожалуйста, никогда не присылайте пароли, ключи восстановления и личные файлы.
+
 ## Поддержать
 
 Paranoic бесплатный и без рекламы. Если он вам полезен, можно поддержать разработку:
