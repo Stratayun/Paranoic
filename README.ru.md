@@ -166,7 +166,6 @@ cd app && flutter build apk --release --target-platform android-arm64
 
 Сотрудничество, разработка и общие вопросы: [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com)
 
-Пожалуйста, никогда не присылайте пароли, ключи восстановления и личные файлы.
 
 ## Поддержать
 
