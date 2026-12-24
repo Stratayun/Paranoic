@@ -200,7 +200,7 @@ object MediaTools {
             try {
                 onResult(task(), null)
             } catch (e: Exception) {
-                onResult(null, e.message ?: e.javaClass.simpleName)
+                onResult(null, NativeDiagnostics.describe(e))
             }
         }
     }

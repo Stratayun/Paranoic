@@ -4,35 +4,35 @@ import android.content.Context
 import android.os.Build
 import android.os.Debug
 import android.os.StatFs
+import android.system.ErrnoException
+import android.system.OsConstants
 import java.util.ArrayDeque
 
 /**
  * Privacy-safe, RAM-only native diagnostic ring buffer for Android host code.
- * Never stores secrets, passwords, file contents, or raw personal file paths.
+ * Never stores secrets, passwords, file contents, file names, or paths.
  */
 object NativeDiagnostics {
     private const val MAX_EVENTS = 80
     private val lock = Any()
     private val events = ArrayDeque<Map<String, Any>>(MAX_EVENTS)
 
-    private val pathRegex = Regex("""/(storage|sdcard|data|mnt|vendor|system)/[^\s'",;:\])]+""")
-
-    fun sanitize(raw: String?): String {
-        if (raw.isNullOrBlank()) return ""
-        return raw
-            .replace(pathRegex) { match ->
-                val v = match.value
-                when {
-                    v.startsWith("/storage/") || v.startsWith("/sdcard/") -> "<storage>/…"
-                    v.startsWith("/data/") -> "<app-data>/…"
-                    else -> "<sys>/…"
-                }
-            }
-            .replace('\n', ' ')
-            .trim()
-            .take(220)
+    /**
+     * What may be said about an exception: its type, the system error and the place in the code. Its text may hold a
+     * file name in any form, and no pattern tells a name from a word, so the text itself never gets into the report.
+     */
+    fun describe(error: Throwable): String = buildString {
+        append(error.javaClass.simpleName)
+        generateSequence(error) { it.cause }.take(5).filterIsInstance<ErrnoException>().firstOrNull()?.let {
+            append(" (").append(OsConstants.errnoName(it.errno) ?: "errno=${it.errno}").append(')')
+        }
+        error.stackTrace.firstOrNull { it.className.startsWith("io.github.stratayun.paranoic") }?.let {
+            append(" at ").append(it.className.substringAfterLast('.')).append('.').append(it.methodName)
+            append(':').append(it.lineNumber)
+        }
     }
 
+    /** [message] is a fixed text of the app: no names, no paths, no text of an exception ([describe] is for those). */
     fun record(
         layer: String,
         code: String,
@@ -41,16 +41,10 @@ object NativeDiagnostics {
         throwable: Throwable? = null,
     ) {
         val detail = buildString {
-            val clean = sanitize(message)
-            if (clean.isNotEmpty()) append(clean)
+            append(message)
             if (throwable != null) {
                 if (isNotEmpty()) append(" · ")
-                append(throwable.javaClass.simpleName)
-                val tm = sanitize(throwable.message)
-                if (tm.isNotEmpty()) {
-                    append(": ")
-                    append(tm)
-                }
+                append(describe(throwable))
             }
         }.take(240)
 

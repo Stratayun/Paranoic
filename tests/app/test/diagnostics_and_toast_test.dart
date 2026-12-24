@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:paranoic/core/core.dart' show TextSource;
@@ -153,6 +155,51 @@ void main() {
 
     // Drain auto-dismiss timer from notifyError cleanly.
     await tester.pump(const Duration(seconds: 6));
+  });
+
+  test('A file name never reaches the report, however an exception carries it', () async {
+    const names = [
+      'Договор с Ивановым 2026.pdf',
+      'My diagnosis (final), v2; "signed".pdf',
+      "Bob's passport.jpg",
+      '診断書.pdf',
+      '.hidden folder/клиника',
+      'noextension',
+    ];
+    final long = '${'очень длинная папка/' * 30}конец.txt';
+    for (final name in [...names, long]) {
+      final errors = <Object>[
+        FileSystemException('Cannot open file', '/storage/emulated/0/Мои документы/$name', const OSError('No such file or directory', 2)),
+        PathNotFoundException(name, const OSError('No such file or directory', 2)),
+        PlatformException(code: 'media_tool', message: 'open failed: /storage/emulated/0/$name: ENOENT', details: name),
+        StateError('cannot delete $name'),
+        ArgumentError.value(name, 'path', 'bad'),
+        FormatException('Unexpected character', name),
+        Exception(name),
+        name,
+      ];
+      for (final error in errors) {
+        final event = DiagnosticsHub.recordError(layer: 'files', code: 'X', summary: 'Не удалось', error: error, stack: StackTrace.current);
+        final text = event.formatPlain();
+        for (final word in name.split(RegExp(r'[^\p{L}\p{N}]+', unicode: true)).where((w) => w.length > 2)) {
+          expect(text, isNot(contains(word)), reason: '${error.runtimeType}: $text');
+        }
+      }
+    }
+    // What helps to find the cause stays.
+    expect(DiagnosticsHub.describeError(const FileSystemException('x', 'y', OSError('z', 28))), 'FileSystemException (errno=28)');
+    expect(DiagnosticsHub.describeError(PlatformException(code: 'wrong_password', message: 'secret')), 'PlatformException(wrong_password)');
+    expect(DiagnosticsHub.describeError(StateError('delete job failed (code=4)')), 'StateError (code=4)');
+    expect(DiagnosticsHub.describeError(PlatformException(code: 'мой файл.pdf')), 'PlatformException(?)');
+    expect(DiagnosticsHub.describeError(StateError('locked')), 'StateError (locked)');
+    expect(DiagnosticsHub.describeError(JobState.failed), 'JobState.failed');
+    // The app's own line with a path in it: the path goes to its end, spaces and quotes included.
+    for (final name in names) {
+      final line = DiagnosticsHub.sanitize('Copy failed: /storage/emulated/0/Мои документы/$name');
+      expect(line, 'Copy failed: <storage>/…');
+    }
+    expect(DiagnosticsHub.sanitize(r'Open C:\Users\Анна Петрова\отчёт.docx'), r'Open <path>\…');
+    expect(DiagnosticsHub.sanitize('Get https://anna:pass@host/dav'), 'Get https://<redacted>@host/dav');
   });
 
   test('LiveCore._deleteAndWait wakes immediately on pushed job completion without tight polling', () async {

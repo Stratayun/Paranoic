@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -10,7 +11,7 @@ import 'package:paranoic/design/l10n.dart';
 enum DiagSeverity { info, warn, error, fatal }
 
 /// One privacy-safe diagnostic event kept strictly in RAM.
-/// Paths, credentials, passwords, and file contents are scrubbed before storage.
+/// An exception leaves only its type and code here: names, paths and texts never get in.
 class DiagEvent {
   const DiagEvent({
     required this.id,
@@ -73,19 +74,41 @@ class DiagnosticsHub {
       .where((e) => e.severity == DiagSeverity.error || e.severity == DiagSeverity.fatal)
       .length;
 
-  static final _unixPathRe = RegExp(r'/(storage|sdcard|data|mnt|home|Users|var|tmp)/[^\s\x27",;:\])\}]+');
-  static final _winPathRe = RegExp(r'[A-Za-z]:\\[^\s\x27",;:\])\}]+');
-  static final _contentUriRe = RegExp(r'content://[^\s\x27",;:\])\}]+');
+  // A name may hold spaces, quotes and brackets, so nothing tells where a path ends: the rest of the line goes with it.
+  static final _unixPathRe = RegExp(r'(file://)?/(storage|sdcard|data|mnt|home|Users|var|tmp)/.*');
+  static final _winPathRe = RegExp(r'\b[A-Za-z]:\\.*');
+  static final _contentUriRe = RegExp(r'content://.*');
   static final _urlAuthRe = RegExp(r'(https?://)[^@\s/]+@');
 
-  /// Scrubs personal filesystem paths, content URIs, and URL credentials from any error message.
+  /// What may be said about an exception: its type and code. Its text may hold a file name in any form, and no
+  /// pattern tells a name from a word, so the text itself never gets into the report.
+  static String describeError(Object? error) => switch (error) {
+        null => '',
+        final PlatformException e => 'PlatformException(${_codeOnly(e.code)})',
+        final FileSystemException e => '${error.runtimeType}${_osCode(e.osError)}',
+        final SocketException e => 'SocketException${_osCode(e.osError)}',
+        final Enum e => '${error.runtimeType}.${e.name}',
+        final StateError e => 'StateError${_state(e.message)}',
+        // Written by the language itself, from names of types.
+        final TypeError e => 'TypeError: $e',
+        _ => '${error.runtimeType}',
+      };
+
+  static String _osCode(OSError? os) => os == null || os.errorCode == OSError.noErrorCode ? '' : ' (errno=${os.errorCode})';
+  static String _codeOnly(String code) => RegExp(r'^[A-Za-z0-9_.\-]{1,60}$').hasMatch(code) ? code : '?';
+  /// The app's own states and its job code; any other text of a StateError may name something.
+  static const _states = {'failed', 'unavailable', 'locked', 'no place', 'No element'};
+  static String _state(String text) =>
+      _states.contains(text) ? ' ($text)' : (RegExp(r'\(code=\d+\)$').stringMatch(text) ?? '').replaceFirst('(', ' (');
+
+  /// Scrubs filesystem paths, content URIs, and URL credentials from a line of the app's own text.
   static String sanitize(String raw, {int maxLen = 280}) {
     if (raw.isEmpty) return '';
     var s = raw
-        .replaceAll(_urlAuthRe, r'$1<redacted>@')
+        .replaceAllMapped(_urlAuthRe, (m) => '${m.group(1)}<redacted>@')
         .replaceAll(_contentUriRe, '<content-uri>')
         .replaceAllMapped(_unixPathRe, (m) {
-          final v = m.group(0) ?? '';
+          final v = (m.group(0) ?? '').replaceFirst('file://', '');
           if (v.startsWith('/storage/') || v.startsWith('/sdcard/')) return '<storage>/…';
           if (v.startsWith('/data/')) return '<app-data>/…';
           return '<path>/…';
@@ -240,16 +263,11 @@ class DiagnosticsHub {
     String? hint,
     DiagSeverity severity = DiagSeverity.error,
   }) {
-    final errDetail = switch (error) {
-      null => '',
-      final PlatformException pe => 'PlatformException(${pe.code}): ${pe.message ?? ''}',
-      _ => '${error.runtimeType}: $error',
-    };
     return record(
       layer: layer,
       code: code,
       summary: summary,
-      detail: errDetail,
+      detail: describeError(error),
       hint: hint ?? inferHint(error, code),
       stack: compactStack(stack),
       severity: severity,
@@ -424,7 +442,7 @@ class DiagnosticsHub {
         final lock = await core.services.appLockStatus();
         buf.writeln('${t.diagReportLock(lock.state.name, lock.set ? t.commonYesLower : t.commonNoneLower)}${lock.retryAfterMs > 0 ? ', retryAfterMs=${lock.retryAfterMs}' : ''}');
       } catch (e) {
-        buf.writeln(t.diagReportLockFailed(sanitize(e.toString(), maxLen: 120)));
+        buf.writeln(t.diagReportLockFailed(describeError(e)));
       }
       try {
         final tr = await core.services.trashStats();
@@ -433,7 +451,7 @@ class DiagnosticsHub {
               'orphaned=${tr.orphanedCount}, offline=${tr.unavailableCount}, clockJumpPaused=${tr.clockJumpPaused}'),
         );
       } catch (e) {
-        buf.writeln(t.diagReportTrashFailed(sanitize(e.toString(), maxLen: 120)));
+        buf.writeln(t.diagReportTrashFailed(describeError(e)));
       }
       buf.writeln(t.diagReportPlaces(core.places.length, core.savedServers.length, '${core.vaultCount ?? '—'}', '${core.trashCount}'));
       try {
@@ -464,7 +482,7 @@ class DiagnosticsHub {
           buf.writeln('  · ${j.kind} [${j.state.name}] progress=$prog$err');
         }
       } catch (e) {
-        buf.writeln(t.diagReportJobsFailed(sanitize(e.toString(), maxLen: 120)));
+        buf.writeln(t.diagReportJobsFailed(describeError(e)));
       }
 
       if (checks != null && checks.isNotEmpty) {
@@ -486,7 +504,7 @@ class DiagnosticsHub {
       try {
         buf.writeln(_filterCoreReport(await core.services.diagnosticsReportText()));
       } catch (e) {
-        buf.writeln(t.diagReportCoreFailed(sanitize(e.toString())));
+        buf.writeln(t.diagReportCoreFailed(describeError(e)));
       }
     }
 
