@@ -16,6 +16,7 @@ cd ../tests/core && cargo test
 |---|---|---|
 | `PARANOIC_SERVER` | WebDAV and vault-on-server tests | `core/target/debug/paranoic-server` |
 | `PARANOIC_PDF_WORKER` | confined worker tests | `core/target/debug/paranoic-pdf-worker` |
+| `PARANOIC_SKIP_INTEROP` | text recognition (needs `apt-get install tesseract-ocr tesseract-ocr-rus`) and tests with other outside programs | runs; fails when they are missing. `1` skips |
 | `PARANOIC_PDFIUM` | PDF fixture tests | skipped when unset |
 | `PARANOIC_DOCUMENT_FIXTURES`, `PARANOIC_CRYPTOMATOR_FIXTURES`, `PARANOIC_CRYPTOMATOR_V7_FIXTURES` | interop with files made by other programs | skipped when unset |
 | `PARANOIC_FUZZ_ITERS`, `PARANOIC_FUZZ_SEED` | `fuzz_*`: mutations per target, and the seed (a failing input is saved to the temp folder) | 2000, fixed seed |

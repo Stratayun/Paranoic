@@ -9,7 +9,8 @@ The engine behind the app, with no interface code. Each crate is one block with 
 | `paranoic-windows` | Small, reviewed Win32 calls (ACLs, file ids, process confinement); platform-specific Windows integration. |
 | `paranoic-crypto` | Authenticated envelopes, bounded streaming and password-wrapped keys. |
 | `paranoic-formats` | Cryptomator vaults (7 and 8) and the native Paranoic vault format. |
-| `paranoic-documents` | Bounded document and archive services, with the isolated PDF worker; ZIP and 7z. |
+| `paranoic-documents` | Bounded document and archive services, with the isolated worker (PDF, Office, pictures, text recognition); ZIP and 7z. |
+| `paranoic-tesseract` | Small binding to the Tesseract library; used only by the isolated worker. |
 | `paranoic-cloud` | Remote storage over WebDAV. |
 | `paranoic-server` | Paranoic's own small WebDAV server for a folder you control. |
 | `paranoic-transfer` | Files between your own devices on the local network, paired by a QR code. |
