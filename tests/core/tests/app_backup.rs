@@ -131,3 +131,55 @@ fn backup_large_collection_and_multipage_ephemeral_temp_roundtrip() {
     assert_eq!(std::fs::read(ws.join("big_payload.bin")).expect("read big"), big);
     assert_eq!(std::fs::read_to_string(ws.join("Many/f_149.txt")).expect("read last"), "entry-149-payload");
 }
+
+/// What can be packed can be restored: more files than an ordinary archive may hold, a file that compresses
+/// a thousandfold, names that differ only in letter case, and folders nested deeper than an archive usually is.
+#[test]
+fn backup_has_no_small_limits_of_its_own() {
+    const FILES: usize = 10_050; // above the core's limit for one listing and for one archive
+    let t = TestApp::new();
+    let ws = &t.workspace_dir;
+    let many = ws.join("Many");
+    std::fs::create_dir_all(&many).expect("create Many");
+    for i in 0..FILES {
+        std::fs::write(many.join(format!("{i}.txt")), i.to_string()).expect("write small");
+    }
+    std::fs::File::create(ws.join("zeroes.bin")).expect("create zeroes").set_len(40 << 20).expect("size");
+    std::fs::write(ws.join("Note.txt"), b"upper").expect("write upper");
+    std::fs::write(ws.join("note (2).txt"), b"taken").expect("write taken");
+    std::fs::write(ws.join("note.txt"), b"lower").expect("write lower");
+    std::fs::create_dir_all(ws.join("Photos")).expect("create Photos");
+    std::fs::create_dir_all(ws.join("photos")).expect("create photos");
+    std::fs::write(ws.join("Photos/a"), b"1").expect("write a");
+    std::fs::write(ws.join("photos/a"), b"2").expect("write a");
+    let deep = vec!["d"; 60].join("/");
+    std::fs::create_dir_all(ws.join(&deep)).expect("create deep");
+    std::fs::write(ws.join(&deep).join("end.txt"), b"deep").expect("write deep");
+
+    let ext = Temp::new("backup-limits-dest");
+    let place = t.app.attach_folder(ext.path().display().to_string()).expect("attach dest").id;
+    let created = t.app
+        .create_internal_backup(Spot { place_id: place.clone(), path: String::new() }, "all".into(), b"strong-pass-123".to_vec())
+        .expect("create backup");
+    let total = FILES as u64 + 7;
+    assert_eq!(created.files_count, total);
+
+    // Most of the many files stay: each of them still goes through the archive and is compared with the one in place.
+    const LOST: usize = 60;
+    for i in 0..LOST { std::fs::remove_file(many.join(format!("{i}.txt"))).expect("remove small"); }
+    for name in ["Photos", "photos", "d"] { std::fs::remove_dir_all(ws.join(name)).expect("remove folder"); }
+    for name in ["zeroes.bin", "Note.txt", "note.txt", "note (2).txt"] { std::fs::remove_file(ws.join(name)).expect("remove file"); }
+    let backup = Spot { place_id: place, path: created.output_name };
+    let restored = t.app.restore_internal_backup(backup.clone(), b"strong-pass-123".to_vec()).expect("restore");
+    assert_eq!((restored.restored_files, restored.skipped_existing), (LOST as u64 + 7, (FILES - LOST) as u64));
+
+    for i in [0, 1, LOST - 1, FILES - 1] {
+        assert_eq!(std::fs::read_to_string(many.join(format!("{i}.txt"))).expect("read small"), i.to_string());
+    }
+    assert_eq!(std::fs::metadata(ws.join("zeroes.bin")).expect("zeroes").len(), 40 << 20);
+    let read = |name: &str| std::fs::read(ws.join(name)).unwrap_or_else(|_| panic!("{name} is missing"));
+    assert_eq!(read(&format!("{deep}/end.txt")), b"deep");
+    // One of each pair keeps its name, the other gets a number no other file has.
+    assert_eq!((read("Note.txt"), read("note (2).txt"), read("note (3).txt")), (b"upper".to_vec(), b"taken".to_vec(), b"lower".to_vec()));
+    assert_eq!((read("Photos/a"), read("photos (2)/a")), (b"1".to_vec(), b"2".to_vec()));
+}

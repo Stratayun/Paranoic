@@ -1109,6 +1109,7 @@ fn copy_file_expected(shared: &Shared, id: JobId, source: &Location, target: &Lo
     if initial.bytes > shared.config.max_file_bytes {
         return Err(CoreError::new(ErrorCode::LimitExceeded, "file exceeds configured size limit"));
     }
+    require_room(output_provider.as_ref(), &destination.path, initial.bytes)?;
     let total = work_total(output_provider.as_ref(), initial.bytes)?;
     shared.journal.progress(id, 0, Some(total))?;
     // Persist the chosen name before any write so a restart never picks another.
@@ -1195,6 +1196,18 @@ fn copy_file_expected(shared: &Shared, id: JobId, source: &Location, target: &Lo
     shared.journal.entry_progress(id, 1, 1, None)?;
     applied.revision = output_provider.provider_revision(&destination.path).ok().flatten();
     Ok(applied)
+}
+
+/// Refuses before the first write what cannot fit on the drive, instead of filling it up and failing at the end.
+/// Only a known answer counts. Servers are not asked: their quota is often about another folder, and they refuse
+/// the upload themselves.
+fn require_room(target: &dyn crate::Storage, path: &crate::ResourcePath, bytes: u64) -> Result<()> {
+    if target.remote_publication() { return Ok(()); }
+    let (parent, _) = path.parent_and_name()?;
+    match target.available_bytes(&parent) {
+        Ok(Some(free)) if free < bytes => Err(CoreError::new(ErrorCode::NoSpace, "not enough storage space")),
+        _ => Ok(()),
+    }
 }
 
 /// Progress total of a single-file job: content once, twice when the target
@@ -1303,6 +1316,7 @@ fn copy_tree(shared: &Shared, id: JobId, source: &Location, target: &Location, c
         };
         targets.push(path);
     }
+    require_room(output.as_ref(), &destination.path, inventory.total_bytes)?;
     shared.journal.progress(id, 0, Some(inventory.total_bytes))?;
     let entry_total = inventory.entries.len() as u64;
     shared.journal.entry_progress(id, 0, entry_total, Some(destination.clone()))?;
@@ -1541,6 +1555,7 @@ fn verified_transfer(shared: &Shared, id: JobId, source: &Location, target: &Loc
     if expected.is_some_and(|(bytes, _)| bytes != initial.bytes) {
         return Err(CoreError::new(ErrorCode::Integrity, "prepared source size changed"));
     }
+    require_room(target_storage.as_ref(), &target.path, initial.bytes)?;
     let total = work_total(target_storage.as_ref(), initial.bytes)?;
     shared.journal.progress(id, 0, Some(total))?;
     shared.journal.transfer(id, TransferReceipt { phase: TransferPhase::Copying, bytes: 0, blake3: String::new() })?;

@@ -58,7 +58,7 @@ impl<'a> Cursor<'a> {
 
 fn decode_media_items(bytes: &[u8]) -> Option<Vec<SystemMediaItem>> {
     let mut c = Cursor::new(bytes);
-    let count = usize::try_from(c.u32()?).ok()?.min(50_000);
+    let count = usize::try_from(c.u32()?).ok()?.min(100_000);
     let mut out = Vec::with_capacity(count);
     for _ in 0..count {
         let path = c.string()?;
@@ -98,7 +98,7 @@ impl PlatformMedia for AndroidMedia {
                 class,
                 "queryMediaPacked",
                 "(Ljava/lang/String;I)[B",
-                &[JValue::Object(&root), JValue::Int(limit.min(50_000) as i32)],
+                &[JValue::Object(&root), JValue::Int(limit.min(100_000) as i32)],
             ).ok()?;
             let obj = value.l().ok()?;
             if obj.is_null() { return None; }

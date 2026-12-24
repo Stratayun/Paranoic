@@ -5143,6 +5143,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupCreateFailed => 'Не удалось создать резервную копию';
 
   @override
+  String get backupCreateNoSpace =>
+      'Не хватает места. Пока создаётся копия, на устройстве нужно свободно примерно вдвое больше размера «Папки приложения», а там, куда она сохраняется, — место под саму копию';
+
+  @override
+  String get backupCreateLimit =>
+      'Копия не помещается: накопитель не принимает файл такого размера (FAT32 — не больше 4 ГБ) или в папке больше 100 000 файлов';
+
+  @override
   String get backupSheetRestoreTitle => 'Восстановление из копии';
 
   @override
@@ -5169,6 +5177,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupRestoreFailed => 'Не удалось восстановить резервную копию';
+
+  @override
+  String get backupRestoreNoSpace =>
+      'Не хватает места. Для восстановления нужно место под саму копию и под файлы из неё';
 
   @override
   String get backupHomeBannerTitle => 'Пора сделать резервную копию';
@@ -6007,6 +6019,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get errNoSpace => 'Недостаточно места на накопителе';
+
+  @override
+  String get errLimit =>
+      'Слишком большой файл для этого накопителя или слишком много файлов';
 
   @override
   String get placeDisconnectAction => 'Отключить папку';

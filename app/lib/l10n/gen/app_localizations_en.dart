@@ -5127,6 +5127,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupCreateFailed => 'Failed to create backup';
 
   @override
+  String get backupCreateNoSpace =>
+      'Not enough space. While the backup is being made, the device needs about twice the size of the App folder free, and the destination needs room for the backup itself';
+
+  @override
+  String get backupCreateLimit =>
+      'The backup does not fit: the drive cannot hold a file this large (FAT32 allows up to 4 GB) or the folder has more than 100,000 files';
+
+  @override
   String get backupSheetRestoreTitle => 'Restore from backup';
 
   @override
@@ -5153,6 +5161,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRestoreFailed => 'Failed to restore backup';
+
+  @override
+  String get backupRestoreNoSpace =>
+      'Not enough space. Restoring needs room for the backup itself and for the files in it';
 
   @override
   String get backupHomeBannerTitle => 'Time for a backup';
@@ -5983,6 +5995,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errNoSpace => 'Not enough storage space';
+
+  @override
+  String get errLimit =>
+      'The file is too large for this drive, or there are too many files';
 
   @override
   String get placeDisconnectAction => 'Disconnect folder';

@@ -371,7 +371,7 @@ class _Native implements CoreServices {
   }
 
   @override
-  Future<List<EntryInfo>> mediaScan(String placeId, {int limit = 5000}) async => [
+  Future<List<EntryInfo>> mediaScan(String placeId, {int limit = 100000}) async => [
         for (final e in await media.mediaScan(placeId: placeId, limit: limit))
           EntryInfo(e.at.path, e.name, folder: false, bytes: e.bytes.toInt(), modifiedMs: e.modifiedMs?.toInt()),
       ];
@@ -900,6 +900,7 @@ class _Native implements CoreServices {
       if (error == m.CoreError.weakPassword) throw const FormatException('weak password');
       if (error == m.CoreError.cancelled) throw const WorkStopped();
       if (error == m.CoreError.noSpace) throw const NoSpaceError();
+      if (error == m.CoreError.limit) throw const LimitError();
       rethrow;
     }
   }

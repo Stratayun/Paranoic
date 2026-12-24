@@ -351,7 +351,9 @@ class _CreateBackupSheetState extends State<_CreateBackupSheet> {
     } on WorkStopped {
       if (mounted) setState(() => _error = t.workStopped);
     } on NoSpaceError {
-      if (mounted) setState(() => _error = t.errNoSpace);
+      if (mounted) setState(() => _error = t.backupCreateNoSpace);
+    } on LimitError {
+      if (mounted) setState(() => _error = t.backupCreateLimit);
     } catch (e, st) {
       notifyError(layer: 'backup', code: 'BACKUP_CREATE_FAIL', summary: t.backupCreateFailed, error: e, stack: st);
       if (mounted) setState(() => _error = t.backupCreateFailed);
@@ -465,7 +467,7 @@ class _RestoreBackupSheetState extends State<_RestoreBackupSheet> {
     } on WorkStopped {
       if (mounted) setState(() => _error = t.workStopped);
     } on NoSpaceError {
-      if (mounted) setState(() => _error = t.errNoSpace);
+      if (mounted) setState(() => _error = t.backupRestoreNoSpace);
     } catch (e, st) {
       notifyError(layer: 'backup', code: 'BACKUP_RESTORE_FAIL', summary: t.backupRestoreFailed, error: e, stack: st);
       if (mounted) setState(() => _error = t.backupRestoreFailed);

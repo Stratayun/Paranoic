@@ -6,7 +6,7 @@
 //! chosen place (phone storage, USB/SD drive, SAF folder, or WebDAV server), and verifies
 //! the written ciphertext against the plaintext BLAKE3 digest before returning.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::sync::{Arc, Mutex};
 
@@ -18,7 +18,7 @@ use paranoic_formats::paranoic_v1::{NewFile, OsRandom};
 use serde::{Deserialize, Serialize};
 use zeroize::Zeroizing;
 
-use crate::archives::{extraction_space, file_space, require_space, DeferredArchiveSource};
+use crate::archives::{extraction_space, file_space, require_space};
 use crate::crypto_errors::crypto_error;
 use crate::features::{finish, is_spool, kdf, kdf_read_min, now_ms, run_wait};
 use crate::spool::PublicationSpool;
@@ -200,13 +200,16 @@ impl Write for EphemeralEncryptedTempFile {
         // otherwise writing sequentially starting exactly on a 64 KiB page boundary flushes the real page and then
         // overwrites that exact same page index with zeros!
         let target_page = self.pos / EPHEMERAL_PAGE_SIZE as u64;
-        self.flush_cached_page()?;
-        while self.allocated_pages < target_page {
-            let gap_page = self.allocated_pages;
-            self.cached_buf.fill(0);
-            self.cached_page = Some(gap_page);
-            self.dirty = true;
+        // Writes into the cached page stay in memory: sealing 64 KiB for every few bytes made many small files slow.
+        if self.cached_page != Some(target_page) {
             self.flush_cached_page()?;
+            while self.allocated_pages < target_page {
+                let gap_page = self.allocated_pages;
+                self.cached_buf.fill(0);
+                self.cached_page = Some(gap_page);
+                self.dirty = true;
+                self.flush_cached_page()?;
+            }
         }
 
         let mut remaining = data;
@@ -277,10 +280,15 @@ struct SpoolTee<'a> {
     stage: &'a mut dyn Write,
     hasher: blake3::Hasher,
     bytes: u64,
+    /// Why a write failed: the crypto layer above reports every one of them as plain I/O.
+    failed: Option<paranoic_core::CoreError>,
 }
 impl Write for SpoolTee<'_> {
     fn write(&mut self, data: &[u8]) -> std::io::Result<usize> {
-        self.stage.write_all(data)?;
+        if let Err(error) = self.stage.write_all(data) {
+            self.failed = Some(paranoic_core::CoreError::io(error));
+            return Err(std::io::Error::other("spool write failed"));
+        }
         self.hasher.update(data);
         self.bytes += data.len() as u64;
         Ok(data.len())
@@ -304,6 +312,54 @@ impl Read for HashingReader<'_> {
     }
 }
 
+/// A file of the app's folder on its way into the backup. Opened when its turn comes; it must stay the version that
+/// was listed. No time limit, unlike user archives: a large folder takes as long as it takes.
+struct BackupSource {
+    storage: Arc<dyn Storage>,
+    path: ResourcePath,
+    expected: paranoic_core::Metadata,
+    input: Option<Box<dyn paranoic_core::ReadHandle>>,
+    ended: bool,
+}
+impl Read for BackupSource {
+    fn read(&mut self, buffer: &mut [u8]) -> std::io::Result<usize> {
+        if buffer.is_empty() || self.ended {
+            return Ok(0);
+        }
+        let changed = || std::io::Error::other(paranoic_core::CoreError::new(
+            paranoic_core::ErrorCode::SourceChanged, "file changed during backup"));
+        if self.input.is_none() {
+            let input = self.storage.open_read(&self.path).map_err(std::io::Error::other)?;
+            if input.metadata().map_err(std::io::Error::other)? != self.expected {
+                return Err(changed());
+            }
+            self.input = Some(input);
+        }
+        let input = self.input.as_mut().ok_or_else(changed)?;
+        let count = input.read(buffer)?;
+        if count == 0 {
+            if input.metadata().map_err(std::io::Error::other)? != self.expected {
+                return Err(changed());
+            }
+            self.input = None;
+            self.ended = true;
+        }
+        Ok(count)
+    }
+}
+
+/// Lets a stop take effect inside a large file, not only between files.
+struct StoppableRead<'a> {
+    inner: &'a mut dyn Read,
+    stop: &'a crate::stop::Stoppable<'a>,
+}
+impl Read for StoppableRead<'_> {
+    fn read(&mut self, buffer: &mut [u8]) -> std::io::Result<usize> {
+        self.stop.check_core().map_err(std::io::Error::other)?;
+        self.inner.read(buffer)
+    }
+}
+
 const RESTORE_JOURNAL_SEALED: &[u8; 4] = b"PBR1";
 const RESTORE_JOURNAL_PLAIN: &[u8; 4] = b"PBP1";
 
@@ -313,7 +369,12 @@ struct RestoreJournal {
     backup_blake3: String,
     total_files: u64,
     completed: BTreeMap<String, String>,
+    #[serde(skip)]
+    saved_at: Option<std::time::Instant>,
 }
+/// The journal only saves work (every restored file is recognised by its contents anyway), and it is written whole:
+/// after each of many thousands of files that would be more writing than the restore itself.
+const RESTORE_JOURNAL_EVERY: std::time::Duration = std::time::Duration::from_secs(5);
 
 impl RestoreJournal {
     fn path(state_root: &std::path::Path) -> std::path::PathBuf {
@@ -344,6 +405,7 @@ impl RestoreJournal {
                             backup_blake3: backup_blake3.to_owned(),
                             total_files,
                             completed: journal.completed,
+                            saved_at: None,
                         };
                     }
                 }
@@ -353,7 +415,16 @@ impl RestoreJournal {
             backup_blake3: backup_blake3.to_owned(),
             total_files,
             completed: BTreeMap::new(),
+            saved_at: None,
         }
+    }
+
+    fn save_soon(&mut self, state_root: &std::path::Path, sealer: &dyn crate::RecordSealer) {
+        if self.saved_at.is_some_and(|at| at.elapsed() < RESTORE_JOURNAL_EVERY) {
+            return;
+        }
+        self.save(state_root, sealer);
+        self.saved_at = Some(std::time::Instant::now());
     }
 
     fn save(&self, state_root: &std::path::Path, sealer: &dyn crate::RecordSealer) {
@@ -403,19 +474,39 @@ fn is_internal_service_name(name: &str) -> bool {
         || name.starts_with(".paranoic-tmp")
 }
 
-fn backup_limits() -> ArchiveLimits {
-    if cfg!(target_os = "android") {
-        ArchiveLimits {
-            archive_bytes: 2 << 30,
-            entry_bytes: 512 << 20,
-            total_bytes: 2 << 30,
-            entries: 8192,
-            directory_bytes: 16 << 20,
-            ratio: 250,
-            depth: 32,
+/// The free space on the drive bounds a backup; what can be created can be restored, on any device.
+const BACKUP_LIMITS: ArchiveLimits = ArchiveLimits::OWN_BACKUP;
+
+/// What goes into a backup: the entries of its archive, and how much they are.
+#[derive(Default)]
+struct BackupTree {
+    sources: Vec<ZipSource>,
+    files: u64,
+    dirs: u64,
+    bytes: u64,
+}
+
+/// Names that differ only in letter case cannot stand side by side in an archive: the second gets a number, so one
+/// such pair does not leave the owner without a backup.
+fn archive_name(name: &str, listed: &HashSet<String>, used: &mut HashSet<String>) -> String {
+    if used.insert(name.to_lowercase()) {
+        return name.to_owned();
+    }
+    let (stem, ext) = match name.rsplit_once('.') {
+        Some((stem, ext)) if !stem.is_empty() => (stem, format!(".{ext}")),
+        _ => (name, String::new()),
+    };
+    let mut number = 2u32;
+    loop {
+        // A name is at most 255 bytes, the number included.
+        let room = 255usize.saturating_sub(ext.len() + number.to_string().len() + 3);
+        let cut = (0..=stem.len().min(room)).rev().find(|&at| stem.is_char_boundary(at)).unwrap_or(0);
+        let candidate = format!("{} ({number}){ext}", &stem[..cut]);
+        let key = candidate.to_lowercase();
+        if !listed.contains(&key) && used.insert(key) {
+            return candidate;
         }
-    } else {
-        ArchiveLimits::default()
+        number += 1;
     }
 }
 
@@ -495,51 +586,56 @@ impl NativeRuntime {
     fn collect_backup_tree(
         &self,
         dir: &ResourcePath,
+        archive_dir: &ResourcePath,
         depth: usize,
-        out: &mut Vec<ZipSource>,
-        files_count: &mut u64,
-        dirs_count: &mut u64,
-        total_source_bytes: &mut u64,
+        out: &mut BackupTree,
     ) -> Result<()> {
-        if depth > 32 {
+        if depth > BACKUP_LIMITS.depth {
             return Err(BridgeError::Limit);
         }
-        let loc = Location { storage: self.app.id(), path: dir.clone() };
-        let entries = self.core.list(&loc)?;
+        // Asked directly: a folder may hold more files than the core lists at a time for the screen.
+        let entries = self.app.list(dir, BACKUP_LIMITS.entries)?;
         let app_storage: Arc<dyn Storage> = self.app.clone();
+        let name_of = |path: &ResourcePath| path.parent_and_name().map(|(_, n)| n.to_owned()).unwrap_or_default();
+        let listed: HashSet<String> = entries.iter().map(|e| name_of(&e.location.path).to_lowercase()).collect();
+        let mut used = HashSet::new();
         for entry in entries {
-            let name = entry.location.path.parent_and_name().map(|(_, n)| n).unwrap_or("");
-            if name.is_empty() || is_internal_service_name(name) {
+            let name = name_of(&entry.location.path);
+            if name.is_empty() || is_internal_service_name(&name) {
                 continue;
+            }
+            if out.sources.len() >= BACKUP_LIMITS.entries {
+                return Err(BridgeError::Limit);
             }
             match entry.metadata.kind {
                 EntryKind::Directory => {
-                    *dirs_count += 1;
-                    let before = out.len();
+                    let archive_path = archive_dir.join(&archive_name(&name, &listed, &mut used))?;
+                    out.dirs += 1;
+                    let before = out.sources.len();
                     self.collect_backup_tree(
                         &entry.location.path,
+                        &archive_path,
                         depth + 1,
                         out,
-                        files_count,
-                        dirs_count,
-                        total_source_bytes,
                     )?;
-                    if out.len() == before {
-                        out.push(ZipSource { path: entry.location.path, bytes: 0, reader: None });
+                    if out.sources.len() == before {
+                        out.sources.push(ZipSource { path: archive_path, bytes: 0, reader: None });
                     }
                 }
                 EntryKind::File => {
-                    *files_count += 1;
-                    *total_source_bytes = total_source_bytes.saturating_add(file_space(entry.metadata.bytes));
-                    let reader = DeferredArchiveSource::new(
-                        Arc::clone(&app_storage),
-                        entry.location.path.clone(),
-                        entry.metadata.clone(),
-                    );
-                    out.push(ZipSource {
-                        path: entry.location.path,
+                    let archive_path = archive_dir.join(&archive_name(&name, &listed, &mut used))?;
+                    out.files += 1;
+                    out.bytes = out.bytes.saturating_add(file_space(entry.metadata.bytes));
+                    out.sources.push(ZipSource {
+                        path: archive_path,
                         bytes: entry.metadata.bytes,
-                        reader: Some(Box::new(reader)),
+                        reader: Some(Box::new(BackupSource {
+                            storage: Arc::clone(&app_storage),
+                            path: entry.location.path,
+                            expected: entry.metadata,
+                            input: None,
+                            ended: false,
+                        })),
                     });
                 }
                 EntryKind::Symlink | EntryKind::Other => {}
@@ -565,18 +661,14 @@ impl NativeRuntime {
         }
 
         let stop = self.stoppable();
-        let mut sources = Vec::new();
-        let mut files_count = 0u64;
-        let mut dirs_count = 0u64;
-        let mut total_source_bytes = 0u64;
+        let mut tree = BackupTree::default();
         self.collect_backup_tree(
             &ResourcePath::root(),
+            &ResourcePath::root(),
             0,
-            &mut sources,
-            &mut files_count,
-            &mut dirs_count,
-            &mut total_source_bytes,
+            &mut tree,
         )?;
+        let BackupTree { sources, files: files_count, dirs: dirs_count, bytes: total_source_bytes } = tree;
 
         // Pre-check free space in app workspace for encrypted temp ZIP + ciphertext spool
         // plus OS safety reserve (512 MiB on Android / 64 MiB on desktop).
@@ -590,9 +682,8 @@ impl NativeRuntime {
         let zip_spool = PublicationSpool::new(self)?;
         let zip_fs_path = self.workspace_root.join(zip_spool.path().as_str());
         let mut zip_file = EphemeralEncryptedTempFile::new(open_private_temp(&zip_fs_path)?)?;
-        let limits = backup_limits();
-        ZipService::create(&mut zip_file, sources, limits, None, |_| stop.check_core())?;
-        zip_file.sync_all().map_err(|_| BridgeError::Unavailable)?;
+        ZipService::create(&mut zip_file, sources, BACKUP_LIMITS, None, |_| stop.check_core())?;
+        zip_file.sync_all().map_err(paranoic_core::CoreError::io)?;
         let zip_bytes = zip_file.len();
         zip_file.seek(SeekFrom::Start(0)).map_err(|_| BridgeError::Unavailable)?;
 
@@ -603,6 +694,7 @@ impl NativeRuntime {
             stage: &mut *staged,
             hasher: blake3::Hasher::new(),
             bytes: 0,
+            failed: None,
         };
         let mut hashing_zip = HashingReader {
             inner: &mut zip_file,
@@ -624,19 +716,23 @@ impl NativeRuntime {
             &mut |_| stop.check_crypto(),
         );
         let cipher_bytes = tee.bytes;
+        let spool_failed = tee.failed.take();
         let cipher_blake3 = *tee.hasher.finalize().as_bytes();
         let plain_blake3 = *hashing_zip.hasher.finalize().as_bytes();
         drop(zip_file);
         drop(zip_spool); // Immediately remove ephemeral encrypted ZIP spool and zeroize RAM key.
         if let Err(err) = enc_res {
             let _ = staged.abort();
-            return Err(crypto_error(err));
+            return Err(spool_failed.map_or_else(|| crypto_error(err), BridgeError::from));
         }
         staged.publish()?;
 
-        // Pre-check destination free space before publishing the ciphertext backup.
+        // Pre-check destination free space before publishing the ciphertext backup. Many folders and servers do not
+        // say how much is free: there the publication itself fails cleanly when the place is full.
         let dst_storage = self.core.storage(parent.storage)?;
-        require_space(dst_storage.as_ref(), &parent.path, file_space(cipher_bytes))?;
+        if matches!(dst_storage.available_bytes(&parent.path), Ok(Some(free)) if free < file_space(cipher_bytes)) {
+            return Err(BridgeError::NoSpace);
+        }
 
         // 3. Publish encrypted backup without overwriting any existing file.
         let stem = normalize_backup_stem(&file_name);
@@ -687,7 +783,7 @@ impl NativeRuntime {
             None,
             Box::new(VerifySink(verify_hasher.clone())),
             u64::MAX,
-            &mut |_| Ok(()),
+            &mut |_| stop.check_crypto(),
         )
         .map_err(crypto_error)?;
         let verified_blake3 = *verify_hasher.borrow().finalize().as_bytes();
@@ -730,6 +826,7 @@ impl NativeRuntime {
     fn restore_single_entry(
         &self,
         rel_path: &ResourcePath,
+        bytes: u64,
         reader: &mut dyn Read,
         journal: &mut RestoreJournal,
         restored_files: &mut u64,
@@ -745,14 +842,20 @@ impl NativeRuntime {
         self.ensure_app_dir(&parent)?;
 
         // Stream entry once into a single private publication spool while computing size + BLAKE3.
+        require_space(self.app.as_ref(), &ResourcePath::root(), file_space(bytes))?;
         let mut file_spool = PublicationSpool::new(self)?;
         let mut staged = self.app.stage(file_spool.path(), JobId(Uuid::new_v4()))?;
         let mut tee = SpoolTee {
             stage: &mut *staged,
             hasher: blake3::Hasher::new(),
             bytes: 0,
+            failed: None,
         };
-        std::io::copy(reader, &mut tee).map_err(|_| BridgeError::Unavailable)?;
+        if let Err(error) = std::io::copy(reader, &mut tee) {
+            let cause = tee.failed.take().unwrap_or_else(|| paranoic_core::CoreError::io(error));
+            let _ = staged.abort();
+            return Err(cause.into());
+        }
         let src_len = tee.bytes;
         let src_hash = *tee.hasher.finalize().as_bytes();
         staged.publish()?;
@@ -790,7 +893,7 @@ impl NativeRuntime {
                     && hash_core_file(&self.core, &target).ok() == Some(src_hash)
                 {
                     journal.completed.insert(rel_str, target_path.as_str().to_owned());
-                    journal.save(&self.state_root, self.sealer.as_ref());
+                    journal.save_soon(&self.state_root, self.sealer.as_ref());
                     *skipped_existing += 1;
                     return Ok(());
                 }
@@ -813,7 +916,7 @@ impl NativeRuntime {
                 Ok(()) => {
                     file_spool.completed();
                     journal.completed.insert(rel_str, target_path.as_str().to_owned());
-                    journal.save(&self.state_root, self.sealer.as_ref());
+                    journal.save_soon(&self.state_root, self.sealer.as_ref());
                     *restored_files += 1;
                     return Ok(());
                 }
@@ -863,7 +966,7 @@ impl NativeRuntime {
             kdf_auto_max(),
             None,
             Box::new(EphemeralSink(Arc::clone(&ephemeral))),
-            backup_limits().archive_bytes,
+            BACKUP_LIMITS.archive_bytes,
             &mut |_| stop.check_crypto(),
         )
         .map_err(crypto_error)?;
@@ -879,11 +982,17 @@ impl NativeRuntime {
         zip_file.seek(SeekFrom::Start(0)).map_err(|_| BridgeError::Unavailable)?;
 
         // 2. Open decrypted ZIP through bounded ZipService (blocks zip-bombs & path traversal).
-        let mut service = ZipService::open(zip_file, backup_limits(), || Ok(()))?;
+        let mut service = ZipService::open(zip_file, BACKUP_LIMITS, || stop.check_core())?;
 
-        // Check free space for the unpacked files + OS reserve BEFORE writing files.
-        let planned = extraction_space(service.entries())?;
-        require_space(self.app.as_ref(), &ResourcePath::root(), planned.total)?;
+        // Check free space BEFORE writing files: for what is not in place yet (a restore that was stopped goes on
+        // from there), and for the private copy each file passes through on its way.
+        let missing: Vec<_> = service.entries().iter()
+            .filter(|e| e.directory || !self.app.metadata(&e.path).is_ok_and(|m| m.kind == EntryKind::File && m.bytes == e.bytes))
+            .cloned().collect();
+        let largest = missing.iter().map(|e| e.bytes).max().unwrap_or(0);
+        // Folders are counted besides the entries: an archive holds only files and empty folders.
+        let planned = extraction_space(&missing, BACKUP_LIMITS.entries * BACKUP_LIMITS.depth)?;
+        require_space(self.app.as_ref(), &ResourcePath::root(), planned.total.saturating_add(file_space(largest)))?;
 
         let total_files = service.entries().iter().filter(|e| !e.directory).count() as u64;
         let mut journal = RestoreJournal::load_for(&self.state_root, self.sealer.as_ref(), &backup_blake3, total_files);
@@ -919,9 +1028,11 @@ impl NativeRuntime {
                 return Ok(());
             }
             // Stopped: files already restored stay, and the next run goes on from here.
+            let mut reader = StoppableRead { inner: reader, stop: &stop };
             if let Err(err) = stop.check().and_then(|()| self.restore_single_entry(
                 &entry.path,
-                reader,
+                entry.bytes,
+                &mut reader,
                 &mut journal,
                 &mut restored_files,
                 &mut skipped_existing,
@@ -939,6 +1050,7 @@ impl NativeRuntime {
         drop(zip_spool); // Immediately delete ephemeral encrypted ZIP and zeroize RAM key.
 
         if let Some(err) = restore_err {
+            journal.save(&self.state_root, self.sealer.as_ref());
             // Keep RestoreJournal on disk so the next run resumes cleanly without duplicates.
             return Err(err);
         }

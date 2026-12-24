@@ -295,7 +295,7 @@ object AndroidMediaBridge {
     fun queryMediaPacked(rootPrefix: String, limit: Int): ByteArray? {
         val context = appContext ?: return null
         if (!StorageAccess.granted(context) || rootPrefix.isEmpty()) return null
-        val cap = limit.coerceIn(1, 50_000)
+        val cap = limit.coerceIn(1, 100_000)
         val normRoot = try { File(rootPrefix).canonicalPath } catch (_: Exception) { rootPrefix }.trimEnd('/')
         val prefix = "$normRoot/"
         val removed = liveRemovedSnapshot()
@@ -357,8 +357,9 @@ object AndroidMediaBridge {
             return null
         }
         if (rows.isEmpty()) return null
+        // The newest last: the cache is bounded and drops what was put first.
         synchronized(uriCache) {
-            for ((p, u) in uris) uriCache[p] = u
+            for ((p, u) in uris.asReversed()) uriCache[p] = u
         }
         val out = ByteArrayOutputStream(rows.size * 96)
         writeU32(out, rows.size)

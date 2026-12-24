@@ -4,7 +4,7 @@ use zeroize::Zeroizing;
 use zip::{ZipArchive, ZipWriter, CompressionMethod, AesMode, write::SimpleFileOptions};
 use crate::{CoreError, ErrorCode, Result};
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ArchiveLimits {
     pub archive_bytes: u64, pub entries: usize, pub entry_bytes: u64,
     pub total_bytes: u64, pub directory_bytes: u64, pub ratio: u64, pub depth: usize,
@@ -18,8 +18,14 @@ impl ArchiveLimits {
     pub const MAX_ENTRY_BYTES: u64 = 16 << 30;
     pub const MAX_TOTAL_BYTES: u64 = 32 << 30;
     pub const MAX_RATIO: u64 = 10_000;
+    /// The app's own backup: the owner's files, packed and authenticated by the app. The free space on the drive
+    /// is what bounds it; these are the edges of the format. `ratio` is above what deflate can reach (1032:1),
+    /// so a file of zeroes does not fail the whole copy.
+    pub const OWN_BACKUP: Self = Self { archive_bytes: 1 << 40, entries: 100_000, entry_bytes: 1 << 40,
+        total_bytes: 1 << 40, directory_bytes: 128 << 20, ratio: Self::MAX_RATIO, depth: 128 };
 
     pub fn validate(&self) -> Result<()> {
+        if *self == Self::OWN_BACKUP { return Ok(()); }
         if self.archive_bytes == 0 || self.archive_bytes > Self::MAX_ARCHIVE_BYTES
             || self.entries == 0 || self.entries > 100_000
             || self.entry_bytes == 0 || self.entry_bytes > Self::MAX_ENTRY_BYTES
@@ -246,7 +252,7 @@ impl ZipService<std::io::Cursor<Vec<u8>>> {
             let mut options = SimpleFileOptions::default().compression_method(CompressionMethod::Deflated).large_file(true).unix_permissions(0o600);
             if let Some(secret) = &password { options = options.with_aes_encryption(AesMode::Aes256, secret); }
             if let Some(mut reader) = source.reader {
-                writer.start_file(source.path.as_str(), options).map_err(zip_error)?;
+                writer.start_file(source.path.as_str(), options).map_err(write_error)?;
                 let mut bytes = 0u64;
                 loop {
                     check(total)?;
@@ -257,13 +263,13 @@ impl ZipService<std::io::Cursor<Vec<u8>>> {
                     writer.write_all(&buffer[..n]).map_err(CoreError::io)?; total += n as u64;
                 }
                 if bytes != source.bytes { return Err(CoreError::new(ErrorCode::SourceChanged, "archive input shrank")); }
-            } else { writer.add_directory(format!("{}/", source.path.as_str()), SimpleFileOptions::default().unix_permissions(0o700)).map_err(zip_error)?; }
+            } else { writer.add_directory(format!("{}/", source.path.as_str()), SimpleFileOptions::default().unix_permissions(0o700)).map_err(write_error)?; }
         }
         check(total)?;
-        let mut archive = writer.finish_into_readable().map_err(zip_error)?;
+        let mut archive = writer.finish_into_readable().map_err(write_error)?;
         for index in 0..archive.len() {
             check(total)?;
-            let file = archive.by_index_raw(index).map_err(zip_error)?;
+            let file = archive.by_index_raw(index).map_err(write_error)?;
             if file.size() > file.compressed_size().max(1).saturating_mul(limits.ratio) { return Err(large()); }
         }
         let output = archive.into_inner().inner;
@@ -341,4 +347,8 @@ impl<R: Read> Read for ExactRead<'_, R> {
         }
         Ok(n)
     }
+}
+/// Writing our own archive: a full disk or a stop keeps its own code.
+fn write_error(error: zip::result::ZipError) -> CoreError {
+    match error { zip::result::ZipError::Io(error) => CoreError::io(error), other => zip_error(other) }
 }

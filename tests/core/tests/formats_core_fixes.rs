@@ -42,15 +42,18 @@ type Tamper = Box<dyn FnOnce() + Send>;
 /// Delegating storage with test hooks: `tamper` runs once right before the
 /// lease of the named source file is taken (after the copy finished); `gate`
 /// blocks open_read until a message arrives.
-struct Hooked { inner: Arc<LocalStorage>, tamper: Mutex<Option<(String, Tamper)>>, gate: Mutex<Option<mpsc::Receiver<()>>> }
+struct Hooked { inner: Arc<LocalStorage>, tamper: Mutex<Option<(String, Tamper)>>, gate: Mutex<Option<mpsc::Receiver<()>>>,
+    /// What the drive says is free; None: it does not say.
+    free: Mutex<Option<u64>> }
 impl Hooked {
-    fn new(inner: Arc<LocalStorage>) -> Arc<Self> { Arc::new(Self { inner, tamper: Mutex::new(None), gate: Mutex::new(None) }) }
+    fn new(inner: Arc<LocalStorage>) -> Arc<Self> { Arc::new(Self { inner, tamper: Mutex::new(None), gate: Mutex::new(None), free: Mutex::new(None) }) }
 }
 impl Storage for Hooked {
     fn id(&self) -> StorageId { self.inner.id() }
     fn binding_key(&self) -> Result<String> { self.inner.binding_key() }
     fn domain(&self) -> StorageDomain { self.inner.domain() }
     fn capabilities(&self) -> Capabilities { self.inner.capabilities() }
+    fn available_bytes(&self, _: &ResourcePath) -> Result<Option<u64>> { Ok(*self.free.lock().unwrap()) }
     fn metadata(&self, p: &ResourcePath) -> Result<Metadata> { self.inner.metadata(p) }
     fn list(&self, p: &ResourcePath, limit: usize) -> Result<Vec<DirectoryEntry>> { self.inner.list(p, limit) }
     fn open_read(&self, p: &ResourcePath) -> Result<Box<dyn ReadHandle>> {
@@ -427,4 +430,33 @@ impl paranoic_crypto::StreamSink for Sink {
     assert!(paranoic_formats::set_kdf_budget(17, 1 << 20).is_err());
     assert!(paranoic_formats::set_kdf_budget(2, 1024).is_err(), "below 64 MiB");
     assert!(paranoic_formats::set_kdf_budget(2, 1 << 20).is_ok());
+}
+
+/// What cannot fit is refused as "no space" before anything is written; the exact size still fits, and a drive that
+/// does not say how much is free is simply tried.
+#[test] fn copy_is_refused_up_front_when_the_drive_is_too_full() -> TestResult {
+    let p = Pair::new();
+    let (from, to) = (p.temp.0.join("b"), p.temp.0.join("a"));
+    std::fs::create_dir_all(from.join("dir"))?;
+    std::fs::write(from.join("dir/one"), vec![1u8; 600])?; std::fs::write(from.join("dir/two"), vec![2u8; 400])?;
+    let file = |name: &str| Operation::CopyFile { source: p.b("dir/one"), target: p.a(name), conflict: ConflictPolicy::Fail };
+    let tree = |name: &str| Operation::CopyDirectory { source: p.b("dir"), target: p.a(name), conflict: ConflictPolicy::Fail };
+    let across = Operation::MoveDirectoryAcross { source: p.b("dir"), target: p.a("moved") };
+
+    *p.a.free.lock().unwrap() = Some(599);
+    for operation in [file("one"), tree("copy"), across.clone()] {
+        let job = run(&p.core, operation);
+        assert_eq!((job.state, job.error.map(|e| e.code)), (JobState::Failed, Some(ErrorCode::NoSpace)));
+        assert_eq!(std::fs::read_dir(&to)?.count(), 0, "something was written");
+    }
+    assert!(from.join("dir/one").exists() && from.join("dir/two").exists());
+
+    *p.a.free.lock().unwrap() = Some(600);
+    assert_eq!(run(&p.core, file("one")).state, JobState::Succeeded);
+    *p.a.free.lock().unwrap() = Some(1000);
+    assert_eq!(run(&p.core, tree("copy")).state, JobState::Succeeded);
+    *p.a.free.lock().unwrap() = None;
+    assert_eq!(run(&p.core, across).state, JobState::Succeeded);
+    assert_eq!(std::fs::read(to.join("moved/two"))?, vec![2u8; 400]);
+    Ok(())
 }

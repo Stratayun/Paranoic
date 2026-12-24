@@ -30,7 +30,7 @@ pub(crate) fn require_space(storage: &dyn Storage, directory: &ResourcePath, byt
     let reserve = if storage.remote_publication() { 0 } else { MIN_FREE_BYTES };
     match storage.available_bytes(directory)? {
         Some(available) if available < bytes.saturating_add(reserve) => {
-            Err(paranoic_core::CoreError::new(paranoic_core::ErrorCode::LimitExceeded, "insufficient space for archive extraction"))
+            Err(paranoic_core::CoreError::new(paranoic_core::ErrorCode::NoSpace, "not enough storage space"))
         }
         None if bytes > UNKNOWN_SPACE_LIMIT => {
             Err(paranoic_core::CoreError::new(paranoic_core::ErrorCode::LimitExceeded, "available space unknown for large operation"))
@@ -43,7 +43,7 @@ pub(crate) fn require_space(storage: &dyn Storage, directory: &ResourcePath, byt
 pub(crate) fn file_space(bytes: u64) -> u64 { bytes.saturating_add(bytes / 512).saturating_add(8192) }
 
 pub(crate) struct ExtractionSpace { pub(crate) total: u64 }
-pub(crate) fn extraction_space(entries: &[ArchiveEntry]) -> Result<ExtractionSpace> {
+pub(crate) fn extraction_space(entries: &[ArchiveEntry], max_entries: usize) -> Result<ExtractionSpace> {
     let mut directories = std::collections::BTreeSet::from([""]);
     let mut total = 0u64;
     let mut files = 0;
@@ -55,7 +55,7 @@ pub(crate) fn extraction_space(entries: &[ArchiveEntry]) -> Result<ExtractionSpa
             files += 1;
             total = total.saturating_add(file_space(entry.bytes));
         }
-        if files + directories.len() - 1 > read_limits().entries { return Err(BridgeError::Limit); }
+        if files + directories.len() - 1 > max_entries { return Err(BridgeError::Limit); }
     }
     Ok(ExtractionSpace { total: total.saturating_add(directories.len() as u64 * 8192) })
 }
@@ -309,9 +309,9 @@ impl NativeRuntime {
         };
         let space = if selected.is_some() {
             if filtered_entries.is_empty() { return Err(BridgeError::Invalid); }
-            extraction_space(&filtered_entries)?
+            extraction_space(&filtered_entries, read_limits().entries)?
         } else {
-            extraction_space(opened.entries())?
+            extraction_space(opened.entries(), read_limits().entries)?
         };
         let workspace = ResourcePath::root();
         require_space(self.app.as_ref(), &workspace, space.total)?;

@@ -1478,11 +1478,14 @@ impl NativeRuntime {
 }
 
 pub(crate) fn run_wait(core: &paranoic_core::Core, id: paranoic_core::JobId) -> Result<Vec<paranoic_core::JobRecord>> {
-    let until = std::time::Instant::now() + PLAN_TIMEOUT;
+    // The time limit is for a job that stands still, not for a long one: a large file goes to a server for hours.
+    let mut until = std::time::Instant::now() + PLAN_TIMEOUT;
+    let mut seen = 0u64;
     let mut pause_ms = 1u64;
     loop {
         let job = core.job(id)?;
         if !matches!(job.state, JobState::Queued | JobState::Running) { return Ok(vec![job]); }
+        if job.bytes_done != seen { seen = job.bytes_done; until = std::time::Instant::now() + PLAN_TIMEOUT; }
         if std::time::Instant::now() > until { return Err(BridgeError::Attention); }
         std::thread::sleep(Duration::from_millis(pause_ms));
         pause_ms = (pause_ms * 2).min(10);

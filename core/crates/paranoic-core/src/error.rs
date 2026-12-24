@@ -47,6 +47,10 @@ impl CoreError {
         if is_no_space {
             return Self::new(ErrorCode::NoSpace, "not enough storage space");
         }
+        // EFBIG: the file system cannot hold a file of this size (FAT32: 4 GB).
+        if error.kind() == ErrorKind::FileTooLarge {
+            return Self::new(ErrorCode::LimitExceeded, "file too large for this storage");
+        }
         let code = match error.kind() {
             ErrorKind::NotFound => ErrorCode::NotFound,
             ErrorKind::AlreadyExists => ErrorCode::AlreadyExists,

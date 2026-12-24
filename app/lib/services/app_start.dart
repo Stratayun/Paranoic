@@ -624,7 +624,7 @@ Op _op(int index, JobInfo j) {
     _ => OpState.failed,
   };
   final detail = switch (j.state) {
-    JobState.failed => j.error == 12 ? t.errNoSpace : t.jobFailed,
+    JobState.failed => switch (j.error) { 12 => t.errNoSpace, 5 => t.errLimit, _ => t.jobFailed },
     JobState.cancelled => t.jobCancelled,
     JobState.attention => t.jobAttention,
     _ => j.total == null || j.total == 0 ? '' : '${(100 * j.done / j.total!).round()}%',

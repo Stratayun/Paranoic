@@ -35,8 +35,8 @@ abstract class CoreServices {
   Future<void> setFileLabels(String placeId, String path, List<String> labels);
   /// Files carrying [label]: (place id, entry).
   Future<List<(String, EntryInfo)>> labelledFiles(String label);
-  /// The system media index (Android): (absolute path, bytes, modified ms); empty elsewhere.
-  /// The system media index (Android): path, size, modified ms and play length ms (0 when unknown).
+  /// Videos and audio of the system media index (Android; empty elsewhere): path, size, modified ms and play length
+  /// ms (0 when unknown).
   Future<List<(String, int, int, int)>> mediaIndex();
   /// Where a place's root lies on this device, for mapping index paths to places.
   Future<String?> placeRoot(String placeId);
@@ -82,7 +82,7 @@ abstract class CoreServices {
   /// One place at a glance for Home (bounded walk).
   Future<PlaceOverview> overview(String placeId);
   /// Photos and videos of a place for the gallery (bounded walk).
-  Future<List<EntryInfo>> mediaScan(String placeId, {int limit = 5000});
+  Future<List<EntryInfo>> mediaScan(String placeId, {int limit = 100000});
   /// A file for a player: a local address served from the core range by range (never copied to disk).
   Future<MediaSource> openMedia(String placeId, String path);
   /// The file's size and its first [len] bytes (for a picture's dimensions), read through the core.
@@ -282,6 +282,11 @@ class WorkStopped implements Exception {
 /// Destination storage ran out of free space (ENOSPC / StorageFull).
 class NoSpaceError implements Exception {
   const NoSpaceError();
+}
+
+/// Too much for the destination or the format: a file larger than the drive can hold (FAT32: 4 GB), too many files.
+class LimitError implements Exception {
+  const LimitError();
 }
 
 class ServerCertInfo {

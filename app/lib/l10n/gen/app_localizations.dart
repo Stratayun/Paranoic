@@ -9062,6 +9062,18 @@ abstract class AppLocalizations {
   /// **'Не удалось создать резервную копию'**
   String get backupCreateFailed;
 
+  /// No description provided for @backupCreateNoSpace.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не хватает места. Пока создаётся копия, на устройстве нужно свободно примерно вдвое больше размера «Папки приложения», а там, куда она сохраняется, — место под саму копию'**
+  String get backupCreateNoSpace;
+
+  /// No description provided for @backupCreateLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Копия не помещается: накопитель не принимает файл такого размера (FAT32 — не больше 4 ГБ) или в папке больше 100 000 файлов'**
+  String get backupCreateLimit;
+
   /// No description provided for @backupSheetRestoreTitle.
   ///
   /// In ru, this message translates to:
@@ -9109,6 +9121,12 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Не удалось восстановить резервную копию'**
   String get backupRestoreFailed;
+
+  /// No description provided for @backupRestoreNoSpace.
+  ///
+  /// In ru, this message translates to:
+  /// **'Не хватает места. Для восстановления нужно место под саму копию и под файлы из неё'**
+  String get backupRestoreNoSpace;
 
   /// No description provided for @backupHomeBannerTitle.
   ///
@@ -10519,6 +10537,12 @@ abstract class AppLocalizations {
   /// In ru, this message translates to:
   /// **'Недостаточно места на накопителе'**
   String get errNoSpace;
+
+  /// No description provided for @errLimit.
+  ///
+  /// In ru, this message translates to:
+  /// **'Слишком большой файл для этого накопителя или слишком много файлов'**
+  String get errLimit;
 
   /// No description provided for @placeDisconnectAction.
   ///
