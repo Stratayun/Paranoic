@@ -166,7 +166,6 @@ The tests live in [`tests/`](tests/), apart from the app code: about 280 for the
 
 Collaboration, development and general questions: [stratayun.dev@gmail.com](mailto:stratayun.dev@gmail.com)
 
-Please never send passwords, recovery keys or private files.
 
 ## Donate
 
