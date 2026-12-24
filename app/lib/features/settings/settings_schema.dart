@@ -36,7 +36,7 @@ class Choice extends Item {
 
 /// A row that does something or opens something.
 /// The app's version, set by the release build (`--dart-define=APP_VERSION=…`).
-const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.1');
+const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.2');
 
 /// The release signing certificate, as Android shows it.
 const releaseCertificate = 'B8:0C:B7:32:D9:F9:2D:0F:74:71:FA:0F:84:FC:51:E7:80:9F:84:4D:EC:C6:BB:60:DC:90:E8:10:90:5F:4A:87';
