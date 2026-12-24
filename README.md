@@ -114,7 +114,7 @@ It is for people who:
 1. **You create an encrypted folder** — on the phone, a USB drive or your server. The password goes through Argon2id, a function made slow and memory-hungry on purpose, so guessing passwords is expensive.
 2. **Each file is encrypted separately** with XChaCha20-Poly1305 and its own key. Names and dates are hidden as well. A changed, cut or swapped file is detected and not opened.
 3. **You open the folder, and the app decrypts on the fly.** Viewers get data from memory. Closing the folder or locking the app wipes the keys.
-4. **Untrusted files are opened in isolation.** PDF, Office documents and archives are parsed in a separate Android process that has no permissions.
+4. **Untrusted files are opened in isolation.** PDF, Office documents and archives are parsed, and text is recognised, in a separate Android process that has no permissions.
 
 The core is written in Rust with `unsafe` code forbidden in its cryptography and formats, the interface in Flutter. The file format and the algorithms are described openly: [folder format](core/docs/format/paranoic-v1.md) · [cryptography overview](docs/CRYPTOGRAPHY.md).
 

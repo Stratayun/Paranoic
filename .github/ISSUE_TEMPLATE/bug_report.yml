@@ -13,7 +13,7 @@ body:
     attributes:
       label: Device & Build / Устройство и сборка
       description: Phone model, Android version, and app version from Settings → Diagnostics.
-      placeholder: "e.g. Pixel 8 · Android 15 · Paranoic 1.0.1"
+      placeholder: "e.g. Pixel 8 · Android 15 · Paranoic 1.0.2"
     validations:
       required: true
 
