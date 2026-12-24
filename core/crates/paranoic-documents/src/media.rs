@@ -184,6 +184,23 @@ pub(crate) fn thumbnail_pixels(bytes: &[u8], max_side: u32, limits: ImageLimits)
     Ok((width, height, Zeroizing::new(thumbnail.into_raw())))
 }
 
+/// A page for text recognition: grey, transparent places white, no side over `max_side`.
+#[cfg(all(unix, feature = "pdf"))]
+pub(crate) fn grey_page(bytes: &[u8], max_side: u32, limits: ImageLimits) -> Result<(u32, u32, Zeroizing<Vec<u8>>)> {
+    let (mut image, _reserved) = decode(bytes, limits)?;
+    if image.width() > max_side || image.height() > max_side { image = image.thumbnail(max_side, max_side); }
+    let grey = if image.color().has_alpha() {
+        let mut page = image.into_luma_alpha8();
+        for pixel in page.pixels_mut() {
+            let [shade, alpha] = pixel.0;
+            pixel.0[0] = 255 - ((255 - u16::from(shade)) * u16::from(alpha) / 255) as u8;
+        }
+        DynamicImage::ImageLumaA8(page).into_luma8()
+    } else { image.into_luma8() };
+    let (width, height) = grey.dimensions();
+    Ok((width, height, Zeroizing::new(grey.into_raw())))
+}
+
 pub(crate) fn encode_rgba_png(width: u32, height: u32, rgba: &[u8]) -> Result<Zeroizing<Vec<u8>>> {
     use image::{codecs::png::PngEncoder, ExtendedColorType, ImageEncoder};
     let mut png = Zeroizing::new(Vec::new());

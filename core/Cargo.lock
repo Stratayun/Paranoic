@@ -2065,6 +2065,7 @@ dependencies = [
  "libc",
  "paranoic-core",
  "paranoic-crypto",
+ "paranoic-tesseract",
  "paranoic-windows",
  "pdfium-render",
  "quick-xml",
@@ -2176,6 +2177,15 @@ dependencies = [
  "tokio",
  "tokio-rustls",
  "uuid",
+]
+
+[[package]]
+name = "paranoic-tesseract"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "libloading",
+ "zeroize",
 ]
 
 [[package]]

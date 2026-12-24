@@ -46,8 +46,14 @@ android {
 
     // The Rust core and the document worker are installed to nativeLibraryDir (the worker must be executable there).
     packaging { jniLibs { useLegacyPackaging = true } }
+}
 
-
+// The app is released for arm64 only. Libraries that come with dependencies bring other processors along: 18 MB that
+// no phone could use. Debug builds keep them for the emulator.
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.addAll("lib/armeabi-v7a/**", "lib/x86/**", "lib/x86_64/**")
+    }
 }
 
 kotlin {

@@ -1,8 +1,8 @@
 //! Out-of-process worker for hostile formats: PDFium (`--pdfium <lib>`),
-//! archive decoding (`--sevenz` or `--zip`), Office (`--office`) and images
-//! (`--image`). Started with a
+//! archive decoding (`--sevenz` or `--zip`), Office (`--office`), images
+//! (`--image`) and text recognition (`--ocr <libs>`). Started with a
 //! cleared environment; speaks a length-prefixed binary protocol on
-//! stdin/stdout and never touches files except the PDFium library itself.
+//! stdin/stdout and never touches files except the PDFium and Tesseract libraries.
 //! A crash or exploit here cannot read the application's memory (Core
 //! sessions, keys). Exits on EOF, protocol error or QUIT.
 //!
@@ -37,6 +37,17 @@ fn main() {
     if let Some((cpu_seconds, serve)) = serve {
         if sandbox::enter(cpu_seconds, true).is_err() { return; }
         serve(std::io::stdin().lock(), std::io::stdout().lock());
+        return;
+    }
+    #[cfg(unix)]
+    if mode == Some("--ocr") {
+        // The libraries of the installation, each after the ones it needs, Tesseract last. They are opened here;
+        // the models and the picture arrive only after the process is confined.
+        std::env::set_var("OMP_THREAD_LIMIT", "1"); // a build with OpenMP must not start threads: the filter forbids it
+        let libraries: Vec<std::path::PathBuf> = std::env::args_os().skip(2).map(Into::into).collect();
+        let Some(library) = paranoic_tesseract::Library::load(&libraries) else { let _ = reply(&mut std::io::stdout().lock(), 3, &[]); return; };
+        if sandbox::enter(120, false).is_err() { return; }
+        paranoic_documents::ocr_worker::serve_worker(&library, std::io::stdin().lock(), std::io::stdout().lock());
         return;
     }
     let mut args = std::env::args_os().skip(1);

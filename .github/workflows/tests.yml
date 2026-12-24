@@ -31,6 +31,8 @@ jobs:
         run: |
           cargo build --locked -p paranoic-server
           cargo build --locked -p paranoic-documents --features pdf --bin paranoic-pdf-worker
+      - name: Text recognition (the same library and models the app uses)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-rus
       - name: Core tests
         working-directory: tests/core
         run: cargo test --locked --no-fail-fast

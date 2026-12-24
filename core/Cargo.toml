@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/paranoic-core", "crates/paranoic-local", "crates/paranoic-crypto", "crates/paranoic-formats", "crates/paranoic-documents", "crates/paranoic-cloud", "crates/paranoic-server", "crates/paranoic-bridge", "crates/paranoic-windows", "crates/paranoic-transfer", "crates/paranoic-app", "crates/paranoic-ffi", "crates/paranoic-host-android", "crates/paranoic-host-desktop"]
+members = ["crates/paranoic-core", "crates/paranoic-local", "crates/paranoic-crypto", "crates/paranoic-formats", "crates/paranoic-documents", "crates/paranoic-cloud", "crates/paranoic-server", "crates/paranoic-bridge", "crates/paranoic-windows", "crates/paranoic-tesseract", "crates/paranoic-transfer", "crates/paranoic-app", "crates/paranoic-ffi", "crates/paranoic-host-android", "crates/paranoic-host-desktop"]
 resolver = "2"
 
 [workspace.package]

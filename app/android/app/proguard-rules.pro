@@ -3,4 +3,3 @@
 -keep class io.github.stratayun.paranoic.platform.DocumentWorkers { *; }
 -keep class io.github.stratayun.paranoic.platform.AndroidMediaBridge { *; }
 -keep class io.github.stratayun.paranoic.platform.SafBridge { *; }
--keep class com.googlecode.tesseract.android.** { *; }

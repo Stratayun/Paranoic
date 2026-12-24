@@ -21,6 +21,9 @@ quick-xml = "=0.41.0"
 flate2 = { version = "1.1", default-features = false, features = ["rust_backend"] }
 image = { version = "=0.25.9", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
 
+[target.'cfg(unix)'.dependencies]
+paranoic-tesseract = { path = "../paranoic-tesseract", optional = true }
+
 [target.'cfg(windows)'.dependencies]
 paranoic-windows = { path = "../paranoic-windows" }
 
@@ -34,7 +37,7 @@ workspace = true
 
 [features]
 # Enables the PDFium engine (and its sandbox) for the separate worker binary only.
-pdf = ["dep:pdfium-render", "dep:seccompiler", "dep:rustix", "dep:libc"]
+pdf = ["dep:pdfium-render", "dep:paranoic-tesseract", "dep:seccompiler", "dep:rustix", "dep:libc"]
 
 [[bin]]
 name = "paranoic-pdf-worker"

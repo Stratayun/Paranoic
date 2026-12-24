@@ -3,7 +3,8 @@
 use std::{io::{self, Read, Write}, path::Path, sync::{Arc, atomic::{AtomicBool, Ordering}}};
 use crate::{CoreError, ErrorCode, Result};
 
-/// Android host: 1 PDF, 2 7z, 3 Office, 4 ZIP, 5 image. Carries only bounded bytes, never document paths,
+/// Android host: 1 PDF, 2 7z, 3 Office, 4 ZIP, 5 image, 6 metadata (7, text recognition, is started by the
+/// Android side itself, see `ocr_worker`). Carries only bounded bytes, never document paths,
 /// grants, journal handles or keys. `stop` must revoke both pipe directions.
 pub trait WorkerHost: Send + Sync {
     fn start(&self, kind: u8) -> Result<u64>;

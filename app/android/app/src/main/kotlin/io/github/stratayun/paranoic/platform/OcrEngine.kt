@@ -1,23 +1,27 @@
 package io.github.stratayun.paranoic.platform
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import com.googlecode.tesseract.android.TessBaseAPI
 import java.io.File
+import java.io.IOException
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledFuture
+import java.util.concurrent.TimeUnit
 
 /**
- * 100% offline on-device OCR via Tesseract4Android (Apache-2.0, zero network).
- *
- * Bundled LSTM models (`rus.traineddata`, `eng.traineddata`) are unpacked once into
- * `noBackupFilesDir/ocr/tessdata`. Page images are decoded strictly in RAM and recycled immediately.
+ * Offline text recognition (Tesseract, bundled models). The picture is decoded and read in the isolated document
+ * worker, as PDF and archives are; here only the request goes out and the text comes back.
+ * The protocol is described in `ocr_worker.rs`.
  */
 object OcrEngine {
     private const val MAX_INPUT_BYTES = 24 * 1024 * 1024
-    private const val MAX_IMAGE_DIM = 2400
-    private val ALLOWED_LANGS = setOf("rus+eng", "rus", "eng")
+    private const val MAX_TEXT_BYTES = 1024 * 1024
+    private const val CHUNK = 1024 * 1024
+    private const val TIMEOUT_SECONDS = 150L
+    private val MODELS = linkedMapOf("rus" to 1, "eng" to 2)
     private val executor = Executors.newSingleThreadExecutor()
+    private val watchdog = Executors.newSingleThreadScheduledExecutor()
 
     fun recognizeAsync(
         context: Context,
@@ -26,88 +30,78 @@ object OcrEngine {
         callback: (String?) -> Unit,
     ) {
         val appContext = context.applicationContext
-        val lang = if (languages in ALLOWED_LANGS) languages else "rus+eng"
         executor.execute {
             val text = try {
-                recognizeSync(appContext, imageBytes, lang)
+                removeOldModels(appContext)
+                recognize(appContext, imageBytes, languages)
             } catch (t: Throwable) {
-                NativeDiagnostics.record("ocr", "OCR_FAIL", t.message ?: t.javaClass.simpleName)
+                NativeDiagnostics.record("ocr", "OCR_FAIL", "Recognition failed", throwable = t)
                 null
+            } finally {
+                imageBytes.fill(0)
             }
             callback(text)
         }
     }
 
-    private fun ensureTessdata(context: Context, languages: String): File? {
-        val needed = languages.split('+').map { "$it.traineddata" }
-        val baseDir = File(context.noBackupFilesDir, "ocr")
-        val tessDir = File(baseDir, "tessdata")
-        if (!tessDir.exists() && !tessDir.mkdirs()) return null
-
-        val assetManager = context.assets
-        val bundled = try {
-            assetManager.list("tessdata")?.toSet() ?: emptySet()
-        } catch (_: Throwable) {
-            emptySet()
-        }
-
-        for (fileName in needed) {
-            val target = File(tessDir, fileName)
-            if (target.isFile && target.length() > 100_000L) continue
-            if (fileName !in bundled) return null
-            val tmp = File(tessDir, "$fileName.part")
-            try {
-                assetManager.open("tessdata/$fileName").use { input ->
-                    tmp.outputStream().use { output -> input.copyTo(output) }
-                }
-                if (target.exists()) target.delete()
-                if (!tmp.renameTo(target)) {
-                    tmp.delete()
-                    return null
-                }
-            } catch (_: Throwable) {
-                tmp.delete()
-                return null
-            }
-        }
-        return baseDir
+    /** Earlier versions unpacked the models into the app's folder; nothing reads them now. */
+    private fun removeOldModels(context: Context) {
+        val old = File(context.noBackupFilesDir, "ocr")
+        if (old.exists()) old.deleteRecursively()
     }
 
-    private fun decodeBounded(bytes: ByteArray): Bitmap? {
-        if (bytes.isEmpty() || bytes.size > MAX_INPUT_BYTES) return null
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
-
-        var sample = 1
-        var w = bounds.outWidth
-        var h = bounds.outHeight
-        while (w > MAX_IMAGE_DIM || h > MAX_IMAGE_DIM) {
-            sample *= 2
-            w /= 2
-            h /= 2
-        }
-        val opts = BitmapFactory.Options().apply {
-            inSampleSize = sample
-            inPreferredConfig = Bitmap.Config.ARGB_8888
-        }
-        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
-    }
-
-    private fun recognizeSync(context: Context, imageBytes: ByteArray, languages: String): String? {
-        val dataDir = ensureTessdata(context, languages) ?: return null
-        val bitmap = decodeBounded(imageBytes) ?: return null
-        val tess = TessBaseAPI()
-        return try {
-            if (!tess.init(dataDir.absolutePath, languages, TessBaseAPI.OEM_LSTM_ONLY)) {
+    private fun recognize(context: Context, image: ByteArray, languages: String): String? {
+        if (image.isEmpty() || image.size > MAX_INPUT_BYTES) return null
+        val chosen = MODELS.filterKeys { it in languages.split('+') }.ifEmpty { MODELS }
+        val id = DocumentWorkers.start(DocumentWorkers.OCR)
+        if (id <= 0) throw IOException("worker not started")
+        val deadline: ScheduledFuture<*> = watchdog.schedule({ DocumentWorkers.stop(id) }, TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        try {
+            send(id, byteArrayOf(chosen.size.toByte()))
+            for ((name, code) in chosen) {
+                send(id, byteArrayOf(code.toByte()))
+                sendBlock(id, context.assets.open("tessdata/$name.traineddata").use { it.readBytes() })
+            }
+            sendBlock(id, image)
+            val status = receive(id, 1)[0].toInt()
+            if (status != 0) {
+                NativeDiagnostics.record("ocr", "OCR_REFUSED", "Worker status $status")
                 return null
             }
-            tess.setPageSegMode(TessBaseAPI.PageSegMode.PSM_AUTO)
-            tess.setImage(bitmap)
-            (tess.getUTF8Text() ?: "").trim()
+            val size = ByteBuffer.wrap(receive(id, 4)).order(ByteOrder.LITTLE_ENDIAN).int
+            if (size !in 0..MAX_TEXT_BYTES) throw IOException("reply too long")
+            val text = receive(id, size)
+            return try { String(text, Charsets.UTF_8).trim() } finally { text.fill(0) }
         } finally {
-            try { tess.recycle() } catch (_: Throwable) { }
-            try { bitmap.recycle() } catch (_: Throwable) { }
+            deadline.cancel(false)
+            DocumentWorkers.stop(id)
         }
+    }
+
+    private fun sendBlock(id: Long, data: ByteArray) {
+        send(id, ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putLong(data.size.toLong()).array())
+        var offset = 0
+        while (offset < data.size) {
+            val end = minOf(offset + CHUNK, data.size)
+            send(id, data.copyOfRange(offset, end))
+            offset = end
+        }
+    }
+
+    private fun send(id: Long, data: ByteArray) {
+        if (DocumentWorkers.send(id, data) != 0) throw IOException("worker stopped")
+    }
+
+    private fun receive(id: Long, size: Int): ByteArray {
+        val out = ByteArray(size)
+        var offset = 0
+        while (offset < size) {
+            val part = DocumentWorkers.receive(id, minOf(CHUNK, size - offset))
+            if (part == null || part.isEmpty()) throw IOException("worker stopped")
+            part.copyInto(out, offset)
+            offset += part.size
+            part.fill(0)
+        }
+        return out
     }
 }

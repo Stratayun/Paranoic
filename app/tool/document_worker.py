@@ -7,7 +7,7 @@ checked against the SHA-256 recorded below; a mismatch fails the build.
 
   linux    -> build/native/linux/{paranoic-pdf-worker, libpdfium.so}   (installed into bundle/lib)
   windows  -> build/native/windows/{paranoic-pdf-worker.exe, pdfium.dll} (installed next to the exe)
-  android  -> android/app/src/main/jniLibs/<abi>/{libparanoic_pdf_worker.so, libpdfium.so}
+  android  -> android/app/src/main/jniLibs/<abi>/{libparanoic_pdf_worker.so, libparanoic_nographics.so, libpdfium.so}
 
 `--pdfium none` builds the worker without fetching PDFium (images, archives and Office still work).
 """
@@ -131,6 +131,19 @@ def fetch_tessdata(destination):
         shutil.copy2(path, destination / name)
 
 
+def nographics(triple, output):
+    """The stand-in for libjnigraphics.so in the worker that recognises text (see nographics.c)."""
+    ndk = os.environ.get("ANDROID_NDK_HOME") or os.environ.get("ANDROID_NDK_ROOT")
+    if not ndk:
+        raise SystemExit("ANDROID_NDK_HOME is not set")
+    clang = next(pathlib.Path(ndk).glob("toolchains/llvm/prebuilt/*/bin/clang*"), None)
+    clang = clang and clang.with_name("clang.exe" if os.name == "nt" else "clang")
+    if not clang or not clang.is_file():
+        raise SystemExit(f"No clang in the NDK at {ndk}")
+    run(clang, f"--target={triple}26", "-shared", "-nostdlib", "-O2", "-Wall", "-Werror", "-Wl,-soname,libjnigraphics.so",
+        "-Wl,-z,max-page-size=16384", APP / "tool/nographics.c", "-o", output)
+
+
 def android(abis, pdfium, tessdata):
     for abi in abis:
         if abi not in ANDROID:
@@ -142,6 +155,7 @@ def android(abis, pdfium, tessdata):
         destination.mkdir(parents=True, exist_ok=True)
         # Packaged as lib*.so so Android installs it into nativeLibraryDir with exec permission.
         shutil.copy2(TARGET / triple / "release" / WORKER, destination / "libparanoic_pdf_worker.so")
+        nographics(triple, destination / "libparanoic_nographics.so")
         if pdfium == "fetch":
             extract(name, "lib/libpdfium.so", destination / "libpdfium.so", OUT / "android/licenses/pdfium")
     if tessdata == "fetch":

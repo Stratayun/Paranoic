@@ -38,7 +38,12 @@ internal object WorkerProtocol {
  * `start` returns the session id, or a negative code: -2 unsupported, -3 failed, -4 busy. */
 object DocumentWorkers {
     @Volatile private var context: Context? = null
+    /** Text recognition: started by [OcrEngine], not by the core. */
+    const val OCR = 7
+
     private val slots = Semaphore(2)
+    // A page is read for seconds: that must not keep pictures and documents waiting for a place.
+    private val ocrSlot = Semaphore(1)
     private val next = AtomicLong(1)
     private val sessions = ConcurrentHashMap<Long, Session>()
     private val replies by lazy {
@@ -62,6 +67,7 @@ object DocumentWorkers {
 
     private class Session(
         val id: Long,
+        val slot: Semaphore,
         val context: Context,
         val inputFd: FileDescriptor,
         val outputFd: FileDescriptor,
@@ -98,15 +104,16 @@ object DocumentWorkers {
             connected.countDown(); ready.countDown()
             sessions.remove(id, this)
             unbind()
-            slots.release()
+            slot.release()
         }
     }
 
     @JvmStatic
     fun start(kind: Int): Long {
         val context = context ?: return -2
-        if (kind !in 1..6 || Looper.myLooper() == Looper.getMainLooper()) return -2
-        val acquired = try { slots.tryAcquire(5, TimeUnit.SECONDS) } catch (_: InterruptedException) { false }
+        if (kind !in 1..OCR || Looper.myLooper() == Looper.getMainLooper()) return -2
+        val slot = if (kind == OCR) ocrSlot else slots
+        val acquired = try { slot.tryAcquire(5, TimeUnit.SECONDS) } catch (_: InterruptedException) { false }
         if (!acquired) return -4
         var state: Session? = null
         var toWorker: Array<ParcelFileDescriptor>? = null
@@ -119,7 +126,7 @@ object DocumentWorkers {
             val outputPipe = ParcelFileDescriptor.createReliablePipe().also { fromWorker = it }
             val readFd = outputPipe[0].fileDescriptor
             val writeFd = inputPipe[1].fileDescriptor
-            val active = Session(id, context, readFd, writeFd, ParcelFileDescriptor.AutoCloseInputStream(outputPipe[0]),
+            val active = Session(id, slot, context, readFd, writeFd, ParcelFileDescriptor.AutoCloseInputStream(outputPipe[0]),
                 ParcelFileDescriptor.AutoCloseOutputStream(inputPipe[1]))
             state = active
             sessions[id] = active
@@ -149,7 +156,7 @@ object DocumentWorkers {
                 if (state != null) state.close() else {
                     try { toWorker?.get(1)?.close() } catch (_: Exception) {}
                     try { fromWorker?.get(0)?.close() } catch (_: Exception) {}
-                    slots.release()
+                    slot.release()
                 }
             }
         }

@@ -17,11 +17,18 @@ import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Semaphore
 import java.util.concurrent.atomic.AtomicBoolean
 
-/** Runs document decoders (PDF, 7z, Office, ZIP, images) in an isolated-UID process: no core, Keystore,
+/** Runs document decoders (PDF, 7z, Office, ZIP, images, text recognition) in an isolated-UID process: no core, Keystore,
  * grants or document URIs here. The worker child inherits this UID, then enters its own seccomp/rlimit
  * sandbox. Only the two pipe descriptors and a fixed decoder kind cross the boundary. */
 class DocumentWorkerService : Service() {
+    private companion object {
+        /** Tesseract and what it needs, each after the ones it needs itself. The first stands in for the system's
+         * libjnigraphics, which cannot be loaded next to this libjpeg (see `nographics.c`). */
+        val OCR_LIBRARIES = listOf("libparanoic_nographics.so", "libjpeg.so", "libpngx.so", "libleptonica.so", "libtesseract.so")
+    }
+
     private val slots = Semaphore(2)
+    private val ocrSlot = Semaphore(1)
     private val sessions = ConcurrentHashMap<Long, Running>()
     private val messenger = Messenger(Handler(Looper.getMainLooper()) { message ->
         if (message.sendingUid != applicationInfo.uid) return@Handler true
@@ -41,7 +48,7 @@ class DocumentWorkerService : Service() {
     override fun onUnbind(intent: Intent): Boolean { sessions.values.forEach { it.stop() }; return false }
     override fun onDestroy() { sessions.values.forEach { it.stop() }; super.onDestroy() }
 
-    private inner class Running(val id: Long, val process: java.lang.Process,
+    private inner class Running(val id: Long, val slot: Semaphore, val process: java.lang.Process,
         val input: InputStream, val output: OutputStream, val owner: IBinder) {
         val closed = AtomicBoolean(false)
         val released = AtomicBoolean(false)
@@ -57,7 +64,7 @@ class DocumentWorkerService : Service() {
             try { owner.unlinkToDeath(death, 0) } catch (_: Exception) {}
         }
         fun release() {
-            if (released.compareAndSet(false, true)) { sessions.remove(id, this); slots.release() }
+            if (released.compareAndSet(false, true)) { sessions.remove(id, this); slot.release() }
         }
     }
 
@@ -78,13 +85,14 @@ class DocumentWorkerService : Service() {
         val owner = bundle.getBinder("owner")
         val id = bundle.getLong("id")
         val kind = bundle.getInt("kind")
-        if (inputFd == null || outputFd == null || owner == null || id <= 0 || kind !in 1..6
+        if (inputFd == null || outputFd == null || owner == null || id <= 0 || kind !in 1..DocumentWorkers.OCR
             || sessions.containsKey(id)) {
             try { inputFd?.close() } catch (_: Exception) {}
             try { outputFd?.close() } catch (_: Exception) {}
             reply(message, 2); return
         }
-        if (!slots.tryAcquire()) {
+        val slot = if (kind == DocumentWorkers.OCR) ocrSlot else slots
+        if (!slot.tryAcquire()) {
             try { inputFd.close() } catch (_: Exception) {}
             try { outputFd.close() } catch (_: Exception) {}
             reply(message, 4); return
@@ -99,13 +107,14 @@ class DocumentWorkerService : Service() {
                 3 -> listOf(worker.absolutePath, "--office")
                 4 -> listOf(worker.absolutePath, "--zip")
                 5 -> listOf(worker.absolutePath, "--image")
+                DocumentWorkers.OCR -> listOf(worker.absolutePath, "--ocr") + OCR_LIBRARIES.map { File(directory, it).absolutePath }
                 else -> listOf(worker.absolutePath, "--metadata")
             }
             // Executable and library paths come only from the signed installation.
             val builder = ProcessBuilder(args).directory(directory).redirectError(File("/dev/null"))
             builder.environment().clear()
             val process = builder.start()
-            val active = Running(id, process, ParcelFileDescriptor.AutoCloseInputStream(inputFd),
+            val active = Running(id, slot, process, ParcelFileDescriptor.AutoCloseInputStream(inputFd),
                 ParcelFileDescriptor.AutoCloseOutputStream(outputFd), owner)
             running = active
             sessions[id] = active
@@ -122,7 +131,7 @@ class DocumentWorkerService : Service() {
             if (running != null) { running.stop(); running.release() } else {
                 try { inputFd.close() } catch (_: Exception) {}
                 try { outputFd.close() } catch (_: Exception) {}
-                slots.release()
+                slot.release()
             }
             reply(message, 3)
         }

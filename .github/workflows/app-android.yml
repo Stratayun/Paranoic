@@ -1,6 +1,6 @@
 # Manual only. With "release" the APK is published as the release of the version in app/pubspec.yaml with the notes
 # from docs/releases; without it, as the test build dev-latest. Builds the phone APK (arm64) with the Rust core and signs it with the project key.
-# The key lives in the "android-release" environment: each run waits for the owner's approval.
+# The key lives in the "android-release" environment.
 # Secrets: ANDROID_KEYSTORE_BASE64 (PKCS12, base64) and ANDROID_KEYSTORE_PASSWORD; alias "paranoic".
 name: App · Android
 run-name: App · Android · ${{ github.ref_name }} · ${{ github.sha }}
@@ -115,6 +115,13 @@ jobs:
           unzip -l "$apk" | grep -q "lib/arm64-v8a/libparanoic_ffi.so" || { echo "::error::Rust core missing from the APK"; exit 1; }
           unzip -l "$apk" | grep -q "lib/arm64-v8a/libparanoic_pdf_worker.so" || { echo "::error::Document worker missing from the APK"; exit 1; }
           unzip -l "$apk" | grep -q "lib/arm64-v8a/libpdfium.so" || { echo "::error::PDFium missing from the APK"; exit 1; }
+          for lib in paranoic_nographics jpeg pngx leptonica tesseract; do
+            unzip -l "$apk" | grep -q "lib/arm64-v8a/lib$lib.so" || { echo "::error::lib$lib.so (text recognition) missing from the APK"; exit 1; }
+          done
+          # The worker calls this C++ function by its full name; another build of Tesseract may name it differently.
+          unzip -p "$apk" lib/arm64-v8a/libtesseract.so | grep -aq "_ZN9tesseract11TessBaseAPI4InitEPKciS2_NS_13OcrEngineModeEPPciPKNSt6__ndk16vectorINS6_12basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEENSB_ISD_EEEESH_bPFbS2_PNS7_IcSC_EEE" \
+            || { echo "::error::Tesseract has no entry point the worker knows"; exit 1; }
+          if unzip -l "$apk" | grep "lib/" | grep -vq "lib/arm64-v8a/"; then echo "::error::APK carries libraries for other processors"; exit 1; fi
           unzip -l "$apk" | grep -q "assets/tessdata/rus.traineddata" || { echo "::error::Russian OCR model missing from the APK"; exit 1; }
           unzip -l "$apk" | grep -q "assets/tessdata/eng.traineddata" || { echo "::error::English OCR model missing from the APK"; exit 1; }
           unzip -l "$apk" | grep -q "assets/flutter_assets/assets/THIRD_PARTY_LICENSES.txt" || { echo "::error::Third-party licenses bundle missing from the APK"; exit 1; }

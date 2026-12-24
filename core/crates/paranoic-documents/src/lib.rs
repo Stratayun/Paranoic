@@ -26,6 +26,9 @@ pub mod incoming;
 pub use incoming::{IncomingFileReport, IncomingVerdict, MAX_INCOMING_BYTES, inspect_incoming_file, sanitize_incoming_name};
 mod media;
 pub mod image_isolated;
+#[cfg(all(unix, feature = "pdf"))]
+#[doc(hidden)]
+pub mod ocr_worker;
 pub mod scan;
 pub use media::{sniff, decode_image, thumbnail_image, thumbnail_rgba, cached_thumbnail, cached_thumbnail_with, MediaKind, MediaType, ImageLimits, DecodedImage, ThumbnailKey, ThumbnailCache, MediaStream};
 pub mod office_isolated;
