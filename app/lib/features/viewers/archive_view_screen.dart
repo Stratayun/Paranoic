@@ -50,9 +50,9 @@ class _LiveArchiveViewerState extends State<LiveArchiveViewer> {
   Future<void> _load() async {
     try {
       final list = await widget.file.services.archiveList(widget.file.placeId, widget.file.path, _password);
-      if (mounted) setState(() { entries = list; error = null; });
+      if (mounted && !_locked) setState(() { entries = list; error = null; });
     } on PasswordNeeded {
-      if (mounted) _askPassword(_load);
+      if (mounted && !_locked) _askPassword(_load);
     } catch (_) {
       if (mounted) setState(() => error = _unavailable);
     }
@@ -156,7 +156,7 @@ class _LiveArchiveViewerState extends State<LiveArchiveViewer> {
     } on WorkStopped {
       widget.onNotice(t.workStopped);
     } on PasswordNeeded {
-      if (mounted) _askPassword(() => _extract(onlySelected: onlySelected));
+      if (mounted && !_locked) _askPassword(() => _extract(onlySelected: onlySelected));
     } catch (_) {
       Haptics.error();
       widget.onNotice(t.archiveExtractFailed(folder));

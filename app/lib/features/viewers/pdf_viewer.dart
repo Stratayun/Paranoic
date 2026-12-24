@@ -470,8 +470,10 @@ class _LivePdfViewerState extends State<LivePdfViewer> {
     try {
       final (_, bytes) = await widget.file.pdfPage(currentOrig, 1600);
       png = bytes;
+      // A closing screen is still mounted: after a lock nothing more may be read or shown.
+      if (!mounted || _locked) return;
       final recognized = (await ocr.recognizeImage(png, languages: 'rus+eng'))?.trim() ?? '';
-      if (!mounted) return;
+      if (!mounted || _locked) return;
       final placeFile = widget.file is PlaceFile ? widget.file as PlaceFile : null;
       final canMakeCopy = placeFile != null && count > 0 && count <= 24;
       await showOcrTextSheet(
@@ -485,7 +487,7 @@ class _LivePdfViewerState extends State<LivePdfViewer> {
         onExtraAction: canMakeCopy ? () => unawaited(_saveSearchablePdfCopy(placeFile)) : null,
       );
     } catch (_) {
-      notify(t.viewerOcrEmpty);
+      if (!_locked) notify(t.viewerOcrEmpty);
     } finally {
       if (_isProtected && png != null) {
         png.fillRange(0, png.length, 0);

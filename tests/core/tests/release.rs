@@ -91,3 +91,43 @@ fn auto_lock_keeps_only_the_folder_being_written() {
         assert_eq!(t.app.vault_list(again, vec![]).unwrap().entries.len(), 60, "{name}");
     }
 }
+
+/// A password check takes a moment. What was being opened when everything locked must not come out open afterwards.
+#[test]
+fn an_unlock_under_way_does_not_survive_a_lock() {
+    let t = TestApp::new();
+    let password = b"Kx7#Release-Review-2026".to_vec();
+    t.put("note.txt", b"secret");
+    let file = t.app.file_encrypt(t.at("note.txt"), password.clone(), None, false).unwrap().output_path;
+    for format in [VaultFormat::Paranoic, VaultFormat::Cryptomator] {
+        t.app.vault_create_at(t.at(""), format!("{format:?}"), format, password.clone()).unwrap();
+    }
+    t.app.lock_all();
+    type Open = Box<dyn Fn(&paranoic_app::App) -> Result<String, AppError> + Send + Sync>;
+    let vault = |format: VaultFormat| -> Open {
+        let (at, password) = (t.at(&format!("{format:?}")), password.clone());
+        Box::new(move |app| app.vault_open_at(at.clone(), format, password.clone()))
+    };
+    let single: Open = { let (at, password) = (t.at(&file), password.clone()); Box::new(move |app| app.file_open(at.clone(), password.clone(), None, None).map(|f| f.handle)) };
+    for (name, open) in [("folder", vault(VaultFormat::Paranoic)), ("Cryptomator", vault(VaultFormat::Cryptomator)), ("file", single)] {
+        let alive = |handle: String| if name == "file" { t.app.vault_read(handle, vec![], "note.txt".into()).is_ok() }
+            else { t.app.vault_list(handle, vec![]).is_ok() };
+        let started = Instant::now();
+        assert!(alive(open(&t.app).unwrap()), "{name}: does not open at all");
+        let usual = started.elapsed();
+        // The lock comes at another moment each time; at least once it must have met the check halfway.
+        let mut refused = 0;
+        for part in 1..10 {
+            std::thread::scope(|scope| {
+                let opening = scope.spawn(|| open(&t.app));
+                std::thread::sleep(usual * part / 10);
+                t.app.lock_all();
+                match opening.join().unwrap() {
+                    Err(error) => { assert_eq!(error, AppError::Locked, "{name}"); refused += 1; }
+                    Ok(handle) => assert!(!alive(handle), "{name}: open after the lock"),
+                }
+            });
+        }
+        assert!(refused > 0, "{name}: the lock never came during the check");
+    }
+}
